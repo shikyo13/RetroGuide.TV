@@ -24,12 +24,12 @@ const REASONS = {
   unreadable: 'Unreadable reply', badAddress: 'Bad address', cancelled: 'Cancelled', interrupted: 'Interrupted',
   noLibraries: 'No libraries', player: 'Player error', didNotStart: 'Picture never started', other: 'Other',
   plexNoServers: 'Plex: no servers on account', plexSignInClosed: 'Plex: sign-in closed', plexCodeExpired: 'Plex: code expired',
-  plexLocalNetworkBlocked: 'Plex: local network blocked', plexLocalNetworkRefused: 'Plex: local network refused',
+  plexLocalNetworkBlocked: 'Plex: asked for local network', plexLocalNetworkRefused: 'Plex: local network refused',
   jellyfinFoundNone: 'Jellyfin: none found', jellyfinFoundNotSecure: 'Jellyfin: found, not secure',
   jellyfinFoundUntrusted: 'Jellyfin: found, untrusted', jellyfinNotSecure: 'Jellyfin: not secure',
   jellyfinNotSecureInternet: 'Jellyfin: not secure (internet)', jellyfinUntrusted: 'Jellyfin: untrusted',
   jellyfinNoAnswer: 'Jellyfin: no answer', jellyfinUnencryptedChosen: 'Jellyfin: chose unencrypted',
-  jellyfinLocalNetworkBlocked: 'Jellyfin: local network blocked', jellyfinLocalNetworkRefused: 'Jellyfin: local network refused',
+  jellyfinLocalNetworkBlocked: 'Jellyfin: asked for local network', jellyfinLocalNetworkRefused: 'Jellyfin: local network refused',
 };
 const NOT_REPORTED = '—';
 const SVG = 'http://www.w3.org/2000/svg';
