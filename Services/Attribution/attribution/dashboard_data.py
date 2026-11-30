@@ -8,8 +8,10 @@ Two kinds of day appear, and the page names both:
 
 Take-home pay comes from Apple, not this service: `DASHBOARD_PROCEEDS_FILE` names a
 JSON file of Apple's purchase reports ({"rows": [{date, territory, purchases,
-proceedsUSD, salesUSD}]}), which say what each sale paid out after Apple's commission
-and taxes. Purchases newer than Apple's latest day are estimated from those figures.
+proceedsUSD, salesUSD}], "dayZone", "through"}), which say what each sale paid out after
+Apple's commission and taxes, per day in `dayZone`. Days through `through` are final;
+purchases after it are estimated from those figures. (A file without "through" is
+treated as UTC days that keep filling in for a few days.)
 `DASHBOARD_STORE_FILE` names Apple's App Store reports the same way ({"rows": [{date,
 metric, source, device, count}]}): impressions, product page views, downloads,
 deletions and sessions, per UTC day.
@@ -254,11 +256,14 @@ def take_home(path, paid, today, utc_today, utc_start):
     exactly where that has always been the same amount (a US sale: $7.00).
     """
     try:
-        rows = json.loads(Path(path).read_text())['rows'] if path else None
+        report = json.loads(Path(path).read_text()) if path else {}
+        rows = report['rows'] if report else None
     except (OSError, ValueError, KeyError):
         rows = None
     if not rows:
         return {'available': False}
+    zone_name = report.get('dayZone', 'UTC')
+    zone = ZoneInfo(zone_name)
     reported, reported_count = defaultdict(float), defaultdict(int)
     # Per sale, newest first, for each country: prices change, so the latest counts.
     per_sale = defaultdict(list)
@@ -267,7 +272,8 @@ def take_home(path, paid, today, utc_today, utc_start):
         reported_count[row['date']] += row['purchases']
         if row['purchases']:
             per_sale[row['territory']].append(row['proceedsUSD'] / row['purchases'])
-    through = max(reported)
+    final = report.get('through')
+    through = final or max(reported)
     latest = [amounts[0] for amounts in per_sale.values()]
     fallback = sum(latest) / len(latest) if latest else 0.0
     def estimate(purchase):
@@ -279,14 +285,22 @@ def take_home(path, paid, today, utc_today, utc_start):
         return len(recent) == EXACT_SALES and max(recent) - min(recent) < CENT
     seen = defaultdict(list)
     for p in paid:
-        seen[local_day(p['purchased_at'], timezone.utc).isoformat()].append(p)
-    settled_before = (date.fromisoformat(through) - timedelta(days=LATE_REPORT_DAYS)).isoformat()
-    estimated, estimated_count = defaultdict(float), 0
+        seen[local_day(p['purchased_at'], zone).isoformat()].append(p)
+    # Final reports: only days Apple hasn't published are estimated. Older files keep
+    # filling in for a few days, so their last few days are estimated too.
+    estimate_from = (date.fromisoformat(through) + timedelta(days=1) if final
+                     else date.fromisoformat(through) - timedelta(days=LATE_REPORT_DAYS)).isoformat()
+    estimated, estimated_count, unmatched = defaultdict(float), 0, 0
     for day, purchases in seen.items():
         missing = len(purchases) - reported_count.get(day, 0)
-        if day >= settled_before and missing > 0:
+        if missing <= 0:
+            continue
+        if day >= estimate_from:
             estimated[day] = sum(estimate(p) for p in purchases[-missing:])
             estimated_count += missing
+        else:
+            # Seen here, but Apple's final report for that day doesn't have it: not money.
+            unmatched += missing
     days = sorted(set(reported) | set(estimated))
     running, series = 0.0, []
     for day in days:
@@ -300,6 +314,7 @@ def take_home(path, paid, today, utc_today, utc_start):
     month = utc_today.replace(day=1).isoformat()
     return {
         'available': True, 'through': through, 'estimatedPurchases': estimated_count,
+        'unmatchedPurchases': unmatched, 'dayZone': zone_name,
         'today': on(today), 'yesterday': on(today - timedelta(days=1)),
         'allTime': {'amount': round(running, 2), 'estimated': bool(estimated)},
         'thisMonth': {'amount': round(sum(reported.get(d, 0.0) + estimated.get(d, 0.0) for d in days if d >= month), 2),

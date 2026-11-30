@@ -310,12 +310,14 @@ function renderTakeHome(t, days) {
   const facts = [['Today', usd(t.today)], ['Yesterday', usd(t.yesterday)], ['This month', usd(t.thisMonth)],
     [span, usd({ amount: inRange, estimated: rangeEstimated })]];
   document.getElementById('take-home-facts').replaceChildren(...facts.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
-  const plural = t.estimatedPurchases === 1 ? '' : 's';
+  const sales = n => `${count(n)} sale${n === 1 ? '' : 's'}`;
   document.getElementById('take-home-note').textContent =
-    `After Apple's commission and taxes, in US dollars · Apple's reports through ${shortDay(t.through)}` +
-    (t.estimatedPurchases ? ` · ≈ includes ${count(t.estimatedPurchases)} sale${plural} Apple hasn't reported yet, estimated` : '');
+    `After Apple's commission and taxes, in US dollars · Apple's sales reports through ${shortDay(t.through)}` +
+    (t.estimatedPurchases ? ` · ≈ includes ${sales(t.estimatedPurchases)} Apple hasn't reported yet, estimated` : '') +
+    (t.unmatchedPurchases ? ` · ${sales(t.unmatchedPurchases)} recorded here ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} in Apple's reports and ${t.unmatchedPurchases === 1 ? 'isn’t' : 'aren’t'} counted` : '');
+  const dayKind = t.dayZone === 'America/Los_Angeles' ? 'Pacific days' : 'UTC days';
   document.getElementById('take-home-range').textContent =
-    moneyChart === 'daily' ? 'Take-home per day (UTC days)' : 'Running total (UTC days)';
+    moneyChart === 'daily' ? `Take-home per day (${dayKind})` : `Running total (${dayKind})`;
   document.querySelectorAll('[data-money]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.money === moneyChart)));
   const describe = r => [['That day', usd({ amount: r.amount, estimated: r.estimated })],
     ['Running total', usd({ amount: r.value, estimated: false })]];
