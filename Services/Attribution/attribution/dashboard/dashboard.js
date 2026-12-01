@@ -332,7 +332,7 @@ function renderTakeHome(t, days) {
 document.querySelectorAll('[data-money]').forEach(button => button.addEventListener('click', () => {
   moneyChart = button.dataset.money;
   try { localStorage.setItem(MONEY_KEY, moneyChart); } catch { /* a per-viewer convenience only */ }
-  if (latest) renderTakeHome(latest.takeHome, latest.activity.map(r => r.day));
+  if (latest) renderTakeHome(latest.takeHome, latest.takeHome.days ?? latest.activity.map(r => r.day));
 }));
 
 function renderFunnel(f) {
@@ -505,7 +505,7 @@ function render(data) {
   latest = data;
   renderStatus(data);
   renderTiles(data.headline);
-  renderTakeHome(data.takeHome, data.activity.map(r => r.day));
+  renderTakeHome(data.takeHome, data.takeHome.days ?? data.activity.map(r => r.day));
   const first = data.daily[0]?.day;
   document.getElementById('range-note').textContent =
     first ? `Charts and tables below cover ${shortDay(first)} – ${shortDay(data.daily[data.daily.length - 1].day)}` : '';

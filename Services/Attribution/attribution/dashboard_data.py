@@ -244,7 +244,8 @@ def stability(usage, systems, utc_start):
             'systems': sorted(counts.items(), key=lambda x: -x[1])}
 
 def take_home(path, paid, today, utc_today, utc_start):
-    """What Apple pays out, in US dollars, per UTC day (Apple's reports use UTC days).
+    """What Apple pays out, in US dollars, per day in the report's own time zone (`dayZone`:
+    Pacific for Apple's sales reports, UTC for older files).
 
     Apple's own figures count wherever it has reported. Its last few days fill in
     late, so for those days (and since) any purchase this service saw that Apple
@@ -311,7 +312,11 @@ def take_home(path, paid, today, utc_today, utc_start):
     def on(day):
         bought = [p for p in paid if p['day'] == day]
         return {'amount': round(sum(estimate(p) for p in bought), 2), 'estimated': not all(exact(p) for p in bought)}
-    month = utc_today.replace(day=1).isoformat()
+    # The month and the chart's days follow the money's own days, not UTC's: a Pacific
+    # day ends at 2 AM Central, so a UTC month would start (and a UTC day appear) early.
+    zone_today = datetime.now(zone).date()
+    month = zone_today.replace(day=1).isoformat()
+    chart_days = [(utc_start + timedelta(days=n)).isoformat() for n in range((zone_today - utc_start).days + 1)]
     return {
         'available': True, 'through': through, 'estimatedPurchases': estimated_count,
         'unmatchedPurchases': unmatched, 'dayZone': zone_name,
@@ -319,7 +324,7 @@ def take_home(path, paid, today, utc_today, utc_start):
         'allTime': {'amount': round(running, 2), 'estimated': bool(estimated)},
         'thisMonth': {'amount': round(sum(reported.get(d, 0.0) + estimated.get(d, 0.0) for d in days if d >= month), 2),
                       'estimated': any(d >= month for d in estimated)},
-        'daily': series,
+        'daily': series, 'days': chart_days,
     }
 
 def local_day(millis, zone):
