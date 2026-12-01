@@ -49,9 +49,12 @@ extension AppModel {
         recordPlayerUsage(.playerStalled, location)
     }
 
-    /// Starts or stops counting today's playing time with the signal.
+    /// Starts or stops counting today's playing time with the signal. Out of
+    /// sight, only Picture in Picture counts: iOS and tvOS suspend the app soon
+    /// after it leaves the screen, and that time away is not watching.
     func countWatchTime() {
-        recordWatchTime(watchTime.playing(tuner.signal == .live))
+        let isWatching = tuner.signal == .live && (!isInBackground || tuner.isPictureInPictureActive)
+        recordWatchTime(watchTime.playing(isWatching))
     }
 
     private func recordWatchTime(_ crossed: [UsageEvent.WatchTime]) {
