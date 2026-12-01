@@ -112,19 +112,21 @@ struct PlexLibraryLoader: Sendable {
         return invert(pairs)
     }
 
-    /// Only collections large enough to become a channel are expanded; libraries
-    /// often hold hundreds of two- or three-film collections that never qualify.
-    private func collectionMembership(_ library: MediaLibrary) async throws -> [String: [String]] {
+    /// Every collection with members, small ones included so the viewer can
+    /// make a custom channel from them (see ``CollectionMemberships``).
+    private func collectionMembership(_ library: MediaLibrary) async throws -> CollectionMemberships {
         let collections = try await context.allMetadata(path: PlexAPI.Path.sectionCollections(library.key))
-            .filter { ($0.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems }
-        let pairs = try await collections.concurrentMap(limit: PlexAPI.Defaults.maxConcurrentRequests) { collection in
+            .filter { ($0.childCount ?? .zero) > .zero }
+        let found = try await collections.concurrentMap(limit: PlexAPI.Defaults.maxConcurrentRequests) { collection in
             let children = try await context.allMetadata(
                 path: PlexAPI.Path.collectionChildren(collection.ratingKey),
                 query: PlexAPI.Trim.keysOnly
             )
-            return (collection.title, children.map(\.ratingKey))
+            return (collection.title, collection.childCount ?? children.count, children.map(\.ratingKey))
         }
-        return invert(pairs)
+        var memberships = CollectionMemberships()
+        for (name, size, members) in found { memberships.add(name, size: size, members: members) }
+        return memberships
     }
 
     private func invert(_ pairs: [(String, [String])]) -> [String: [String]] {

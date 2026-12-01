@@ -45,7 +45,7 @@ struct JellyfinLibraryLoader: Sendable {
     private func loadMovies(
         _ library: MediaLibrary,
         limit: Int?,
-        collections: [String: [String]],
+        collections: CollectionMemberships,
         report: @Sendable (Double, String) -> Void
     ) async throws -> [MediaItem] {
         report(.zero, String(localized: "Reading \(library.title) movies…", bundle: .module, comment: "Library loading progress; %@ is a library name."))
@@ -57,7 +57,7 @@ struct JellyfinLibraryLoader: Sendable {
     private func loadShows(
         _ library: MediaLibrary,
         limit: Int?,
-        collections: [String: [String]],
+        collections: CollectionMemberships,
         report: @Sendable (Double, String) -> Void
     ) async throws -> [MediaItem] {
         report(.zero, String(localized: "Reading \(library.title)…", bundle: .module, comment: "Library loading progress; %@ is a library name."))
@@ -79,28 +79,24 @@ struct JellyfinLibraryLoader: Sendable {
         }
     }
 
-    /// Maps item id → collection names. Only collections large enough to
-    /// become a channel are expanded.
-    private func collectionMembership() async throws -> [String: [String]] {
+    /// Every collection with members, small ones included so the viewer can
+    /// make a custom channel from them (see ``CollectionMemberships``).
+    private func collectionMembership() async throws -> CollectionMemberships {
         let collections = try await context.allItems(query: [
             URLQueryItem(name: "IncludeItemTypes", value: JellyfinAPI.ItemType.boxSet),
             URLQueryItem(name: "Recursive", value: "true"),
             URLQueryItem(name: "Fields", value: "ChildCount"),
-        ]).filter { ($0.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems }
-        let pairs = try await collections.concurrentMap(limit: JellyfinAPI.Defaults.maxConcurrentRequests) { collection in
+        ]).filter { ($0.childCount ?? .zero) > .zero }
+        let found = try await collections.concurrentMap(limit: JellyfinAPI.Defaults.maxConcurrentRequests) { collection in
             let members = try await context.allItems(query: [
                 URLQueryItem(name: "ParentId", value: collection.id),
                 URLQueryItem(name: "Fields", value: JellyfinAPI.Fields.idsOnly),
             ])
-            return (collection.name ?? "", members.map(\.id))
+            return (collection.name ?? "", collection.childCount ?? members.count, members.map(\.id))
         }
-        var result: [String: [String]] = [:]
-        for (name, ids) in pairs where !name.isEmpty {
-            for id in ids {
-                result[id, default: []].append(name)
-            }
-        }
-        return result
+        var memberships = CollectionMemberships()
+        for (name, size, members) in found { memberships.add(name, size: size, members: members) }
+        return memberships
     }
 
     private func listing(in library: MediaLibrary, type: String, fields: String) -> [URLQueryItem] {

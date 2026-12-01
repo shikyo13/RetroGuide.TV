@@ -17,7 +17,10 @@ public struct LibraryFacets: Sendable {
     public let categories: [FacetValue]
     public let genres: [FacetValue]
     public let networks: [FacetValue]
+    /// Every collection, small ones included (the channel editor's choices).
     public let collections: [FacetValue]
+    /// Collections large enough for an automatic channel (see ``MediaItem/smallCollections``).
+    public let largeCollections: [FacetValue]
     public let series: [FacetValue]
     public let decades: [FacetValue]
     public let libraries: [FacetValue]
@@ -30,7 +33,8 @@ public struct LibraryFacets: Sendable {
         let libraryTitles = Dictionary(sourceLibraries.map { ($0.id, $0.title) }, uniquingKeysWith: { first, _ in first })
         genres = Self.aggregate(items) { $0.genres.map { ($0, $0) } }
         networks = Self.aggregate(items) { $0.networks.map { ($0, $0) } }
-        collections = Self.aggregate(items) { $0.collections.map { ($0, $0) } }
+        collections = Self.aggregate(items) { $0.allCollections.map { ($0, $0) } }
+        largeCollections = Self.aggregate(items) { $0.collections.map { ($0, $0) } }
         series = Self.aggregate(items) { item in
             guard let title = item.series?.title else { return [] }
             return [(item.showID, title)]

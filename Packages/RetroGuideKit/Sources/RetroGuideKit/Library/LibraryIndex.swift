@@ -60,7 +60,8 @@ public struct LibraryIndex: Sendable {
         var byLibrary: [String: [Int]] = [:]
         for (position, item) in sorted.enumerated() {
             attributes[position].networks.forEach { byNetwork[$0, default: []].append(position) }
-            attributes[position].collections.forEach { byCollection[$0, default: []].append(position) }
+            // Small collections too: a lookup only narrows the candidates, the rule decides.
+            attributes[position].collections.union(attributes[position].smallCollections).forEach { byCollection[$0, default: []].append(position) }
             libraryTwins.expanding(Set(item.libraryIDs)).forEach { byLibrary[$0, default: []].append(position) }
         }
         positionsByNetwork = byNetwork
@@ -143,6 +144,8 @@ struct NormalizedAttributes: Sendable {
     let format: TitleFormat
     let networks: Set<String>
     let collections: Set<String>
+    /// See ``MediaItem/smallCollections``.
+    let smallCollections: Set<String>
     let searchableText: String
     let decade: Int?
 
@@ -169,6 +172,7 @@ struct NormalizedAttributes: Sendable {
         format = categories.isDisjoint(with: GenreCategory.unscripted) ? .scripted : .unscripted
         networks = TextNormalizer.keys(item.networks)
         collections = TextNormalizer.keys(item.collections)
+        smallCollections = TextNormalizer.keys(item.smallCollections ?? [])
         searchableText = TextNormalizer.key([item.series?.title, item.title].compactMap { $0 }.joined(separator: " "))
         self.decade = decade
     }

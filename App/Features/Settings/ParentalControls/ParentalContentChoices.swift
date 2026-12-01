@@ -20,7 +20,7 @@ struct ParentalContentChoices: Sendable {
         libraries = snapshots.flatMap { snapshot in
             snapshot.libraries.map { FacetOption(id: $0.id, title: $0.title, detail: snapshot.serverName) }
         }.sorted { ($0.title, $0.detail ?? "", $0.id) < ($1.title, $1.detail ?? "", $1.id) }
-        let names = Set(snapshots.flatMap { $0.items.flatMap(\.collections) }).sorted()
+        let names = Set(snapshots.flatMap { $0.items.flatMap(\.allCollections) }).sorted()
         var seen: Set<String> = []
         collections = names.compactMap { name in
             let key = ParentalPolicy.collectionKey(name)

@@ -87,7 +87,7 @@ public struct LineupBuilder: Sendable {
             resolved[position].definition.callSign = CallSign.unique(resolved[position].definition.callSign, avoiding: &usedCallSigns)
         }
         for var definition in customization.customChannels {
-            let items = Self.removing(customization.removedTitles[definition.id], from: schedulableItems(for: definition.rule, in: index))
+            let items = Self.removing(customization.removedTitles[definition.id], from: schedulableItems(for: definition.rule, in: index, includingSmallCollections: true))
             guard !items.isEmpty else { continue }
             definition.callSign = CallSign.unique(definition.callSign, avoiding: &usedCallSigns)
             resolved.append((definition, items))
@@ -206,11 +206,12 @@ public struct LineupBuilder: Sendable {
 
     /// Items a rule would air, for live previews in the channel editor.
     public func preview(rule: ChannelRule, in index: LibraryIndex) -> [MediaItem] {
-        schedulableItems(for: rule, in: index)
+        schedulableItems(for: rule, in: index, includingSmallCollections: true)
     }
 
-    private func schedulableItems(for rule: ChannelRule, in index: LibraryIndex) -> [MediaItem] {
-        rule.matchingItems(in: index).filter { $0.duration >= ScheduleConstants.minimumProgramDuration }
+    private func schedulableItems(for rule: ChannelRule, in index: LibraryIndex, includingSmallCollections: Bool = false) -> [MediaItem] {
+        rule.matchingItems(in: index, includingSmallCollections: includingSmallCollections)
+            .filter { $0.duration >= ScheduleConstants.minimumProgramDuration }
     }
 
     private func isSubstantial(_ items: [MediaItem]) -> Bool {

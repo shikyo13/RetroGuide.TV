@@ -83,7 +83,7 @@ public struct ParentalPolicy: Codable, Equatable, Sendable {
         let identity = ParentalTitleIdentity(item: item)
         guard !blockedTitleIDs.contains(titleID), !blockedTitles.contains(where: { $0.matches(identity, blocking: true) }) else { return .title }
         if selectedContentOnly && !titleIDs.contains(titleID) && !allowedTitles.contains(where: { $0.matches(identity) })
-            && TextNormalizer.keys(item.collections).isDisjoint(with: TextNormalizer.keys(collectionNames)) { return .selection }
+            && TextNormalizer.keys(item.allCollections).isDisjoint(with: TextNormalizer.keys(collectionNames)) { return .selection }
         guard allGenres || !TextNormalizer.keys(item.genres).isDisjoint(with: TextNormalizer.keys(genreNames)) else { return .genre }
         return ratingExclusion(for: item)
     }
@@ -117,7 +117,7 @@ public struct ParentalPolicy: Codable, Equatable, Sendable {
         let collectionMembers: Set<String> = collections.isEmpty ? [] : Set(snapshots.flatMap { snapshot in
             snapshot.items.filter {
                 (allLibraries || libraryIDs.contains($0.libraryID))
-                    && !TextNormalizer.keys($0.collections).isDisjoint(with: collections)
+                    && !TextNormalizer.keys($0.allCollections).isDisjoint(with: collections)
             }.map(Self.titleID)
         })
         let catalog = hasTitleSelections || !collectionMembers.isEmpty ? ParentalTitleCatalog(snapshots: snapshots) : nil

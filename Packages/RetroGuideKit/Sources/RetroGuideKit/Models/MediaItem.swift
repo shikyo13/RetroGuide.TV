@@ -47,6 +47,11 @@ public struct MediaItem: Codable, Sendable, Identifiable {
     /// movie that lost out to this one when copies were merged: the item is
     /// still part of those libraries. Set only in the merged library index.
     public private(set) var otherLibraryIDs: [String]?
+    /// Collections with fewer members on the server than an automatic channel
+    /// needs (``LineupOptions/Defaults/collectionMinimumItems``). Custom
+    /// channels, the channel editor and parental controls use them; automatic
+    /// channels don't, so the automatic lineup is the same with or without them.
+    public internal(set) var smallCollections: [String]?
 
     public init(
         serverID: String,
@@ -107,11 +112,13 @@ public struct MediaItem: Codable, Sendable, Identifiable {
     func merging(copies: [MediaItem]) -> MediaItem {
         let libraries = copies.flatMap(\.libraryIDs).filter { $0 != libraryID }
         let otherCollections = copies.flatMap(\.collections).filter { !collections.contains($0) }
+        let small = Set((smallCollections ?? []) + copies.flatMap { $0.smallCollections ?? [] })
+            .subtracting(collections + otherCollections).sorted()
         let borrowedIDs = (titleIDs == nil && copies.contains { $0.titleIDs != nil })
             || (publicIDs == nil && copies.contains { $0.publicIDs != nil })
         let earliest = ([addedAt] + copies.map(\.addedAt)).compactMap { $0 }.min()
         let borrowedRelease = released == nil && copies.contains { $0.released != nil }
-        guard !libraries.isEmpty || !otherCollections.isEmpty || borrowedIDs || borrowedRelease || earliest != addedAt else { return self }
+        guard !libraries.isEmpty || !otherCollections.isEmpty || small != (smallCollections ?? []) || borrowedIDs || borrowedRelease || earliest != addedAt else { return self }
         var merged = MediaItem(
             serverID: serverID, itemKey: itemKey, externalID: externalID, libraryID: libraryID, kind: kind, title: title,
             series: series, year: year, released: released ?? copies.lazy.compactMap(\.released).first, duration: duration,
@@ -121,6 +128,7 @@ public struct MediaItem: Codable, Sendable, Identifiable {
             publicIDs: publicIDs ?? copies.lazy.compactMap(\.publicIDs).first, addedAt: earliest
         )
         merged.otherLibraryIDs = Set(libraries).sorted()
+        merged.smallCollections = small.isEmpty ? nil : small
         return merged
     }
 
@@ -133,6 +141,7 @@ public struct MediaItem: Codable, Sendable, Identifiable {
             versions: versions, titleIDs: titleIDs, publicIDs: publicIDs, addedAt: date
         )
         copy.otherLibraryIDs = otherLibraryIDs
+        copy.smallCollections = smallCollections
         return copy
     }
 
@@ -153,6 +162,7 @@ public struct MediaItem: Codable, Sendable, Identifiable {
             addedAt: addedAt
         )
         copy.otherLibraryIDs = otherLibraryIDs
+        copy.smallCollections = smallCollections
         return copy
     }
 
@@ -168,19 +178,35 @@ public struct MediaItem: Codable, Sendable, Identifiable {
             versions: versions, titleIDs: show.titleIDs ?? titleIDs, publicIDs: publicIDs, addedAt: addedAt
         )
         copy.otherLibraryIDs = otherLibraryIDs
+        copy.smallCollections = smallCollections
         return copy
     }
 
     /// This item as part of the show with the shared id `showID`.
     func withShowExternalID(_ showID: String) -> MediaItem {
         guard let series, series.externalID != showID else { return self }
-        return MediaItem(
+        var copy = MediaItem(
             serverID: serverID, itemKey: itemKey, externalID: externalID, libraryID: libraryID, kind: kind, title: title,
             series: SeriesInfo(key: series.key, title: series.title, seasonNumber: series.seasonNumber, episodeNumber: series.episodeNumber, externalID: showID),
             year: year, released: released, duration: duration, summary: summary, contentRating: contentRating, audience: audience,
             genres: genres, networks: networks, collections: collections, countries: countries, artwork: artwork, versions: versions,
             titleIDs: titleIDs, publicIDs: publicIDs, addedAt: addedAt
         )
+        copy.smallCollections = smallCollections
+        return copy
+    }
+
+    /// Every collection this item is in, small ones included.
+    public var allCollections: [String] {
+        collections + (smallCollections ?? [])
+    }
+
+    /// This item, also in the small collections `names` (see ``smallCollections``).
+    func inSmallCollections(_ names: [String]) -> MediaItem {
+        var copy = self
+        let all = Set(names).subtracting(collections).sorted()
+        copy.smallCollections = all.isEmpty ? nil : all
+        return copy
     }
 
     public static func makeID(serverID: String, itemKey: String) -> String {

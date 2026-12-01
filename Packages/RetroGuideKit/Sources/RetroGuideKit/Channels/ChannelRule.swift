@@ -89,8 +89,12 @@ public struct ChannelRule: Codable, Sendable, Hashable {
 
 extension ChannelRule {
     /// Returns the ids of every item in `index` that satisfies the rule.
-    public func matchingItems(in index: LibraryIndex) -> [MediaItem] {
-        let compiled = CompiledRule(self, showAliases: index.showAliases, libraryTwins: index.libraryTwins)
+    /// `includingSmallCollections`: also match collections too small for an
+    /// automatic channel (custom channels and the channel editor do; automatic
+    /// channels don't). See ``MediaItem/smallCollections``.
+    public func matchingItems(in index: LibraryIndex, includingSmallCollections: Bool = false) -> [MediaItem] {
+        let compiled = CompiledRule(self, showAliases: index.showAliases, libraryTwins: index.libraryTwins,
+                                    includingSmallCollections: includingSmallCollections)
         guard let candidates = candidatePositions(in: index) else {
             return zip(index.items, index.attributes)
                 .filter { compiled.matches($0, $1) }
@@ -129,9 +133,11 @@ struct CompiledRule {
     private let seriesIDs: Set<String>
     /// The rule's libraries and their twins on other servers.
     private let libraryIDs: Set<String>
+    private let includingSmallCollections: Bool
 
-    init(_ rule: ChannelRule, showAliases: [String: String] = [:], libraryTwins: LibraryTwins = .none) {
+    init(_ rule: ChannelRule, showAliases: [String: String] = [:], libraryTwins: LibraryTwins = .none, includingSmallCollections: Bool = false) {
         self.rule = rule
+        self.includingSmallCollections = includingSmallCollections
         seriesIDs = rule.seriesIDs.union(rule.seriesIDs.compactMap { showAliases[$0] })
         libraryIDs = libraryTwins.expanding(rule.libraryIDs)
         genres = TextNormalizer.keys(rule.genres)
@@ -151,7 +157,9 @@ struct CompiledRule {
         guard genres.isEmpty || !genres.isDisjoint(with: attributes.genres) else { return false }
         guard excludedGenres.isDisjoint(with: attributes.genres) else { return false }
         guard networks.isEmpty || !networks.isDisjoint(with: attributes.networks) else { return false }
-        guard collections.isEmpty || !collections.isDisjoint(with: attributes.collections) else { return false }
+        guard collections.isEmpty
+            || !collections.isDisjoint(with: attributes.collections)
+            || (includingSmallCollections && !collections.isDisjoint(with: attributes.smallCollections)) else { return false }
         guard rule.decades.isEmpty || attributes.decade.map(rule.decades.contains) == true else { return false }
         if !rule.seriesIDs.isEmpty {
             // Saved rules may name a show by its server-specific id or its global one.

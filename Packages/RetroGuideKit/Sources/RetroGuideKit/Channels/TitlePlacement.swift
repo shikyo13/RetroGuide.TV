@@ -26,7 +26,10 @@ extension LibraryIndex {
             format: attributes.format,
             matchedCategories: rule.categories.intersection(attributes.categories),
             matchedNetworks: rule.networks.filter { attributes.networks.contains(TextNormalizer.key($0)) }.sorted(),
-            matchedCollections: rule.collections.filter { attributes.collections.contains(TextNormalizer.key($0)) }.sorted(),
+            matchedCollections: rule.collections.filter {
+                let key = TextNormalizer.key($0)
+                return attributes.collections.contains(key) || attributes.smallCollections.contains(key)
+            }.sorted(),
             matchedDecade: attributes.decade.flatMap { rule.decades.contains($0) ? $0 : nil }
         )
     }

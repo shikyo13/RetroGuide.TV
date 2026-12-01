@@ -6,7 +6,7 @@ enum DynamicChannelFactory {
     static func definitions(for facets: LibraryFacets, options: LineupOptions) -> [ChannelDefinition] {
         libraryChannels(facets.libraries)
             + networkChannels(facets.networks, options: options)
-            + collectionChannels(facets.collections, options: options)
+            + collectionChannels(facets.largeCollections, options: options)
             + marathonChannels(facets.series, options: options)
     }
 

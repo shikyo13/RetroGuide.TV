@@ -12,10 +12,10 @@ enum JellyfinItemMapper {
         static let tmdbShow = "tmdb://tv/"
     }
 
-    static func movie(_ item: JellyfinItem, library: MediaLibrary, collections: [String: [String]]) -> MediaItem? {
+    static func movie(_ item: JellyfinItem, library: MediaLibrary, collections: CollectionMemberships) -> MediaItem? {
         let playable = FullLengthVersions.select(versions(of: item), reported: seconds(item.runTimeTicks))
         guard let duration = playable.duration, let title = item.name else { return nil }
-        return MediaItem(
+        let mapped = MediaItem(
             serverID: library.serverID,
             itemKey: item.id,
             externalID: movieID(item.providerIds),
@@ -30,7 +30,7 @@ enum JellyfinItemMapper {
             audience: Audience.classify(rating: item.officialRating, age: nil),
             genres: item.genres ?? [],
             networks: [],
-            collections: collections[item.id] ?? [],
+            collections: collections.large[item.id] ?? [],
             countries: countries(of: item),
             artwork: Artwork(
                 poster: image(of: item, JellyfinAPI.ImageType.primary),
@@ -43,6 +43,7 @@ enum JellyfinItemMapper {
             publicIDs: titleIDs(item.providerIds),
             addedAt: JellyfinCoding.date(item.dateCreated)
         )
+        return collections.applyingSmall(to: mapped, keys: [item.id])
     }
 
     static func episode(
@@ -50,14 +51,14 @@ enum JellyfinItemMapper {
         series: JellyfinItem?,
         networks: [String],
         library: MediaLibrary,
-        collections: [String: [String]]
+        collections: CollectionMemberships
     ) -> MediaItem? {
         let playable = FullLengthVersions.select(versions(of: item), reported: seconds(item.runTimeTicks))
         guard let duration = playable.duration, let seriesID = item.seriesId else { return nil }
         let title = item.name ?? item.seriesName ?? series?.name ?? ""
         let rating = item.officialRating ?? series?.officialRating
-        let memberships = (collections[seriesID] ?? []) + (collections[item.id] ?? [])
-        return MediaItem(
+        let memberships = (collections.large[seriesID] ?? []) + (collections.large[item.id] ?? [])
+        let mapped = MediaItem(
             serverID: library.serverID,
             itemKey: item.id,
             // No global id: episodes match by their public ids, which the merge checks
@@ -100,6 +101,7 @@ enum JellyfinItemMapper {
             publicIDs: titleIDs(item.providerIds),
             addedAt: JellyfinCoding.date(item.dateCreated)
         )
+        return collections.applyingSmall(to: mapped, keys: [seriesID, item.id])
     }
 
     // MARK: - Files

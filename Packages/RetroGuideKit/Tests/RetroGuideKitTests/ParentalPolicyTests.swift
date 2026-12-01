@@ -102,7 +102,7 @@ struct ParentalPolicyTests {
                 "Id": "movie", "Name": "Movie", "RunTimeTicks": 36_000_000_000, "OfficialRating": rating
             ]))
             let plexItem = try #require(PlexItemMapper.movie(plex, library: library, memberships: PlexTagMemberships()))
-            let jellyfinItem = try #require(JellyfinItemMapper.movie(jellyfin, library: library, collections: [:]))
+            let jellyfinItem = try #require(JellyfinItemMapper.movie(jellyfin, library: library, collections: CollectionMemberships()))
             #expect(policy.allows(plexItem) == policy.allows(jellyfinItem))
             #expect(policy.allows(plexItem) == ["G", "PG"].contains(rating))
         }

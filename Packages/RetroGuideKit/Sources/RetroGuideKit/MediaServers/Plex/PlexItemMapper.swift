@@ -5,7 +5,7 @@ import Foundation
 struct PlexTagMemberships: Sendable {
     var genres: [String: [String]] = [:]
     var networks: [String: [String]] = [:]
-    var collections: [String: [String]] = [:]
+    var collections = CollectionMemberships()
 }
 
 /// Converts Plex wire metadata into ``MediaItem`` values.
@@ -17,7 +17,7 @@ enum PlexItemMapper {
     ) -> MediaItem? {
         let playable = FullLengthVersions.select(metadata.versions, reported: seconds(metadata.duration))
         guard let duration = playable.duration else { return nil }
-        return MediaItem(
+        let item = MediaItem(
             serverID: library.serverID,
             itemKey: metadata.ratingKey,
             externalID: metadata.globalGuid,
@@ -32,7 +32,7 @@ enum PlexItemMapper {
             audience: Audience.classify(rating: metadata.contentRating, age: metadata.contentRatingAge),
             genres: merged(memberships.genres[metadata.ratingKey], metadata.genres),
             networks: [],
-            collections: memberships.collections[metadata.ratingKey] ?? [],
+            collections: memberships.collections.large[metadata.ratingKey] ?? [],
             countries: (metadata.countries ?? []).map(\.tag),
             artwork: Artwork(
                 poster: metadata.thumb,
@@ -45,6 +45,7 @@ enum PlexItemMapper {
             publicIDs: titleIDs(of: metadata),
             addedAt: metadata.addedAt.map { Date(timeIntervalSince1970: TimeInterval($0)) }
         )
+        return memberships.collections.applyingSmall(to: item, keys: [metadata.ratingKey])
     }
 
     static func episode(
@@ -58,8 +59,8 @@ enum PlexItemMapper {
               let showKey = metadata.grandparentRatingKey
         else { return nil }
         let rating = metadata.contentRating ?? show?.contentRating
-        let collections = (memberships.collections[showKey] ?? []) + (memberships.collections[metadata.ratingKey] ?? [])
-        return MediaItem(
+        let collections = (memberships.collections.large[showKey] ?? []) + (memberships.collections.large[metadata.ratingKey] ?? [])
+        let item = MediaItem(
             serverID: library.serverID,
             itemKey: metadata.ratingKey,
             externalID: metadata.globalGuid,
@@ -94,6 +95,7 @@ enum PlexItemMapper {
             publicIDs: titleIDs(of: metadata),
             addedAt: metadata.addedAt.map { Date(timeIntervalSince1970: TimeInterval($0)) }
         )
+        return memberships.collections.applyingSmall(to: item, keys: [showKey, metadata.ratingKey])
     }
 
     private static func titleIDs(of metadata: PlexMetadata) -> TitleIDs? {

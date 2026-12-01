@@ -66,16 +66,16 @@ extension PlexLibraryLoader {
         return result
     }
 
-    private func boundedCollections(_ library: MediaLibrary, keys: Set<String>) async throws -> [String: [String]] {
-        guard !keys.isEmpty else { return [:] }
-        var result: [String: [String]] = [:]
+    private func boundedCollections(_ library: MediaLibrary, keys: Set<String>) async throws -> CollectionMemberships {
+        var result = CollectionMemberships()
+        guard !keys.isEmpty else { return result }
         try await context.metadataPages(path: PlexAPI.Path.sectionCollections(library.key)) { collections in
-            for collection in collections where (collection.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems {
+            for collection in collections where (collection.childCount ?? .zero) > .zero {
+                var members: [String] = []
                 try await context.metadataPages(path: PlexAPI.Path.collectionChildren(collection.ratingKey), query: PlexAPI.Trim.keysOnly) { page in
-                    for item in page where keys.contains(item.ratingKey) {
-                        if !(result[item.ratingKey]?.contains(collection.title) ?? false) { result[item.ratingKey, default: []].append(collection.title) }
-                    }
+                    members += page.map(\.ratingKey).filter(keys.contains)
                 }
+                result.add(collection.title, size: collection.childCount ?? members.count, members: members)
             }
         }
         return result

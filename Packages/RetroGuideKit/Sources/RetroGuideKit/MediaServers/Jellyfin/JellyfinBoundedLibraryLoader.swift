@@ -31,24 +31,24 @@ extension JellyfinLibraryLoader {
         return result
     }
 
-    private func boundedCollections(keys: Set<String>) async throws -> [String: [String]] {
-        guard !keys.isEmpty else { return [:] }
-        var result: [String: [String]] = [:]
+    private func boundedCollections(keys: Set<String>) async throws -> CollectionMemberships {
+        var result = CollectionMemberships()
+        guard !keys.isEmpty else { return result }
         try await context.itemPages(query: [
             URLQueryItem(name: "IncludeItemTypes", value: JellyfinAPI.ItemType.boxSet),
             URLQueryItem(name: "Recursive", value: "true"),
             URLQueryItem(name: "Fields", value: "ChildCount"),
         ]) { collections in
-            for collection in collections where (collection.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems {
+            for collection in collections where (collection.childCount ?? .zero) > .zero {
                 guard let name = collection.name, !name.isEmpty else { continue }
+                var members: [String] = []
                 try await context.itemPages(query: [
                     URLQueryItem(name: "ParentId", value: collection.id),
                     URLQueryItem(name: "Fields", value: JellyfinAPI.Fields.idsOnly),
                 ]) { page in
-                    for item in page where keys.contains(item.id) {
-                        if !(result[item.id]?.contains(name) ?? false) { result[item.id, default: []].append(name) }
-                    }
+                    members += page.map(\.id).filter(keys.contains)
                 }
+                result.add(name, size: collection.childCount ?? members.count, members: members)
             }
         }
         return result

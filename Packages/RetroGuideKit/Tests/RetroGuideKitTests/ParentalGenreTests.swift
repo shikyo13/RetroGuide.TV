@@ -72,7 +72,7 @@ struct ParentalGenreTests {
             "Genres": ["Adventure", "Animation"]
         ]))
         let items = [try #require(PlexItemMapper.movie(plex, library: library, memberships: PlexTagMemberships())),
-                     try #require(JellyfinItemMapper.movie(jellyfin, library: library, collections: [:]))]
+                     try #require(JellyfinItemMapper.movie(jellyfin, library: library, collections: CollectionMemberships()))]
         for item in items {
             #expect(Set(item.genres) == ["Adventure", "Animation"])
             #expect(policy.allows(item))

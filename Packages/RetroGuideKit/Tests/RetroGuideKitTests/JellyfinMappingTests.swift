@@ -33,7 +33,7 @@ struct JellyfinMappingTests {
         let fixture = try fixture()
         let networks = JellyfinNetworks(shows: [fixture.series]).networks(of: fixture.series)
         let item = try #require(JellyfinItemMapper.episode(
-            fixture.episode, series: fixture.series, networks: networks, library: library, collections: [:]
+            fixture.episode, series: fixture.series, networks: networks, library: library, collections: CollectionMemberships()
         ))
         #expect(item.series?.episodeCode == "S4 E3")
         #expect(item.series?.externalID?.hasPrefix("tvdb://") == true)
@@ -73,7 +73,7 @@ struct JellyfinMappingTests {
         json["PremiereDate"] = "2008-08-06T00:00:00.0000000Z"
         let episode = try JellyfinCoding.decoder.decode(JellyfinItem.self, from: JSONSerialization.data(withJSONObject: json))
         let networks = JellyfinNetworks(shows: [fixture.series]).networks(of: fixture.series)
-        let item = try #require(JellyfinItemMapper.episode(episode, series: fixture.series, networks: networks, library: library, collections: [:]))
+        let item = try #require(JellyfinItemMapper.episode(episode, series: fixture.series, networks: networks, library: library, collections: CollectionMemberships()))
         #expect(item.released == ISO8601DateFormatter().date(from: "2008-08-06T00:00:00Z"))
     }
 
