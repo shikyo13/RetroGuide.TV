@@ -70,7 +70,9 @@ extension PlexLibraryLoader {
         var result = CollectionMemberships()
         guard !keys.isEmpty else { return result }
         try await context.metadataPages(path: PlexAPI.Path.sectionCollections(library.key)) { collections in
-            for collection in collections where (collection.childCount ?? .zero) > .zero {
+            // Only collections large enough for a channel: an auxiliary catalog (commercials)
+            // never builds custom channels, and this loop asks for each collection in turn.
+            for collection in collections where (collection.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems {
                 var members: [String] = []
                 try await context.metadataPages(path: PlexAPI.Path.collectionChildren(collection.ratingKey), query: PlexAPI.Trim.keysOnly) { page in
                     members += page.map(\.ratingKey).filter(keys.contains)

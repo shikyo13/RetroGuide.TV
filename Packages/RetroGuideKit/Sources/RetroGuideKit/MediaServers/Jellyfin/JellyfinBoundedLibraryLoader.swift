@@ -39,7 +39,9 @@ extension JellyfinLibraryLoader {
             URLQueryItem(name: "Recursive", value: "true"),
             URLQueryItem(name: "Fields", value: "ChildCount"),
         ]) { collections in
-            for collection in collections where (collection.childCount ?? .zero) > .zero {
+            // Only collections large enough for a channel: an auxiliary catalog (commercials)
+            // never builds custom channels, and this loop asks for each collection in turn.
+            for collection in collections where (collection.childCount ?? .zero) >= LineupOptions.Defaults.collectionMinimumItems {
                 guard let name = collection.name, !name.isEmpty else { continue }
                 var members: [String] = []
                 try await context.itemPages(query: [
