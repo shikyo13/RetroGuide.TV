@@ -16,5 +16,8 @@ struct ProUpgradeSheet: View {
                     }
                 }
         }
+        // The sheet covers live TV's PiP window and the ad banner.
+        .environment(\.pictureInPictureClearance, EdgeInsets())
+        .environment(\.adBannerClearance, .zero)
     }
 }

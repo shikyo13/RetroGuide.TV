@@ -86,4 +86,8 @@ enum WatchLayout {
 extension EnvironmentValues {
     /// Room scrolling menus should leave for the picture-in-picture window.
     @Entry var pictureInPictureClearance = EdgeInsets()
+    /// Height of the free version's ad banner under the menus (iPhone and iPad).
+    /// The menus' own safe area doesn't include it, so a bar pinned to their
+    /// bottom edge has to rise above it.
+    @Entry var adBannerClearance: CGFloat = .zero
 }

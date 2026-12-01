@@ -38,7 +38,8 @@ struct SettingsView: View {
                                 SettingsRowLabel(title: String(localized: "Create a channel"), systemImage: "plus.rectangle.on.rectangle", value: nil)
                             }
                         } else {
-                            ProLockedRow(title: String(localized: "Create another channel"), systemImage: "plus.rectangle.on.rectangle")
+                            ProLockedRow(title: String(localized: "Create another channel"),
+                                         systemImage: "plus.rectangle.on.rectangle", featuredBenefit: .customChannels)
                                 .proEntry(.channels)
                         }
                         if !app.parentalControls.policy.isEnabled || !app.parentalControls.policy.usesCustomLineup {

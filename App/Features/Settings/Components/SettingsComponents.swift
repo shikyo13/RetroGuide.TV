@@ -11,6 +11,7 @@ private enum SettingsLayout {
 
 struct SettingsPage<Content: View>: View {
     let title: String
+    var wrapsTitleOnTouch = false
     /// Closes Settings from its first page (Menu on Apple TV, Done on iPhone
     /// and iPad). Pages pushed inside Settings leave it `nil` to go back one level.
     var onExit: (() -> Void)?
@@ -24,9 +25,9 @@ struct SettingsPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
                 #if os(tvOS)
-                Text(title)
-                    .font(Typography.title)
-                    .foregroundStyle(theme.textPrimary)
+                heading
+                #else
+                if wrapsTitleOnTouch { heading }
                 #endif
                 content()
             }
@@ -46,8 +47,8 @@ struct SettingsPage<Content: View>: View {
         .contentMargins(.leading, DesignTokens.Spacing.md, for: .scrollContent)
         .contentMargins(.trailing, DesignTokens.Spacing.md + pictureInPictureClearance.trailing, for: .scrollContent)
         .contentMargins(.bottom, pictureInPictureClearance.bottom, for: .scrollContent)
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationTitle(wrapsTitleOnTouch ? "" : title)
+        .navigationBarTitleDisplayMode(wrapsTitleOnTouch ? .inline : .large)
         .toolbar {
             if let onExit {
                 ToolbarItem(placement: .confirmationAction) {
@@ -56,6 +57,14 @@ struct SettingsPage<Content: View>: View {
             }
         }
         #endif
+    }
+
+    private var heading: some View {
+        Text(title)
+            .font(Typography.title)
+            .foregroundStyle(theme.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 

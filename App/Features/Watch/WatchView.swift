@@ -155,6 +155,7 @@ struct WatchView: View {
         }
         #endif
         .environment(\.pictureInPictureClearance, pictureInPictureClearance)
+        .environment(\.adBannerClearance, bannerHeight)
         #if os(iOS)
         .statusBarHidden(overlay == .none)
         .persistentSystemOverlays(overlay == .none ? .hidden : .automatic)

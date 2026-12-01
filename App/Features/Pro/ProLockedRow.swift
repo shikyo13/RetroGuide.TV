@@ -7,10 +7,11 @@ struct ProLockedRow: View {
     let title: String
     let systemImage: String
     @Environment(\.proEntry) private var entry
+    var featuredBenefit: ProBenefit?
 
     var body: some View {
         NavigationLink {
-            ProUpgradeView().proEntry(entry)
+            ProUpgradeView(featuredBenefit: featuredBenefit).proEntry(entry)
         } label: {
             SettingsRowLabel(title: title, systemImage: systemImage, value: ProLockedRow.badge, accessory: "lock.fill")
         }

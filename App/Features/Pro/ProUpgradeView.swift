@@ -3,13 +3,27 @@ import SwiftUI
 
 /// What RetroGuide Pro includes, with the purchase and restore buttons.
 struct ProUpgradeView: View {
+    private enum Layout {
+        /// Left-aligned under the list on Apple TV; centered in the pinned bar elsewhere.
+        static let controlsAlignment = PlatformMetric.value(tv: HorizontalAlignment.leading, touch: .center)
+        static let statusAlignment = PlatformMetric.value(tv: TextAlignment.leading, touch: .center)
+        static let controlsSpacing = PlatformMetric.value(tv: DesignTokens.Spacing.md, touch: DesignTokens.Spacing.xxs)
+    }
+
+    var featuredBenefit: ProBenefit?
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
     @Environment(\.proEntry) private var entry
 
     var body: some View {
         let pro = app.pro
-        SettingsPage(title: "RetroGuide Pro") {
+        let featured = pro.isPro ? nil : featuredBenefit
+        SettingsPage(title: featured?.title ?? "RetroGuide Pro", wrapsTitleOnTouch: featured != nil) {
+            if let featured {
+                Text(featured.detail)
+                    .font(Typography.bodyEmphasis)
+                    .foregroundStyle(theme.textPrimary)
+            }
             Text(pro.isPro ? "You have RetroGuide Pro. Thank you for supporting the app!" : "One purchase, no subscription. It unlocks Pro on your iPhone, iPad and Apple TV.")
                 .font(Typography.body)
                 .foregroundStyle(theme.textSecondary)
@@ -21,16 +35,21 @@ struct ProUpgradeView: View {
             }
             #endif
             SettingsSection(String(localized: "Included", comment: "Heading above the list of features RetroGuide Pro adds")) {
-                ForEach(ProBenefit.all) { benefit in
+                ForEach(ProBenefit.all.filter { $0.id != featured?.id }) { benefit in
                     ProBenefitRow(benefit: benefit)
                 }
             }
-            #if !os(tvOS)
-            if !pro.isPro {
-                purchaseControls(pro)
-            }
-            #endif
         }
+        #if !os(tvOS)
+        // The pinned bar below already leaves room for the PiP window.
+        .transformEnvironment(\.pictureInPictureClearance) { if !pro.isPro { $0.bottom = .zero } }
+        // Pinned below the list so Upgrade and Restore are always on screen.
+        .safeAreaInset(edge: .bottom, spacing: .zero) {
+            if !pro.isPro {
+                ProPurchaseBar { purchaseControls(pro) }
+            }
+        }
+        #endif
         .task { await pro.loadProductIfNeeded() }
         .onAppear {
             if !pro.isPro { app.recordUsage(.proViewed, detail: entry.rawValue) }
@@ -39,11 +58,14 @@ struct ProUpgradeView: View {
 
     @ViewBuilder
     private func purchaseControls(_ pro: ProStore) -> some View {
-        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+        VStack(alignment: Layout.controlsAlignment, spacing: Layout.controlsSpacing) {
             Button {
                 Task { await pro.purchase() }
             } label: {
                 Label { buyTitle(pro) } icon: { Image(systemName: "star.fill") }
+                    #if !os(tvOS)
+                    .frame(maxWidth: .infinity)
+                    #endif
             }
             .buttonStyle(.retroPrimary)
             .disabled(pro.product == nil || pro.purchaseState == .purchasing || pro.purchaseState == .restoring)
@@ -62,13 +84,19 @@ struct ProUpgradeView: View {
             } label: {
                 Label("Restore Purchase", systemImage: "arrow.clockwise")
             }
+            #if os(tvOS)
             .buttonStyle(.retro)
+            #else
+            .buttonStyle(.retroText)
+            .labelStyle(.titleOnly)
+            #endif
             .disabled(pro.purchaseState == .restoring)
 
             if let status = statusMessage(pro) {
                 Text(status)
                     .font(Typography.caption)
                     .foregroundStyle(theme.textSecondary)
+                    .multilineTextAlignment(Layout.statusAlignment)
             }
         }
     }

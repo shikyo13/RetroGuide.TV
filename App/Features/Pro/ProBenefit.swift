@@ -7,6 +7,13 @@ struct ProBenefit: Identifiable {
     let title: String
     let detail: String
 
+    static let customChannels = ProBenefit(
+        id: "channels",
+        systemImage: "plus.rectangle.on.rectangle",
+        title: String(localized: "Unlimited custom channels"),
+        detail: String(localized: "Build as many of your own channels as you like.")
+    )
+
     static let all: [ProBenefit] = [
         ProBenefit(id: "favorites", systemImage: "star", title: String(localized: "Favorite channels"), detail: String(localized: "Star your channels and browse or surf just your Favorites.")),
         ProBenefit(id: "reminders", systemImage: "bell", title: String(localized: "Program reminders"), detail: String(localized: "Choose upcoming airings and get a reminder when they start.")),
@@ -23,12 +30,7 @@ struct ProBenefit: Identifiable {
             title: String(localized: "Multiple servers"),
             detail: String(localized: "Blend your server and ones shared with you into one lineup.")
         ),
-        ProBenefit(
-            id: "channels",
-            systemImage: "plus.rectangle.on.rectangle",
-            title: String(localized: "Unlimited custom channels"),
-            detail: String(localized: "Build as many of your own channels as you like.")
-        ),
+        customChannels,
         ProBenefit(
             id: "themes",
             systemImage: "paintpalette",
