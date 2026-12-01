@@ -18,7 +18,7 @@ struct FavoriteChannelButton: View {
                              systemImage: app.viewing.isFavorite(channel) ? "star.fill" : "star",
                              value: app.pro.isPro ? favoriteValue : "Pro", accessory: nil)
         }
-        .appSheet(isPresented: $showsUpgrade) { ProUpgradeView().proEntry(.favorites) }
+        .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: .favorites) }
     }
 
     private var favoriteValue: String {

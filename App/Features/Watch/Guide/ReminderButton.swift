@@ -20,6 +20,6 @@ struct ReminderButton: View {
         }
         .buttonStyle(RetroButtonStyle(prominence: isProminent ? .primary : .secondary))
         .disabled(program.start <= .now)
-        .appSheet(isPresented: $showsUpgrade) { ProUpgradeView().proEntry(.reminders) }
+        .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: .reminders) }
     }
 }

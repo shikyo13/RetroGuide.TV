@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		022680C5BED3D2077CF03D32 /* ProUpgradeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E07EEE2C57E067ED1F48172 /* ProUpgradeSheet.swift */; };
 		069184FC024C32FCCFA70966 /* ScheduleFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F85483795CE27FA87CAD2 /* ScheduleFormatting.swift */; };
 		07BE24DAC854FDC5AB82ABD8 /* SignalOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACC72B3AD12BDB45141FB2F /* SignalOverlay.swift */; };
 		08DD0FA98D8F7CA781A327D0 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A4DE5DE7E2781F7B4A3805 /* KeychainStore.swift */; };
@@ -386,6 +387,7 @@
 		3C74D1D89B009950D0839113 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
 		3CD3575816B5CC85380E1B80 /* GuideLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayout.swift; sourceTree = "<group>"; };
 		3CDEA718689A5E8DC19FCCD2 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		3E07EEE2C57E067ED1F48172 /* ProUpgradeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProUpgradeSheet.swift; sourceTree = "<group>"; };
 		3F30F8B65F3394E439B7AB5E /* GuideTouchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideTouchView.swift; sourceTree = "<group>"; };
 		400321D38B8063B8C8749040 /* IndexingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndexingView.swift; sourceTree = "<group>"; };
 		41CD8D5756522A8C8F9A6066 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -1155,6 +1157,7 @@
 				05519101644E79F643199F68 /* ProBenefit.swift */,
 				0699F6E55C75459D294FF850 /* ProEntry.swift */,
 				296C10ED8D5F5E2349EA0734 /* ProLockedRow.swift */,
+				3E07EEE2C57E067ED1F48172 /* ProUpgradeSheet.swift */,
 				F4D658E170DE9E23473337E5 /* ProUpgradeView.swift */,
 			);
 			path = Pro;
@@ -1576,6 +1579,7 @@
 				556D9B060B17303160F3685C /* ProEntry.swift in Sources */,
 				7111305601B451A9EF33D735 /* ProLockedRow.swift in Sources */,
 				8D4FC6F90CC52CF5F1A2059D /* ProStore.swift in Sources */,
+				022680C5BED3D2077CF03D32 /* ProUpgradeSheet.swift in Sources */,
 				2E83CEF7279EF7D79B101B22 /* ProUpgradeView.swift in Sources */,
 				294C31D83369828EB17CD13C /* ProgramReminders.swift in Sources */,
 				AF9F80CCF79978692322149D /* ProgressTrack.swift in Sources */,

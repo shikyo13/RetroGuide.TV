@@ -44,16 +44,7 @@ struct OnboardingFlowView: View {
             }
         }
         .onDisappear { model?.cancel() }
-        .appSheet(isPresented: $showsPro) {
-            NavigationStack {
-                ProUpgradeView().proEntry(.setup)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Done") { showsPro = false }
-                        }
-                    }
-            }
-        }
+        .appSheet(isPresented: $showsPro) { ProUpgradeSheet(entry: .setup) }
     }
 
     /// Each server's libraries lead to the ready screen, which adds another

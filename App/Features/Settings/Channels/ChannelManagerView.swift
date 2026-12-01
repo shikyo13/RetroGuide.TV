@@ -105,7 +105,7 @@ private struct ChannelListRow: View {
             }
             .channelRowIconStyle()
         }
-        .appSheet(isPresented: $showsUpgrade) { ProUpgradeView().proEntry(.channels) }
+        .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: .channels) }
     }
 
     private var isFavorite: Bool { app.viewing.isFavorite(channel) }
