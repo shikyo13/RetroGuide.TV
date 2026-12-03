@@ -362,7 +362,9 @@ final class AppModel {
         store.startupIncomplete = true
         startConnectedSession()
         let startupSession = sessionGeneration
-        if let cachedAt = servers.oldestRefresh {
+        // Starts from whatever libraries are saved, even if not every
+        // server's is: a missing one loads in the background.
+        if let cachedAt = servers.oldestCachedRefresh {
             lastRefreshed = cachedAt
             await rebuildIndexAndLineup()
             guard startupSession == sessionGeneration else { return }
@@ -372,7 +374,7 @@ final class AppModel {
             // Find each server's current address before refreshing from it,
             // in case the network changed since the last session.
             await refreshConnections()
-            if Date.now.timeIntervalSince(cachedAt) > Refresh.staleAfter {
+            if !servers.isFullyCached || Date.now.timeIntervalSince(cachedAt) > Refresh.staleAfter {
                 await refreshLibrary()
             }
         } else {
@@ -698,6 +700,7 @@ final class AppModel {
         }
         do {
             let hadFailures = try await servers.refreshAll(
+                publishesFirstServer: showsProgress,
                 progress: { [weak self] progress in
                     guard let self, session == sessionGeneration, showsProgress, phase != .ready else { return }
                     phase = .indexing(progress)

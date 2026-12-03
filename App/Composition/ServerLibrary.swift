@@ -103,11 +103,15 @@ final class ServerLibrary {
     /// Includes offline servers so saved content selections keep their known identities.
     var knownSnapshots: [LibrarySnapshot] { accounts.compactMap { snapshots[$0.id] } }
 
-    /// When the oldest cached library was indexed, or `nil` if any server has no cache.
-    var oldestRefresh: Date? {
-        let dates = accounts.map { snapshots[$0.id]?.refreshedAt }
-        guard !dates.isEmpty, !dates.contains(where: { $0 == nil }) else { return nil }
-        return dates.compactMap { $0 }.min()
+    /// When the oldest saved library was indexed, among the servers that have
+    /// one, or `nil` if none has.
+    var oldestCachedRefresh: Date? {
+        accounts.compactMap { snapshots[$0.id]?.refreshedAt }.min()
+    }
+
+    /// Whether every server has a saved library (the system may clear them).
+    var isFullyCached: Bool {
+        accounts.allSatisfy { snapshots[$0.id] != nil }
     }
 
     func libraries(forServer serverID: String) async throws -> [MediaLibrary] {
@@ -255,9 +259,13 @@ final class ServerLibrary {
     /// Downloads servers in parallel, then constructs channels from the completed
     /// set before saving caches. Cancellation leaves the prior snapshots intact.
     /// Unreachable servers are excluded; throws if all servers fail.
+    /// - Parameter publishesFirstServer: when there is nothing to watch yet,
+    ///   channels are built as soon as one server is done, so a slower (or
+    ///   unreachable) one doesn't hold up the first picture; the rest join after.
     /// - Returns: whether any server failed.
     @discardableResult
     func refreshAll(
+        publishesFirstServer: Bool = false,
         progress: @escaping @MainActor (LibraryLoadProgress) -> Void,
         onServerReady: @escaping @MainActor () async -> Void
     ) async throws -> Bool {
@@ -273,6 +281,11 @@ final class ServerLibrary {
         var failures: [Error] = []
         var completed: [(ServerAccount, LibrarySnapshot)] = []
         var failed: [ServerAccount] = []
+        // Downloads stay provisional until channel construction completes:
+        // cancellation restores these and never saves partial downloads.
+        let previousSnapshots = snapshots
+        let previousStatus = status
+        var publishedEarly = false
         await withTaskGroup(of: (ServerAccount, Result<LibrarySnapshot, Error>).self) { group in
             for account in accounts {
                 guard let client = registry.client(for: account.id) else { continue }
@@ -296,6 +309,13 @@ final class ServerLibrary {
                 case let .success(snapshot):
                     completed.append((account, snapshot))
                     aggregator.finish(serverID: account.id, succeeded: true)
+                    let othersPending = completed.count + failed.count < accounts.count
+                    if publishesFirstServer, !publishedEarly, othersPending {
+                        publishedEarly = true
+                        snapshots[account.id] = snapshot
+                        status[account.id] = .online
+                        await onServerReady()
+                    }
                 case let .failure(error):
                     failed.append(account)
                     failures.append(error)
@@ -303,14 +323,20 @@ final class ServerLibrary {
                 }
             }
         }
-        try Task.checkCancellation()
+        // Cancelled, maybe after a first server went on air: back to the prior state.
+        let restorePrevious = {
+            for account in accounts where self.isCurrent(account) {
+                self.snapshots[account.id] = previousSnapshots[account.id]
+                self.status[account.id] = previousStatus[account.id]
+            }
+        }
+        if Task.isCancelled {
+            restorePrevious()
+            throw CancellationError()
+        }
         if let failure = failures.first, failures.count == accounts.count {
             throw failure
         }
-        // Keep downloads provisional until channel construction completes.
-        // Cancellation restores the prior cache and never writes partial downloads.
-        let previousSnapshots = snapshots
-        let previousStatus = status
         for (account, snapshot) in completed where isCurrent(account) {
             snapshots[account.id] = snapshot
             status[account.id] = .online
@@ -318,10 +344,7 @@ final class ServerLibrary {
         for account in failed where isCurrent(account) { status[account.id] = .offline }
         if !completed.isEmpty { await onServerReady() }
         if Task.isCancelled {
-            for account in accounts where isCurrent(account) {
-                snapshots[account.id] = previousSnapshots[account.id]
-                status[account.id] = previousStatus[account.id]
-            }
+            restorePrevious()
             throw CancellationError()
         }
         for (account, snapshot) in completed where isCurrent(account) {
