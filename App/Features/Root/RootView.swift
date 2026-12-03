@@ -6,10 +6,10 @@ struct RootView: View {
 
     @State private var showsStartupSettings = false
 
-    private var startupActionTitle: LocalizedStringKey {
+    private var isLoadingChannels: Bool {
         switch model.phase {
-        case .launching, .indexing: "Cancel Channel Loading"
-        default: "Manage Servers and Libraries"
+        case .launching, .indexing: true
+        default: false
         }
     }
 
@@ -40,16 +40,17 @@ struct RootView: View {
         }
         .overlay(alignment: .bottom) {
             if model.phase != .ready && model.phase != .onboarding && model.servers.hasServers {
-                Button(startupActionTitle) {
-                    switch model.phase {
-                    case .launching, .indexing:
-                        model.cancelStartup()
-                    default:
-                        model.manageStartup()
-                        showsStartupSettings = true
+                Group {
+                    if isLoadingChannels {
+                        CancelLoadingButton()
+                    } else {
+                        Button("Manage Servers and Libraries") {
+                            model.manageStartup()
+                            showsStartupSettings = true
+                        }
+                        .buttonStyle(.retro)
                     }
                 }
-                .buttonStyle(.retro)
                 .padding(DesignTokens.Spacing.xl)
             }
         }

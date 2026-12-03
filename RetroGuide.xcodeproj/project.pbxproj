@@ -23,6 +23,7 @@
 		13535A2983FE766E44C7B60A /* PlacementText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE33F5C6380C978AE3E2616A /* PlacementText.swift */; };
 		14A5B0E5118164FD144DA680 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; platformFilters = (ios, ); productRef = F3A64A1F2A2BBE821A2B26E1 /* GoogleUserMessagingPlatform */; };
 		1519C7C4A3D7CF0977B65BDB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187AFD75F0AE0640CC040E41 /* RootView.swift */; };
+		1601984CB71D89B52BC7EB64 /* CancelLoadingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3804EF79991272A6A446DE49 /* CancelLoadingButton.swift */; };
 		1621D2170E71F4484C39983B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C5C915609130F57A5F8D278 /* Assets.xcassets */; };
 		1653642F5EE272B581D64B87 /* PlayerChromeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0DF0549433E240368F45D75 /* PlayerChromeView.swift */; };
 		1704EAFFCD1380089B72BE51 /* AppModel+Usage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963B3F2FED7B7B2C1B9A70AA /* AppModel+Usage.swift */; };
@@ -384,6 +385,7 @@
 		36D15C140109F74936BB96A8 /* SampleBufferFrameCopier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleBufferFrameCopier.swift; sourceTree = "<group>"; };
 		375275F966C6A54E256081C1 /* WatchOptionsButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchOptionsButton.swift; sourceTree = "<group>"; };
 		37BDABCB3CBA894BBA772DE7 /* LoopbackPlaybackRelayExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopbackPlaybackRelayExchange.swift; sourceTree = "<group>"; };
+		3804EF79991272A6A446DE49 /* CancelLoadingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CancelLoadingButton.swift; sourceTree = "<group>"; };
 		38E2FADE8D0D4FF56F141FCB /* ChannelBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelBadge.swift; sourceTree = "<group>"; };
 		3933430448AF3B606CA85CF3 /* ChannelManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelManagerView.swift; sourceTree = "<group>"; };
 		39F7880DEA5886D79C537900 /* PlayerCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerCommand.swift; sourceTree = "<group>"; };
@@ -602,6 +604,7 @@
 			isa = PBXGroup;
 			children = (
 				A4BA6883D2530D8CCFF1BC0D /* AppEnvironment.swift */,
+				3804EF79991272A6A446DE49 /* CancelLoadingButton.swift */,
 				1D9DDD4AB63AB0D2F04F3DC1 /* FailureView.swift */,
 				400321D38B8063B8C8749040 /* IndexingView.swift */,
 				EFAACA5FC2EAC37012DF71EE /* RemoteCommands.swift */,
@@ -1464,6 +1467,7 @@
 				BD7728AE191FFDAE0A5009B3 /* AudioRouteProbe.swift in Sources */,
 				DDEDF921EAA3FF540E68EE87 /* BannerAdView.swift in Sources */,
 				CDB14AEAB71D26F37081A975 /* BrandMark.swift in Sources */,
+				1601984CB71D89B52BC7EB64 /* CancelLoadingButton.swift in Sources */,
 				1DCEFF3ED55554777BEC0F68 /* ChannelBadge.swift in Sources */,
 				CE1C01DE51D07F70A4F400D0 /* ChannelBanner.swift in Sources */,
 				C1EA2922B2E0452CFF105621 /* ChannelDetailView.swift in Sources */,
