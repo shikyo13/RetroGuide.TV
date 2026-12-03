@@ -187,7 +187,7 @@ def test_usage_reasons_match_the_app():
     import re
     from pathlib import Path
     from attribution.usage import (REASONS, PROBLEMS, STEPS, LOCATIONS, PLAYERS, TUNE_TIMES, WATCH_TIMES,
-                                   PRO_ENTRIES, PURCHASE_STEPS)
+                                   PRO_ENTRIES, PURCHASE_STEPS, LOAD_KINDS, LOAD_OUTCOMES, LOAD_TIMES)
     swift = (Path(__file__).parents[3] / 'Packages/RetroGuideKit/Sources/RetroGuideKit/Attribution/UsageEvent.swift').read_text()
     def cases(enum):
         body = swift.split(f'enum {enum}:')[1].split('\n    }\n')[0]
@@ -198,10 +198,12 @@ def test_usage_reasons_match_the_app():
     assert cases('Location') == LOCATIONS
     assert cases('Player') == set(PLAYERS) and cases('ProEntry') == PRO_ENTRIES
     assert cases('PurchaseStep') == PURCHASE_STEPS
+    assert cases('LoadKind') == set(LOAD_KINDS) and cases('LoadOutcome') == set(LOAD_OUTCOMES)
     def raw(enum):
         body = swift.split(f'enum {enum}:')[1].split('\n    }\n')[0]
         return set(re.findall(r'^\s+case \w+ = "([^"]+)"', body, re.M))
     assert raw('TuneTime') == set(TUNE_TIMES) and raw('WatchTime') == WATCH_TIMES
+    assert raw('LoadTime') == set(LOAD_TIMES)
     names = set(re.findall(r'^\s+case (\w+)\s*$', swift.split('enum Name:')[1].split('\n    }\n')[0], re.M))
     from attribution.usage import EVENTS, BUILD_EVENTS
     assert names == set(EVENTS) | BUILD_EVENTS
@@ -258,12 +260,13 @@ def test_player_events_and_system_version_are_kept(tmp_path, setup):
     assert register(client,identifier).status_code == 200
     events = [('played','apple'), ('playerFailed','apple.timeout'), ('playerStalled','retroguide.away'),
               ('tuneTime','apple.1-3s'), ('watchTime','1h'), ('proViewed','guide'), ('proPurchase','cancelled'),
-              ('crashed','20261124.2'), ('hung','20261124.2'),
-              ('playerFailed','vlc.timeout'), ('crashed','1.11.4'), ('tuneTime','apple.2s')]
+              ('crashed','20261124.2'), ('hung','20261124.2'), ('libraryLoad','again.cancelled.10-30s'),
+              ('playerFailed','vlc.timeout'), ('crashed','1.11.4'), ('tuneTime','apple.2s'),
+              ('libraryLoad','again.cancelled'), ('libraryLoad','later.shown.0-10s')]
     response = client.post(f'/v1/installations/{identifier}/usage', headers={'Authorization':f'Bearer {SECRET}'},
         json={'platform':'iPhone', 'version':'1.11.4', 'os':'27', 'storefront':'USA',
               'events':[{'name':n, 'detail':d, 'day':today} for n,d in events]})
-    assert response.json() == {'accepted':9}
+    assert response.json() == {'accepted':10}
     with db.connection() as c:
         assert c.execute('SELECT os FROM installation_context').fetchone()['os'] == '27'
     old = tmp_path/'old.sqlite'

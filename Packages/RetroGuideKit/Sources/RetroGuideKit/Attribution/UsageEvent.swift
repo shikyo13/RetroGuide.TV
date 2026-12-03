@@ -39,6 +39,9 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         case playerStalled
         /// How long a channel change took to show a picture. Detail: `player.time` (``TuneTime``).
         case tuneTime
+        /// A full-screen channel load (nothing to show until it ended) ended.
+        /// Detail: `kind.outcome.time` (``libraryLoadDetail(_:_:seconds:)``).
+        case libraryLoad
         /// Programs played for at least this long today. Detail: ``WatchTime``.
         case watchTime
         /// A step of buying Pro. Detail: ``PurchaseStep``.
@@ -82,6 +85,47 @@ public struct UsageEvent: Codable, Hashable, Sendable {
             default: self = .longer
             }
         }
+    }
+
+    /// Which full-screen channel load it was.
+    public enum LoadKind: String, Sendable, CaseIterable {
+        /// No channel had played on this device yet: the load after setup,
+        /// or a first load that didn't finish before.
+        case first
+        /// Channels had played here before, but no saved library was left
+        /// to start from (the system may clear it).
+        case again
+    }
+
+    /// How a full-screen channel load ended.
+    public enum LoadOutcome: String, Sendable, CaseIterable {
+        case shown
+        case failed
+        case cancelled
+    }
+
+    /// How long a full-screen channel load lasted, in coarse buckets.
+    public enum LoadTime: String, Sendable, CaseIterable {
+        case underTen = "0-10s"
+        case underThirty = "10-30s"
+        case underMinute = "30-60s"
+        case underThreeMinutes = "1-3m"
+        case longer = "3m+"
+
+        public init(seconds: Double) {
+            switch seconds {
+            case ..<10: self = .underTen
+            case ..<30: self = .underThirty
+            case ..<60: self = .underMinute
+            case ..<180: self = .underThreeMinutes
+            default: self = .longer
+            }
+        }
+    }
+
+    /// `kind.outcome.time`, the detail of ``Name/libraryLoad``.
+    public static func libraryLoadDetail(_ kind: LoadKind, _ outcome: LoadOutcome, seconds: Double) -> String {
+        "\(kind.rawValue).\(outcome.rawValue).\(LoadTime(seconds: seconds).rawValue)"
     }
 
     /// Daily playing time thresholds, each reported once a day when crossed.

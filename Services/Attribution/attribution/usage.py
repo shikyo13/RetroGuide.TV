@@ -29,6 +29,10 @@ WATCH_TIMES = {'15m', '1h', '3h', '6h'}
 PRO_ENTRIES = {'settings', 'theme', 'channels', 'favorites', 'guide', 'reminders', 'setup', 'servers',
                'schedule', 'topShelf', 'widgets', 'other'}
 PURCHASE_STEPS = {'started', 'completed', 'pending', 'cancelled', 'failed', 'unverified'}
+# UsageEvent.LoadKind, LoadOutcome and LoadTime: a full-screen channel load, `kind.outcome.time`.
+LOAD_KINDS = ('first', 'again')
+LOAD_OUTCOMES = ('shown', 'failed', 'cancelled')
+LOAD_TIMES = ('0-10s', '10-30s', '30-60s', '1-3m', '3m+')
 
 def per_player(values):
     """Details of the form `player.value`, such as `apple.timeout`."""
@@ -51,6 +55,7 @@ EVENTS = {
     'playerStalled': per_player(LOCATIONS),
     'tuneTime': per_player(TUNE_TIMES),
     'watchTime': WATCH_TIMES,
+    'libraryLoad': {f'{k}.{o}.{t}' for k in LOAD_KINDS for o in LOAD_OUTCOMES for t in LOAD_TIMES},
     'proPurchase': PURCHASE_STEPS,
     'ratingRequested': {''},
     'rateTapped': {''},

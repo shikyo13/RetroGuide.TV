@@ -7,6 +7,21 @@ extension AppModel {
         PurchaseAttribution.shared.record(UsageEvent(name, detail: detail))
     }
 
+    /// Channels started loading with nothing to show meanwhile. Whether a
+    /// channel ever played here tells a first load from one that had to start
+    /// over (no saved library left).
+    func beginFullScreenLoad() {
+        fullScreenLoad = (store.lastChannelID == nil ? .first : .again, ContinuousClock.now)
+    }
+
+    /// The full-screen load ended: how, and how long it took.
+    func endFullScreenLoad(_ outcome: UsageEvent.LoadOutcome) {
+        guard let load = fullScreenLoad else { return }
+        fullScreenLoad = nil
+        let elapsed = (ContinuousClock.now - load.started) / .seconds(1)
+        recordUsage(.libraryLoad, detail: UsageEvent.libraryLoadDetail(load.kind, outcome, seconds: elapsed))
+    }
+
     /// An event about what the player in use did, such as `apple.timeout`.
     func recordPlayerUsage(_ name: UsageEvent.Name, _ value: some RawRepresentable<String>) {
         recordUsage(name, detail: UsageEvent.detail(currentPlayer, value))

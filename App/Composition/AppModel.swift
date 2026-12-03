@@ -42,6 +42,7 @@ final class AppModel {
         let failed = Phase.failed(message)
         guard phase != failed else { return }
         recordUsage(.libraryFailed, detail: reason.rawValue)
+        endFullScreenLoad(reason == .cancelled ? .cancelled : .failed)
         phase = failed
     }
     private(set) var lineup: [Channel] = []
@@ -59,6 +60,8 @@ final class AppModel {
     /// a server was added): run another with the latest settings after.
     @ObservationIgnored private var refreshPending = false
     @ObservationIgnored private var refreshWork: Task<Void, Never>?
+    /// The full-screen channel load under way, for ``UsageEvent/Name/libraryLoad``.
+    @ObservationIgnored var fullScreenLoad: (kind: UsageEvent.LoadKind, started: ContinuousClock.Instant)?
     /// The lineup build in progress, and whether another was asked for
     /// meanwhile: builds run one at a time, and the next one uses the latest
     /// settings, however many changes came in.
@@ -637,6 +640,7 @@ final class AppModel {
         syncedSettingsRefresh?.cancel()
         isManagingStartup = false
         store.startupIncomplete = false
+        fullScreenLoad = nil
         sessionGeneration += 1
         refreshPending = false
         isSessionStarted = false
@@ -697,6 +701,7 @@ final class AppModel {
         if showsProgress {
             store.startupIncomplete = true
             phase = .indexing(LibraryLoadProgress(fraction: .zero, message: String(localized: "Connecting…")))
+            beginFullScreenLoad()
         }
         do {
             let hadFailures = try await servers.refreshAll(
@@ -975,6 +980,7 @@ final class AppModel {
     private func goOnAir() {
         guard !isManagingStartup, phase != .ready else { return }
         store.startupIncomplete = false
+        endFullScreenLoad(.shown)
         phase = .ready
         turnOn()
     }
