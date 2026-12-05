@@ -10,6 +10,8 @@ final class RatingPrompter {
         static let pacing = "ratings.pacing.v1"
         /// Set once the viewer chose to rate from Settings.
         static let choseToRate = "ratings.choseToRate.v1"
+        /// Set by a Pro purchase, cleared by the next request.
+        static let boughtPro = "ratings.boughtPro.v1"
     }
 
     private enum Timing {
@@ -28,8 +30,9 @@ final class RatingPrompter {
     }
 
     var isRequestDue: Bool {
-        !defaults.bool(forKey: Key.choseToRate)
-            && Date.now.timeIntervalSince(createdAt) >= Timing.settleTime
+        guard !defaults.bool(forKey: Key.choseToRate) else { return false }
+        if defaults.bool(forKey: Key.boughtPro), pacing.allowsRequestAfterPurchase() { return true }
+        return Date.now.timeIntervalSince(createdAt) >= Timing.settleTime
             && pacing.isRequestDue(version: AppIdentity.version)
     }
 
@@ -40,12 +43,18 @@ final class RatingPrompter {
 
     func requested() {
         pacing.requested(version: AppIdentity.version)
+        defaults.removeObject(forKey: Key.boughtPro)
         save()
     }
 
     /// The viewer went to rate by choice: never ask again.
     static func choseToRate(defaults: UserDefaults = .standard) {
         defaults.set(true, forKey: Key.choseToRate)
+    }
+
+    /// Pro was just bought: ask at the next good moment (back on the guide).
+    static func boughtPro(defaults: UserDefaults = .standard) {
+        defaults.set(true, forKey: Key.boughtPro)
     }
 
     private func save() {

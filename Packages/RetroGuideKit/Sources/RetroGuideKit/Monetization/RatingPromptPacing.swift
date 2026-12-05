@@ -50,6 +50,13 @@ public struct RatingPromptPacing: Codable, Sendable, Hashable {
         return hasPassed(days: Self.minimumDaysBetweenRequests, by: now) && watchedSince >= Self.requestInterval
     }
 
+    /// Whether a request may follow a Pro purchase: if none was made yet, or
+    /// the last was at least the follow-up gap ago (the system still decides
+    /// whether to show it, at most three times a year).
+    public func allowsRequestAfterPurchase(now: Date = .now) -> Bool {
+        watchedAtLastRequest == nil || hasPassed(days: Self.daysBeforeFollowUp, by: now)
+    }
+
     /// Only the first request has been made. Pacing saved before requests
     /// were counted is treated the same way.
     private var isFollowUpNext: Bool {

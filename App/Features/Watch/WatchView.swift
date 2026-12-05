@@ -114,7 +114,7 @@ struct WatchView: View {
         .watchOptions(isPresented: $isShowingOptions, tuner: tuner)
         #if os(iOS)
         .freeVersionAds(isWatchingFullScreen: overlay == .none, isGuideOpen: overlay == .guide, tuner: tuner, bannerHeight: $bannerHeight)
-        .ratingPrompt(isWatchingFullScreen: overlay == .none, finishedTasks: finishedTasks, tuner: tuner)
+        .ratingPrompt(finishedTasks: finishedTasks, tuner: tuner)
         #endif
         .onChange(of: overlay) { _, current in
             isGuideTopBarActive = false

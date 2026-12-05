@@ -76,6 +76,9 @@ final class ProStore {
                 let verified = await handle(verification)
                 purchaseState = verified ? .idle : .unverified
                 record(verified ? .completed : .unverified)
+                #if os(iOS)
+                if verified { RatingPrompter.boughtPro() }
+                #endif
             case .pending:
                 purchaseState = .pending
                 record(.pending)
