@@ -66,7 +66,7 @@ struct ChannelPlacementControls: View {
                     Text("It stays on your other channels. You can put it back any time in Settings › Advanced › Removed from channels.")
                 }
             } else {
-                note(String(localized: "Removing a show from a channel is part of RetroGuide Pro (Settings › RetroGuide Pro)."))
+                ProLockedButton(title: removeTitle, systemImage: "minus.circle", entry: .other)
             }
         }
     }

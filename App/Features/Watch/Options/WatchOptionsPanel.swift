@@ -271,6 +271,15 @@ struct WatchOptionsPanel: View {
 
     @ViewBuilder
     private func scheduleOrder(for channel: Channel) -> some View {
+        if app.pro.access.canChangeScheduling {
+            scheduleOrderMenu(for: channel)
+        } else {
+            ProLockedButton(title: String(localized: "Schedule order"), systemImage: "shuffle", entry: .schedule)
+        }
+    }
+
+    @ViewBuilder
+    private func scheduleOrderMenu(for channel: Channel) -> some View {
         let current = pendingOrdering ?? channel.definition.ordering
         OptionMenu(
             title: String(localized: "Schedule order"),
@@ -285,18 +294,13 @@ struct WatchOptionsPanel: View {
                 }
             )
         )
-        .disabled(!app.pro.access.canChangeScheduling)
         .onChange(of: channel.definition.ordering) { _, ordering in
             if ordering == pendingOrdering {
                 pendingOrdering = nil
             }
         }
-        if app.pro.access.canChangeScheduling {
-            note(current.explanation)
-            ScheduleUpdatingNote(isVisible: pendingOrdering != nil && app.isRebuildingLineup)
-        } else {
-            note(String(localized: "Changing a channel's schedule order is part of RetroGuide Pro (Settings › RetroGuide Pro)."))
-        }
+        note(current.explanation)
+        ScheduleUpdatingNote(isVisible: pendingOrdering != nil && app.isRebuildingLineup)
     }
 
     private func note(_ text: String) -> some View {

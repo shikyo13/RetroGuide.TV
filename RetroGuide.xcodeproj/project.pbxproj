@@ -276,6 +276,7 @@
 		FAC9EB776A297E606ABBD669 /* SleepTimerControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E5FB2AF3157DFB718A5D2E /* SleepTimerControl.swift */; };
 		FBD9B4A0858153289DA317B6 /* AcknowledgementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF4A2BB25F60A315CAD8D8E /* AcknowledgementsView.swift */; };
 		FCDEF2C219A775F3D0FF6855 /* WatchLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837678E87635D37172F0F4C4 /* WatchLayout.swift */; };
+		FD2B6C504FB2A88168A35CAC /* ProLockedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E4E850C07BE985010DA32D /* ProLockedButton.swift */; };
 		FD39C11B45FADE82687C23B6 /* GuideRemoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B12779CAF7F8DACCCBA2209 /* GuideRemoteView.swift */; };
 /* End PBXBuildFile section */
 
@@ -472,6 +473,7 @@
 		91D49E2B4B545E6F01BF4C29 /* SearchResultRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultRow.swift; sourceTree = "<group>"; };
 		922045A46943D0123F6F2AC5 /* ColumnWidth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColumnWidth.swift; sourceTree = "<group>"; };
 		93683E074553CFCA34A85900 /* RetroGuideWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RetroGuideWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		94E4E850C07BE985010DA32D /* ProLockedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProLockedButton.swift; sourceTree = "<group>"; };
 		9510907E446131660CB70046 /* ChannelGroupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelGroupsView.swift; sourceTree = "<group>"; };
 		951F5DFC124BA4D294186661 /* TopShelfSettingsRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopShelfSettingsRows.swift; sourceTree = "<group>"; };
 		95843027416E7A2D02D29C52 /* NetworkChangeMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkChangeMonitor.swift; sourceTree = "<group>"; };
@@ -1164,6 +1166,7 @@
 			children = (
 				05519101644E79F643199F68 /* ProBenefit.swift */,
 				0699F6E55C75459D294FF850 /* ProEntry.swift */,
+				94E4E850C07BE985010DA32D /* ProLockedButton.swift */,
 				296C10ED8D5F5E2349EA0734 /* ProLockedRow.swift */,
 				FF444B70D0E1767E935EF0A5 /* ProPurchaseBar.swift */,
 				3E07EEE2C57E067ED1F48172 /* ProUpgradeSheet.swift */,
@@ -1587,6 +1590,7 @@
 				DA0C1C0E6B8087F61A515128 /* PrivacyChoicesRow.swift in Sources */,
 				4D1779D0C89EC62F0E6CE1DD /* ProBenefit.swift in Sources */,
 				556D9B060B17303160F3685C /* ProEntry.swift in Sources */,
+				FD2B6C504FB2A88168A35CAC /* ProLockedButton.swift in Sources */,
 				7111305601B451A9EF33D735 /* ProLockedRow.swift in Sources */,
 				7BAF26DFD393794AF0B5B37A /* ProPurchaseBar.swift in Sources */,
 				8D4FC6F90CC52CF5F1A2059D /* ProStore.swift in Sources */,
