@@ -39294,6 +39294,155 @@
         }
       }
     },
+    "Enjoying %@?" : {
+      "comment" : "Heading beside the code that opens the App Store review page",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ উপভোগ করছেন?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Líbí se vám %@?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefällt dir %@?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Te gusta %@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous aimez %@ ?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ગમે છે?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ पसंद आ रहा है?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti piace %@?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を楽しんでいますか？"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ಇಷ್ಟವಾಗುತ್ತಿದೆಯೇ?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 마음에 드세요?"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ഇഷ്ടമാകുന്നുണ്ടോ?"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ आवडत आहे का?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevalt %@?"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ଭଲ ଲାଗୁଛି କି?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ %@ ਪਸੰਦ ਆ ਰਿਹਾ ਹੈ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podoba ci się %@?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Está gostando do %@?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нравится %@?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gillar du %@?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ பிடித்திருக்கிறதா?"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ నచ్చిందా?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜欢 %@ 吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "喜歡 %@ 嗎？"
+          }
+        }
+      }
+    },
     "Enter %lld–%lld minutes." : {
       "localizations" : {
         "en" : {
@@ -73847,6 +73996,155 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ସେଭ୍ ହେଉଛି…"
+          }
+        }
+      }
+    },
+    "Scan the code with your iPhone or iPad camera to rate it on the App Store. A rating takes a few seconds and helps other people find the app." : {
+      "comment" : "Beside the code that opens the App Store review page on a phone",
+      "localizations" : {
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store-এ রেটিং দিতে আপনার iPhone বা iPad-এর ক্যামেরা দিয়ে কোডটি স্ক্যান করুন। রেটিং দিতে কয়েক সেকেন্ড লাগে এবং এতে অন্যরা অ্যাপটি খুঁজে পান।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenujte kód fotoaparátem iPhonu nebo iPadu a ohodnoťte aplikaci v App Storu. Hodnocení zabere pár sekund a pomůže ostatním aplikaci najít."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne den Code mit der Kamera deines iPhone oder iPad, um die App im App Store zu bewerten. Das dauert nur ein paar Sekunden und hilft anderen, die App zu finden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea el código con la cámara de tu iPhone o iPad para calificarla en el App Store. Calificar toma unos segundos y ayuda a otras personas a encontrar la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez le code avec l’appareil photo de votre iPhone ou iPad pour noter l’app sur l’App Store. Cela ne prend que quelques secondes et aide d’autres personnes à la trouver."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store પર રેટિંગ આપવા માટે તમારા iPhone અથવા iPadના કેમેરાથી કોડ સ્કેન કરો. રેટિંગમાં થોડી સેકન્ડ લાગે છે અને બીજાને ઍપ શોધવામાં મદદ મળે છે."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store पर रेटिंग देने के लिए अपने iPhone या iPad के कैमरे से कोड स्कैन करें। रेटिंग देने में कुछ ही सेकंड लगते हैं और इससे दूसरों को ऐप ढूंढने में मदद मिलती है।"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inquadra il codice con la fotocamera di iPhone o iPad per valutare l’app sull’App Store. Bastano pochi secondi e aiuta altre persone a trovarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneまたはiPadのカメラでコードを読み取ると、App Storeで評価できます。評価は数秒で終わり、ほかの人がアプリを見つける助けになります。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಲು ನಿಮ್ಮ iPhone ಅಥವಾ iPad ಕ್ಯಾಮೆರಾದಿಂದ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ರೇಟಿಂಗ್‌ಗೆ ಕೆಲವೇ ಸೆಕೆಂಡುಗಳು ಸಾಕು ಮತ್ತು ಇತರರು ಆ್ಯಪ್ ಹುಡುಕಲು ಇದು ನೆರವಾಗುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이나 iPad 카메라로 코드를 스캔하면 App Store에서 평가할 수 있습니다. 평가는 몇 초면 끝나며 다른 사람이 앱을 찾는 데 도움이 됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store-ൽ റേറ്റ് ചെയ്യാൻ നിങ്ങളുടെ iPhone അല്ലെങ്കിൽ iPad ക്യാമറ ഉപയോഗിച്ച് കോഡ് സ്കാൻ ചെയ്യുക. റേറ്റിംഗിന് കുറച്ച് സെക്കൻഡുകൾ മതി, മറ്റുള്ളവർക്ക് ആപ്പ് കണ്ടെത്താൻ ഇത് സഹായിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store वर रेटिंग देण्यासाठी तुमच्या iPhone किंवा iPad च्या कॅमेऱ्याने कोड स्कॅन करा. रेटिंगला काही सेकंद लागतात आणि इतरांना ॲप शोधण्यास मदत होते."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan de code met de camera van je iPhone of iPad om de app te beoordelen in de App Store. Dat kost een paar seconden en helpt anderen de app te vinden."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Storeରେ ରେଟିଂ ଦେବା ପାଇଁ ଆପଣଙ୍କ iPhone କିମ୍ବା iPad କ୍ୟାମେରାରେ କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ। ରେଟିଂ ଦେବାକୁ କିଛି ସେକେଣ୍ଡ ଲାଗେ ଏବଂ ଅନ୍ୟମାନଙ୍କୁ ଆପ୍ ଖୋଜିବାରେ ସାହାଯ୍ୟ କରେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store ’ਤੇ ਰੇਟਿੰਗ ਦੇਣ ਲਈ ਆਪਣੇ iPhone ਜਾਂ iPad ਦੇ ਕੈਮਰੇ ਨਾਲ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਰੇਟਿੰਗ ਵਿੱਚ ਕੁਝ ਸਕਿੰਟ ਲੱਗਦੇ ਹਨ ਅਤੇ ਇਸ ਨਾਲ ਹੋਰਾਂ ਨੂੰ ਐਪ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj kod aparatem iPhone’a lub iPada, aby ocenić aplikację w App Store. Zajmie to kilka sekund i pomoże innym znaleźć aplikację."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneie o código com a câmera do iPhone ou iPad para avaliar o app na App Store. Leva só alguns segundos e ajuda outras pessoas a encontrá-lo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте код камерой iPhone или iPad, чтобы оценить приложение в App Store. Это займёт пару секунд и поможет другим найти приложение."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanna koden med kameran på din iPhone eller iPad för att betygsätta appen i App Store. Det tar bara några sekunder och hjälper andra att hitta appen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store-இல் மதிப்பிட உங்கள் iPhone அல்லது iPad கேமராவால் குறியீட்டை ஸ்கேன் செய்யுங்கள். மதிப்பீடு சில வினாடிகளே ஆகும், மற்றவர்கள் ஆப்பைக் கண்டறிய உதவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Storeలో రేటింగ్ ఇవ్వడానికి మీ iPhone లేదా iPad కెమెరాతో కోడ్‌ను స్కాన్ చేయండి. రేటింగ్‌కు కొన్ని సెకన్లే పడుతుంది, ఇతరులు యాప్‌ను కనుగొనడానికి సహాయపడుతుంది."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 iPhone 或 iPad 的相机扫描二维码，即可在 App Store 中评分。评分只需几秒钟，还能帮助更多人找到这款 App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 iPhone 或 iPad 的相機掃描 QR 碼，即可在 App Store 中評分。評分只需幾秒鐘，還能幫助更多人找到這款 App。"
           }
         }
       }

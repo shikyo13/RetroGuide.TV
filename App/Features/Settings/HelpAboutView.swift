@@ -14,8 +14,8 @@ struct HelpAboutView: View {
                 link(String(localized: "Privacy policy"), systemImage: "hand.raised", url: AppIdentity.privacyURL)
             }
             SettingsSection(String(localized: "About")) {
-                #if os(iOS)
                 RateAppRow()
+                #if os(iOS)
                 PrivacyChoicesRow()
                 #endif
                 NavigationLink { AcknowledgementsView() } label: {
