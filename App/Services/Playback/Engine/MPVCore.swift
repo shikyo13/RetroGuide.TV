@@ -149,6 +149,8 @@ final class MPVCore: @unchecked Sendable {
 
     var onEvent: EventHandler?
 
+    // mpv holds an unretained window ID until its video thread shuts down.
+    private let renderLayer: CAMetalLayer
     private var handle: OpaquePointer?
     private let queue = DispatchQueue(label: "com.adamhunt.retroguide.mpv", qos: .userInitiated)
     /// The load most recently asked for.
@@ -167,9 +169,10 @@ final class MPVCore: @unchecked Sendable {
     private let generationLock = NSLock()
 
     init?(layer: CAMetalLayer) {
+        renderLayer = layer
         guard let handle = mpv_create() else { return nil }
         self.handle = handle
-        var windowID = Int64(Int(bitPattern: Unmanaged.passUnretained(layer).toOpaque()))
+        var windowID = Int64(Int(bitPattern: Unmanaged.passUnretained(renderLayer).toOpaque()))
         mpv_set_option(handle, Option.windowID, MPV_FORMAT_INT64, &windowID)
         for (name, value) in Option.values + Option.platformValues {
             mpv_set_option_string(handle, name, value)

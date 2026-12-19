@@ -92,20 +92,15 @@ final class MPVPlaybackEngine: PlaybackEngine {
     }
 }
 
-/// A view whose backing layer is the Metal layer mpv renders into.
+/// Keep the renderer off the view's backing layer. Its worker thread can
+/// finish a Core Animation transaction while the guide is changing focus.
 final class MPVRenderView: UIView {
-    override static var layerClass: AnyClass {
-        MPVMetalLayer.self
-    }
-
-    var metalLayer: MPVMetalLayer {
-        // swiftlint:disable:next force_cast
-        layer as! MPVMetalLayer
-    }
+    let metalLayer = MPVMetalLayer()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = .black
+        layer.addSublayer(metalLayer)
         metalLayer.framebufferOnly = true
         metalLayer.contentsScale = UIScreen.main.nativeScale
         #if os(iOS)
@@ -118,6 +113,10 @@ final class MPVRenderView: UIView {
     /// matching the view so mpv renders at full resolution.
     override func layoutSubviews() {
         super.layoutSubviews()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
+        metalLayer.frame = bounds
         let scale = metalLayer.contentsScale
         metalLayer.drawableSize = CGSize(width: bounds.width * scale, height: bounds.height * scale)
     }
