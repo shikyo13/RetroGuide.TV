@@ -41,20 +41,7 @@ struct ChannelEditorView: View {
             SettingsSection(String(localized: "Name")) {
                 TextField("Channel name", text: $draft.name)
             }
-            SettingsSection(String(localized: "What's on")) {
-                ForEach(MediaKind.allCases, id: \.self) { kind in
-                    CheckmarkRow(title: kind.displayName, isSelected: draft.rule.kinds.contains(kind)) {
-                        draft.rule.kinds.formSymmetricDifference([kind])
-                    }
-                }
-                filterLink(String(localized: "Genres"), systemImage: "theatermasks", options: facets.categories.map(FacetOption.init), selection: categorySelection)
-                filterLink(String(localized: "Shows"), systemImage: "tv", options: facets.series.map(FacetOption.init), selection: $draft.rule.seriesIDs)
-                filterLink(String(localized: "Networks"), systemImage: "antenna.radiowaves.left.and.right", options: facets.networks.map(FacetOption.init), selection: $draft.rule.networks)
-                filterLink(String(localized: "Collections"), systemImage: "square.stack", options: facets.collections.map(FacetOption.init), selection: $draft.rule.collections)
-                filterLink(String(localized: "Decades"), systemImage: "calendar", options: facets.decades.map(FacetOption.init), selection: decadeSelection)
-                filterLink(String(localized: "Audience"), systemImage: "person.2", options: audienceOptions, selection: audienceSelection)
-                filterLink(String(localized: "Libraries"), systemImage: "books.vertical", options: facets.libraries.map(FacetOption.init), selection: $draft.rule.libraryIDs)
-            }
+            WhatsOnFilters(rule: $draft.rule, facets: (editingIndex ?? app.libraryIndex).facets)
             ScheduleOrderSection(selection: draft.ordering) { draft.ordering = $0 }
             previewSummary
             Button(isNew ? "Create Channel" : "Save Changes", action: save)
@@ -69,25 +56,6 @@ struct ChannelEditorView: View {
         }
         .task(id: draft.rule) {
             previewItems = editingIndex.map { LineupBuilder(curated: []).preview(rule: draft.rule, in: $0) } ?? app.previewItems(for: draft.rule)
-        }
-    }
-
-    // MARK: - Pieces
-
-    private var facets: LibraryFacets {
-        (editingIndex ?? app.libraryIndex).facets
-    }
-
-    private func filterLink(
-        _ title: String,
-        systemImage: String,
-        options: [FacetOption],
-        selection: Binding<Set<String>>
-    ) -> some View {
-        NavigationLink {
-            FacetPickerView(title: title, options: options, selection: selection)
-        } label: {
-            SettingsRowLabel(title: title, systemImage: systemImage, value: summary(of: selection.wrappedValue, in: options))
         }
     }
 
@@ -121,6 +89,42 @@ struct ChannelEditorView: View {
         if let onSave { onSave(definition) } else { app.saveCustomChannel(definition) }
         dismiss()
     }
+}
+
+/// The same filter controls for custom channels and automatic-channel library rules.
+struct WhatsOnFilters: View {
+    @Binding var rule: ChannelRule
+    let facets: LibraryFacets
+
+    var body: some View {
+        SettingsSection(String(localized: "What's on")) {
+            ForEach(MediaKind.allCases, id: \.self) { kind in
+                CheckmarkRow(title: kind.displayName, isSelected: rule.kinds.contains(kind)) {
+                    rule.kinds.formSymmetricDifference([kind])
+                }
+            }
+            filterLink(String(localized: "Genres"), systemImage: "theatermasks", options: facets.categories.map(FacetOption.init), selection: categorySelection)
+            filterLink(String(localized: "Shows"), systemImage: "tv", options: facets.series.map(FacetOption.init), selection: $rule.seriesIDs)
+            filterLink(String(localized: "Networks"), systemImage: "antenna.radiowaves.left.and.right", options: facets.networks.map(FacetOption.init), selection: $rule.networks)
+            filterLink(String(localized: "Collections"), systemImage: "square.stack", options: facets.collections.map(FacetOption.init), selection: $rule.collections)
+            filterLink(String(localized: "Decades"), systemImage: "calendar", options: facets.decades.map(FacetOption.init), selection: decadeSelection)
+            filterLink(String(localized: "Audience"), systemImage: "person.2", options: audienceOptions, selection: audienceSelection)
+            filterLink(String(localized: "Libraries"), systemImage: "books.vertical", options: facets.libraries.map(FacetOption.init), selection: $rule.libraryIDs)
+        }
+    }
+
+    private func filterLink(
+        _ title: String,
+        systemImage: String,
+        options: [FacetOption],
+        selection: Binding<Set<String>>
+    ) -> some View {
+        NavigationLink {
+            FacetPickerView(title: title, options: options, selection: selection)
+        } label: {
+            SettingsRowLabel(title: title, systemImage: systemImage, value: summary(of: selection.wrappedValue, in: options))
+        }
+    }
 
     // MARK: - Selection adapters
 
@@ -136,23 +140,23 @@ struct ChannelEditorView: View {
 
     private var audienceSelection: Binding<Set<String>> {
         Binding(
-            get: { Set(draft.rule.audiences.map(\.rawValue)) },
-            set: { draft.rule.audiences = Set($0.compactMap(Audience.init(rawValue:))) }
+            get: { Set(rule.audiences.map(\.rawValue)) },
+            set: { rule.audiences = Set($0.compactMap(Audience.init(rawValue:))) }
         )
     }
 
     /// Genres are chosen from canonical categories so every server's spellings match.
     private var categorySelection: Binding<Set<String>> {
         Binding(
-            get: { Set(draft.rule.categories.map(\.rawValue)) },
-            set: { draft.rule.categories = Set($0.compactMap(GenreCategory.init(rawValue:))) }
+            get: { Set(rule.categories.map(\.rawValue)) },
+            set: { rule.categories = Set($0.compactMap(GenreCategory.init(rawValue:))) }
         )
     }
 
     private var decadeSelection: Binding<Set<String>> {
         Binding(
-            get: { Set(draft.rule.decades.map(String.init)) },
-            set: { draft.rule.decades = Set($0.compactMap(Int.init)) }
+            get: { Set(rule.decades.map(String.init)) },
+            set: { rule.decades = Set($0.compactMap(Int.init)) }
         )
     }
 }

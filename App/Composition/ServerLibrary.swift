@@ -119,6 +119,19 @@ final class ServerLibrary {
         return try await client.fetchLibraries().filter(\.isSchedulable)
     }
 
+    /// Reuse the cached library when available. Opening a filter for a newly
+    /// checked library can load its metadata without changing the active lineup.
+    func snapshot(for library: MediaLibrary, account: ServerAccount) async throws -> LibrarySnapshot {
+        let items: [MediaItem]
+        if let cached = snapshots[account.id], cached.libraries.contains(where: { $0.id == library.id }) {
+            items = cached.items.filter { $0.libraryID == library.id }
+        } else {
+            guard let client = registry.client(for: account.id) else { throw URLError(.notConnectedToInternet) }
+            items = try await client.fetchItems(in: [library], progress: { _ in })
+        }
+        return LibrarySnapshot(serverID: account.id, serverName: account.name, libraries: [library], items: items)
+    }
+
     // MARK: - Lifecycle
 
     /// Reconnects saved servers and loads their cached libraries.

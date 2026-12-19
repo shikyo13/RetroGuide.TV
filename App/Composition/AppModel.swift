@@ -72,6 +72,7 @@ final class AppModel {
     /// Bumped whenever a new lineup is published, so open views can refresh.
     private(set) var lineupRevision = 0
     private(set) var libraryIndex = LibraryIndex.empty
+    private var automaticLibraryIndex: LibraryIndex?
     private(set) var isRefreshing = false
     private(set) var lastRefreshed: Date?
     private(set) var refreshError: String?
@@ -249,6 +250,7 @@ final class AppModel {
         parentalAllowedItemIDs = []
         lineup = []
         libraryIndex = .empty
+        automaticLibraryIndex = nil
         lineupRevision += 1
         if policy.isEnabled {
             let allowedIDs = Set(policy.filtering(servers.activeSnapshots).flatMap { $0.items.map(\.id) })
@@ -594,15 +596,41 @@ final class AppModel {
         await rebuildIndexAndLineup()
     }
 
-    func updateLibrarySelection(serverID: String, libraryIDs: Set<String>) async {
-        guard !parentalControls.needsAuthorization else { return }
-        servers.setSelectedLibraries(libraryIDs, serverID: serverID)
-        if let account = servers.accounts.first(where: { $0.id == serverID }) {
-            store.sharedLibraries[Self.sharedServerKey(account)] = libraryIDs
+    private static func libraryFilterKey(_ libraryID: String, account: ServerAccount) -> String {
+        SettingsValues.key(sharedServerKey(account), libraryID)
+    }
+
+    func libraryChannelFilter(libraryID: String, account: ServerAccount) -> ChannelRule {
+        store.libraryChannelFilters[Self.libraryFilterKey(libraryID, account: account)] ?? ChannelRule()
+    }
+
+    func libraryFilterFacets(for library: MediaLibrary, account: ServerAccount) async throws -> LibraryFacets {
+        let snapshot = try await servers.snapshot(for: library, account: account)
+        let scoped = parentalControls.policy.filtering([snapshot])
+        return await Task.detached(priority: .userInitiated) {
+            LibraryIndex(items: scoped.flatMap(\.items), libraries: scoped.flatMap(\.libraries)).facets
+        }.value
+    }
+
+    func updateLibrarySelection(serverID: String, libraryIDs: Set<String>, filters: [String: ChannelRule]) async {
+        guard !parentalControls.needsAuthorization,
+              let account = servers.accounts.first(where: { $0.id == serverID }) else { return }
+        let selectionChanged = account.selectedLibraryIDs != libraryIDs
+        let previousFilters = store.libraryChannelFilters
+        var savedFilters = previousFilters
+        for (libraryID, rule) in filters {
+            savedFilters[Self.libraryFilterKey(libraryID, account: account)] = rule.isUnconstrained ? nil : rule
         }
+        servers.setSelectedLibraries(libraryIDs, serverID: serverID)
+        store.sharedLibraries[Self.sharedServerKey(account)] = libraryIDs
+        store.libraryChannelFilters = savedFilters
         recordSettingsChange()
         guard !isManagingStartup else { return }
-        await refreshLibrary()
+        if !selectionChanged, savedFilters != previousFilters {
+            await rebuildIndexAndLineup()
+        } else {
+            await refreshLibrary()
+        }
     }
 
     /// Applies a server's quality/buffering settings and rejoins the current channel.
@@ -668,6 +696,7 @@ final class AppModel {
         lineup = []
         lineupRevision += 1
         libraryIndex = .empty
+        automaticLibraryIndex = nil
         searchIndex = .empty
         regularCustomization = LineupCustomization()
         preferences = UserPreferences()
@@ -934,12 +963,24 @@ final class AppModel {
         }
         let snapshots = policy.filtering(regularSnapshots)
         let allowedIDs = policy.isEnabled ? Set(snapshots.flatMap { $0.items.map(\.id) }) : []
-        let index = await engine.makeIndex(from: snapshots, quality: servers.qualityByServer)
+        let savedFilters = store.libraryChannelFilters
+        let accountsByID = Dictionary(uniqueKeysWithValues: servers.accounts.map { ($0.id, $0) })
+        var automaticFilters: [String: [String: ChannelRule]] = [:]
+        for snapshot in snapshots {
+            guard let account = accountsByID[snapshot.serverID] else { continue }
+            for library in snapshot.libraries {
+                if let rule = savedFilters[Self.libraryFilterKey(library.id, account: account)] {
+                    automaticFilters[snapshot.serverID, default: [:]][library.id] = rule
+                }
+            }
+        }
+        let indexes = await engine.makeIndexes(from: snapshots, quality: servers.qualityByServer, automaticFilters: automaticFilters)
         guard generation == indexGeneration else { return }
         parentalAllowedItemIDs = allowedIDs
         tuner.enforcePlaybackAccess()
         if policy.isEnabled { reminders.restrict(to: allowedIDs) }
-        libraryIndex = index
+        libraryIndex = indexes.full
+        automaticLibraryIndex = indexes.automatic
         await rebuildLineup()
         #if DEBUG
         let perServer = snapshots.map { "\($0.serverName)=\($0.items.count)" }.joined(separator: " ")
@@ -974,7 +1015,7 @@ final class AppModel {
         let generation = lineupGeneration
         pendingLineupRebuilds += 1
         defer { pendingLineupRebuilds -= 1 }
-        let built = await engine.makeLineup(index: libraryIndex, customization: customization, grid: preferences.scheduleGrid, commercials: commercialCatalog)
+        let built = await engine.makeLineup(index: libraryIndex, automaticIndex: automaticLibraryIndex, customization: customization, grid: preferences.scheduleGrid, commercials: commercialCatalog)
         guard generation == lineupGeneration else { return }
         lineup = built
         lineupRevision += 1

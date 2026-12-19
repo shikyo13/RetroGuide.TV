@@ -27868,6 +27868,155 @@
         }
       }
     },
+    "Choose what’s eligible for automatic channels from this library. Go back to the library list, then choose %@." : {
+      "comment" : "Instructions in the per-library filter editor. The argument is the localized save button title on the library list.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué contenido de esta biblioteca puede aparecer en los canales automáticos. Vuelve a la lista de bibliotecas y selecciona «%@»."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o que desta biblioteca pode entrar nos canais automáticos. Volte à lista de bibliotecas e selecione “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez les contenus de cette bibliothèque qui peuvent être diffusés sur les chaînes automatiques. Revenez à la liste des bibliothèques, puis sélectionnez « %@ »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli quali contenuti di questa libreria possono essere inclusi nei canali automatici. Torna all’elenco delle librerie e seleziona «%@»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle aus, welche Inhalte aus dieser Bibliothek in automatisch erstellten Sendern laufen dürfen. Kehre zur Bibliotheksliste zurück und wähle „%@“."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies welke inhoud uit deze bibliotheek op automatisch gemaakte kanalen mag komen. Ga terug naar de lijst met bibliotheken en kies ‘%@’."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj vilket innehåll från det här biblioteket som får visas på automatiska kanaler. Gå tillbaka till bibliotekslistan och välj ”%@”."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz, które treści z tej biblioteki mogą trafić do automatycznie tworzonych kanałów. Wróć do listy bibliotek i wybierz „%@”."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte, který obsah z této knihovny se může objevit v automaticky vytvořených kanálech. Vraťte se na seznam knihoven a zvolte „%@“."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, какие материалы из этой библиотеки можно использовать в автоматически создаваемых каналах. Вернитесь к списку библиотек и выберите «%@»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このライブラリのどのコンテンツを自動チャンネルに含めるか選びます。ライブラリ一覧に戻り、「%@」を選択してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 라이브러리에서 자동 채널에 포함할 콘텐츠를 선택하세요. 라이브러리 목록으로 돌아가 ‘%@’을(를) 선택하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择此媒体库中可用于自动频道的内容。返回媒体库列表，然后选择“%@”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇此媒體庫中可用於自動頻道的內容。返回媒體庫列表，然後選擇「%@」。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चुनें कि इस लाइब्रेरी से कौन-सी सामग्री अपने-आप बनने वाले चैनलों में शामिल हो सकती है। लाइब्रेरी की सूची पर वापस जाएँ, फिर “%@” चुनें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই লাইব্রেরির কোন কনটেন্ট স্বয়ংক্রিয়ভাবে তৈরি চ্যানেলে রাখা যাবে তা বেছে নিন। লাইব্রেরির তালিকায় ফিরে গিয়ে “%@” বেছে নিন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "या लायब्ररीतील कोणता मजकूर आपोआप तयार होणाऱ्या चॅनेलमध्ये समाविष्ट होऊ शकतो ते निवडा. लायब्ररींच्या यादीवर परत जा आणि “%@” निवडा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்த நூலகத்திலிருந்து தானாக உருவாகும் சேனல்களில் சேர்க்கக்கூடிய உள்ளடக்கத்தைத் தேர்வுசெய்யுங்கள். நூலகப் பட்டியலுக்குத் திரும்பி, “%@” என்பதைத் தேர்வுசெய்யுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఈ లైబ్రరీలోని ఏ కంటెంట్‌ను ఆటోమేటిక్‌గా రూపొందించే ఛానళ్లలో చేర్చాలో ఎంచుకోండి. లైబ్రరీల జాబితాకు తిరిగి వెళ్లి “%@” ఎంచుకోండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ લાઇબ્રેરીમાંથી કઈ સામગ્રી આપમેળે બનતી ચૅનલોમાં સામેલ થઈ શકે તે પસંદ કરો. લાઇબ્રેરીની યાદી પર પાછા જઈને “%@” પસંદ કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಈ ಲೈಬ್ರರಿಯಿಂದ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸುವ ಚಾನೆಲ್‌ಗಳಲ್ಲಿ ಸೇರಿಸಬಹುದಾದ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಲೈಬ್ರರಿಗಳ ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ “%@” ಆಯ್ಕೆಮಾಡಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഈ ലൈബ്രറിയിൽ നിന്ന് സ്വയമേവ സൃഷ്ടിക്കുന്ന ചാനലുകളിൽ ഉൾപ്പെടുത്താവുന്ന ഉള്ളടക്കം തിരഞ്ഞെടുക്കുക. ലൈബ്രറികളുടെ പട്ടികയിലേക്ക് മടങ്ങി “%@” തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੁਣੋ ਕਿ ਇਸ ਲਾਇਬ੍ਰੇਰੀ ਦੀ ਕਿਹੜੀ ਸਮੱਗਰੀ ਆਪਣੇ ਆਪ ਬਣਨ ਵਾਲੇ ਚੈਨਲਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੀ ਹੈ। ਲਾਇਬ੍ਰੇਰੀਆਂ ਦੀ ਸੂਚੀ ’ਤੇ ਵਾਪਸ ਜਾਓ, ਫਿਰ “%@” ਚੁਣੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏହି ଲାଇବ୍ରେରିର କେଉଁ ବିଷୟବସ୍ତୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ତିଆରି ଚ୍ୟାନେଲରେ ରହିପାରିବ, ତାହା ବାଛନ୍ତୁ। ଲାଇବ୍ରେରି ତାଲିକାକୁ ଫେରି “%@” ବାଛନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Choose which existing copy to prefer on %@, such as 4K or 1080p. This does not set a streaming bitrate. Playback may still need conversion for compatibility." : {
       "localizations" : {
         "es" : {
@@ -43888,6 +44037,304 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ପସନ୍ଦିତ, ଚ୍ୟାନେଲ, ସୂଚୀ, ବିଜ୍ଞାପନ ସେଟିଂସ୍, ଥିମ୍, ଅଡିଓ ଓ ସବଟାଇଟଲ୍ ଚୟନ, ଲାଇବ୍ରେରୀ ଚୟନ, ଏବଂ ସ୍ମାରକ।"
+          }
+        }
+      }
+    },
+    "Filter What’s On" : {
+      "comment" : "Title of the per-library filter editor for automatic channels.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar la programación"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar a programação"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer la programmation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra la programmazione"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programm filtern"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programma-aanbod filteren"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrera programutbudet"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtruj program"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrovat program"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр программы передач"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "番組を絞り込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "편성 콘텐츠 필터링"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筛选节目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "篩選節目"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोग्राम फ़िल्टर करें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অনুষ্ঠান ফিল্টার করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्यक्रम फिल्टर करा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நிகழ்ச்சிகளை வடிகட்டு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కార్యక్రమాలను ఫిల్టర్ చేయండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કાર્યક્રમો ફિલ્ટર કરો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പരിപാടികൾ ഫിൽറ്റർ ചെയ്യുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪ੍ਰੋਗਰਾਮ ਫਿਲਟਰ ਕਰੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କାର୍ଯ୍ୟକ୍ରମ ଫିଲ୍ଟର କରନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Filter What’s On for %@" : {
+      "comment" : "Accessibility label for the per-library filter button. The argument is the library name.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar la programación de %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar a programação de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer la programmation de %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtra la programmazione di %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programm für %@ filtern"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programma-aanbod voor %@ filteren"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrera programutbudet för %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtruj program dla %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrovat program pro %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фильтр программы передач для %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」の番組を絞り込む"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 편성 콘텐츠 필터링"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筛选“%@”的节目"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "篩選「%@」的節目"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ के प्रोग्राम फ़िल्टर करें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-এর অনুষ্ঠান ফিল্টার করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ मधील कार्यक्रम फिल्टर करा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ நூலகத்தின் நிகழ்ச்சிகளை வடிகட்டு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@లోని కార్యక్రమాలను ఫిల్టర్ చేయండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ના કાર્યક્રમો ફિલ્ટર કરો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ನ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-ലെ പരിപാടികൾ ഫിൽറ്റർ ചെയ്യുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਦੇ ਪ੍ਰੋਗਰਾਮ ਫਿਲਟਰ ਕਰੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ର କାର୍ଯ୍ୟକ୍ରମ ଫିଲ୍ଟର କରନ୍ତୁ"
           }
         }
       }

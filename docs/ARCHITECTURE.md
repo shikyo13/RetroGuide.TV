@@ -40,6 +40,16 @@ the protocol.
 Add an entry to `Resources/curated-channels.json` with a unique `id` and a
 `number` below 90. Rules use canonical `categories`; see `GenreCategory`.
 
+### Automatic channel generation
+
+`LineupEngine` applies per-library `ChannelRule` values to source snapshots
+before `LibraryIndex` merges copies across servers. `LineupBuilder` uses
+this filtered index for automatic channels and the full index of selected
+libraries for custom channels.
+
+`PreferencesStore` keys rules by server account and library ID. The app
+syncs rules through `SharedSettings`, independently of library selection.
+
 ## App
 
 | Area | What it does |
