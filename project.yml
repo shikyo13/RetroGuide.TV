@@ -11,8 +11,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.11.9"
-    CURRENT_PROJECT_VERSION: "20261218.2"
+    MARKETING_VERSION: "1.11.10"
+    CURRENT_PROJECT_VERSION: "20261219.1"
     SWIFT_STRICT_CONCURRENCY: complete
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
@@ -27,7 +27,7 @@ packages:
   # FFmpeg also reads external VobSub pairs on iOS/tvOS.
   MPVKit:
     url: https://github.com/shikyo13/MPVKit
-    exactVersion: 1.0.0-retroguide.6
+    exactVersion: 1.0.0-retroguide.7
   # Ads in the free version on iPhone and iPad (not Apple TV); includes Google's consent SDK.
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads

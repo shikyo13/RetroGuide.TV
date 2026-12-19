@@ -39,6 +39,9 @@ struct HelpAboutView: View {
                     Text("Custom channel ordering")
                         .font(Typography.settingsCaption)
                         .foregroundStyle(theme.textSecondary)
+                    Text("Library filters")
+                        .font(Typography.settingsCaption)
+                        .foregroundStyle(theme.textSecondary)
                 }
                 .accessibilityElement(children: .combine)
             }

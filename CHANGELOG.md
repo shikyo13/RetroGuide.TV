@@ -6,8 +6,19 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- On tvOS 27 and later, the built-in player keeps audio playing when AirPlay
+  reports a configuration change but the active speakers and format stay the same.
+
 ### Added
 
+- Filter each library in Settings → Servers → Libraries. Custom channels keep
+  access to the full library. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
+  for [contributing library filters](https://github.com/shikyo13/RetroGuide.TV/pull/4).
+- Search a channel’s shows and movies in Settings → Channels. With Pro, remove
+  titles from that channel or put them back. Hold Select or touch and hold a
+  program in the guide to open the same list.
 - Reorder custom channels in Settings → Channels → My Channels on iPhone,
   iPad and Apple TV. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
   for [contributing this feature](https://github.com/shikyo13/RetroGuide.TV/pull/3).
