@@ -17,6 +17,7 @@ public struct SharedSettings: Sendable {
     public var subtitleRules: [String: SubtitleRule] = [:]
     public var subtitleOffsets: [String: TimeInterval] = [:]
     public var libraries: [String: Set<String>] = [:]
+    public var libraryChannelFilters: [String: ChannelRule] = [:]
     public var reminders: [ProgramReminder] = []
     /// Restrictions are offered for review on each device, never auto-applied.
     public var parentalPolicy: ParentalPolicy?
@@ -37,6 +38,9 @@ public struct SharedSettings: Sendable {
         for (id, value) in subtitleRules { try result.put(value, SettingsValues.key("subtitles", id)) }
         for (id, value) in subtitleOffsets { try result.put(value, SettingsValues.key("subtitleOffsets", id)) }
         for (id, value) in libraries { try result.put(value.sorted(), SettingsValues.key("libraries", id)) }
+        for (id, rule) in libraryChannelFilters where !rule.isUnconstrained {
+            try result.putUnordered(rule, SettingsValues.key("libraryChannelFilters", id))
+        }
         for reminder in reminders { try result.put(reminder, SettingsValues.key("reminders", reminder.id)) }
         if var policy = parentalPolicy {
             let channels = policy.channelCustomization
@@ -63,6 +67,7 @@ public struct SharedSettings: Sendable {
         subtitleOffsets = try values.members(TimeInterval.self, "subtitleOffsets")
         guard subtitleOffsets.values.allSatisfy(\.isFinite) else { throw SettingsReplica.Failure.invalidRecord }
         libraries = try values.members([String].self, "libraries").mapValues(Set.init)
+        libraryChannelFilters = try values.members(ChannelRule.self, "libraryChannelFilters").filter { !$0.value.isUnconstrained }
         reminders = try values.members(ProgramReminder.self, "reminders").values.sorted { $0.start < $1.start }
         parentalPolicy = try values.get(ParentalPolicy.self, "parental/policy")
         parentalPolicy?.isEnabled = false

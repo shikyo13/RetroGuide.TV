@@ -29,10 +29,13 @@ struct GuideRowView: View {
                         now: now,
                         isFocused: program.id == focusedProgramID
                     )
+                    #if os(iOS)
                     .contextMenu {
                         Button("Watch from Beginning") { app.tuner.watchFromBeginning(program, on: channel) }
                         Button("Watch Live") { onSelectChannel?() }
+                        GuideTitleMenu(channel: channel, item: program.item)
                     }
+                    #endif
                     .tapAction(onSelectProgram.map { select in { select(program) } })
                     .offset(x: scale.x(for: program.start))
                 }

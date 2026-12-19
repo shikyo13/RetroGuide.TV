@@ -75,6 +75,47 @@ struct LineupBuilderTests {
         #expect(build(LineupCustomization(customChannels: [custom])).contains { $0.id == custom.id })
     }
 
+    @Test("Library filters remove automatic 24/7 candidates but keep custom channels")
+    func automaticLibraryFilter() {
+        let library = MediaLibrary(serverID: TestFactory.serverID, key: "1", title: "TV Shows", kind: .shows)
+        let snapshot = LibrarySnapshot(serverID: library.serverID, serverName: "Home", libraries: [library], items: index.items)
+        let rule = ChannelRule(seriesIDs: ["server/saga"])
+        let filtered = snapshot.applyingAutomaticChannelFilters([library.id: rule])
+        let custom = ChannelDefinition(id: "custom.sitcom", number: 500, name: "Sitcom",
+                                       rule: ChannelRule(seriesIDs: ["server/sitcom"]), source: .custom)
+        var options = options
+        options.marathonMinimumSeasons = 1
+        let builder = LineupBuilder(curated: [everything], options: options)
+        let customization = LineupCustomization(customChannels: [custom])
+        let lineup = builder.build(index: LibraryIndex(snapshots: [snapshot]), customization: customization,
+                                   automaticIndex: LibraryIndex(snapshots: [filtered]))
+        #expect(Set(filtered.items.map(\.seriesID)) == ["server/saga"])
+        #expect(lineup.filter { $0.definition.source == .series }.map(\.definition.name) == ["Saga 24/7"])
+        #expect(lineup.contains { $0.id == custom.id && $0.number == 500 })
+
+        let noMatches = snapshot.applyingAutomaticChannelFilters([library.id: ChannelRule(kinds: [.movie])])
+        #expect(builder.build(index: index, customization: customization,
+                              automaticIndex: LibraryIndex(snapshots: [noMatches])).map(\.id) == [custom.id])
+    }
+
+    @Test("An excluded source copy cannot displace an eligible copy before automatic generation")
+    func filtersBeforeMergingCopies() {
+        func snapshot(server: String) -> LibrarySnapshot {
+            let library = MediaLibrary(serverID: server, key: "1", title: "Movies", kind: .movies)
+            let item = MediaItem(serverID: server, itemKey: "film", libraryID: library.id, kind: .movie,
+                                 title: "Same movie", year: 1988, duration: 5400, publicIDs: TitleIDs(imdb: 10))
+            return LibrarySnapshot(serverID: server, serverName: server, libraries: [library], items: [item])
+        }
+        let preferred = snapshot(server: "home")
+        let eligible = snapshot(server: "friend")
+        let rule = ChannelRule(decades: [1990])
+        let full = LibraryIndex(snapshots: [preferred, eligible])
+        let filtered = preferred.applyingAutomaticChannelFilters(["home/1": rule])
+        let automatic = LibraryIndex(snapshots: [filtered, eligible])
+        #expect(full.items.map(\.serverID) == ["home"])
+        #expect(automatic.items.map(\.serverID) == ["friend"])
+    }
+
     @Test("Custom order reserves numbers for hidden and locally unavailable channels")
     func customChannelOrder() {
         let first = ChannelDefinition(id: "custom.first", number: 503, name: "First", rule: ChannelRule(), source: .custom)

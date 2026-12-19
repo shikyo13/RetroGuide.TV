@@ -19,6 +19,7 @@ struct ChannelPlacementControls: View {
         controls
             // A new program has its own reasons.
             .onChange(of: item.showID) { isExplaining = false }
+            .onChange(of: channel.id) { removed = nil }
     }
 
     @ViewBuilder
@@ -36,10 +37,11 @@ struct ChannelPlacementControls: View {
                 on: channel
             ))
         }
-        if let removed {
+        if let removed, !app.parentalControls.needsAuthorization,
+           app.customization.removals(for: channel.definition).contains(removed.showID) {
             note(String(localized: "\(removed.name) is removed from \(channel.name). Settings › Advanced › Removed from channels lists everything you've removed."))
             Button {
-                app.restoreTitle(showID: removed.showID, toChannel: channel.id)
+                app.restoreTitle(showID: removed.showID, on: channel.definition)
                 self.removed = nil
             } label: {
                 SettingsRowLabel(title: String(localized: "Undo: put \(removed.name) back"), systemImage: "arrow.uturn.backward", value: nil, accessory: nil)
@@ -58,8 +60,9 @@ struct ChannelPlacementControls: View {
                 .buttonStyle(.retroRow)
                 .confirmationDialog("Remove \(item.headline) from \(channel.name)?", isPresented: $isConfirmingRemoval, titleVisibility: .visible) {
                     Button("Remove", role: .destructive) {
-                        removed = (item.showID, item.headline)
-                        app.removeTitle(showID: item.showID, fromChannel: channel.id)
+                        if app.removeTitle(showID: item.showID, fromChannel: channel.id) {
+                            removed = (item.showID, item.headline)
+                        }
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {

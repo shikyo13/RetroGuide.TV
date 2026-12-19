@@ -10,6 +10,8 @@ struct GuideRemoteView: View {
     let tuner: Tuner
     let actions: GuideActions
 
+    @Environment(AppModel.self) private var app
+    @Environment(GuideChannelActions.self) private var edits
     @State private var model: GuideModel
     @Binding private var isHeaderFocusable: Bool
     @FocusState private var focus: GuideFocus?
@@ -68,11 +70,13 @@ struct GuideRemoteView: View {
                         actions.onClose()
                     }
                     Button("Watch Live") { actions.onTune(channel) }
+                    GuideTitleMenu(channel: channel, item: program.item)
                 }
             }
             .buttonStyle(InvisibleButtonStyle())
             .crtEffect(isFullScreen: false)
             .focused($focus, equals: .grid)
+            .disabled(edits.pendingUndo(in: app) != nil)
             .onMoveCommand(perform: handleGridMove)
             // Play/Pause is the shortcut to Search and Settings from any row.
             .remotePlayPauseCommand(perform: focusHeader)
@@ -80,6 +84,9 @@ struct GuideRemoteView: View {
         .screenBackground()
         .remoteExitCommand(perform: backAction)
         .onAppear { focus = .grid }
+        .onChange(of: edits.removal?.id) { _, id in
+            if id == nil { focusGrid() }
+        }
         .onChange(of: lineupRevision) { model.replaceChannels(channels) }
         .onChange(of: channels.map(\.id)) { model.replaceChannels(channels) }
         .task {

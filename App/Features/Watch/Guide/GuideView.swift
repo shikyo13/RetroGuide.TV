@@ -41,13 +41,28 @@ struct GuideView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
+        guide.modifier(GuideChannelControls())
+    }
+
+    @ViewBuilder
+    private var guide: some View {
         if channels.isEmpty {
             ContentUnavailableView {
-                Label("No channels in this view", systemImage: "star")
+                if app.visibleChannels.isEmpty {
+                    Label("No channels here yet.", systemImage: "tv")
+                } else {
+                    Label("No channels in this view", systemImage: "star")
+                }
             } description: {
-                Text("Choose Favorites in Settings, or switch back to All Channels.")
+                if !app.visibleChannels.isEmpty {
+                    Text("Choose Favorites in Settings, or switch back to All Channels.")
+                } else if !app.libraryChannelFilters.isEmpty {
+                    Text("Check your library filters in Settings.")
+                }
             } actions: {
-                Button("Show all channels") { app.viewing.favoritesOnly = false }.buttonStyle(.retroPrimary)
+                if !app.visibleChannels.isEmpty {
+                    Button("Show all channels") { app.viewing.favoritesOnly = false }.buttonStyle(.retroPrimary)
+                }
                 Button("Settings", action: actions.onOpenSettings).buttonStyle(.retro)
                 Button("Close guide", action: closeEmptyGuide).buttonStyle(.retro)
             }

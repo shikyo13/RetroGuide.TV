@@ -26,9 +26,9 @@ public struct LibraryFacets: Sendable {
     public let libraries: [FacetValue]
 
     init(items: [MediaItem], attributes: [NormalizedAttributes], libraries sourceLibraries: [MediaLibrary], libraryTwins: LibraryTwins = .none) {
-        let categoriesByItem = Dictionary(zip(items.map(\.id), attributes.map(\.categories)), uniquingKeysWith: { first, _ in first })
+        let position = Dictionary(zip(items.map(\.id), attributes.indices), uniquingKeysWith: { first, _ in first })
         categories = Self.aggregate(items) { item in
-            (categoriesByItem[item.id] ?? []).map { ($0.rawValue, $0.displayName) }
+            (position[item.id].map { attributes[$0].categories } ?? []).map { ($0.rawValue, $0.displayName) }
         }
         let libraryTitles = Dictionary(sourceLibraries.map { ($0.id, $0.title) }, uniquingKeysWith: { first, _ in first })
         genres = Self.aggregate(items) { $0.genres.map { ($0, $0) } }
@@ -40,8 +40,7 @@ public struct LibraryFacets: Sendable {
             return [(item.showID, title)]
         }
         decades = Self.aggregate(items) { item in
-            item.year.map { year in
-                let decade = Decade.containing(year: year)
+            position[item.id].flatMap { attributes[$0].decade }.map { decade in
                 return [(String(decade), Decade.label(for: decade))]
             } ?? []
         }

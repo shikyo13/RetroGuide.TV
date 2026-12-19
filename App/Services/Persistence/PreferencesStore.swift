@@ -47,6 +47,7 @@ struct PreferencesStore {
         static let viewing = "viewing.v1"
         static let showSubtitleOffsets = "showSubtitleOffsets.v1"
         static let sharedLibraries = "sharedLibrarySelections.v1"
+        static let libraryChannelFilters = "libraryChannelFilters.v1"
         static let sharedReminders = "sharedProgramReminders.v1"
     }
 
@@ -105,6 +106,11 @@ struct PreferencesStore {
         nonmutating set { encode(newValue, forKey: Key.sharedLibraries) }
     }
 
+    var libraryChannelFilters: [String: ChannelRule] {
+        get { decode([String: ChannelRule].self, forKey: Key.libraryChannelFilters) ?? [:] }
+        nonmutating set { encode(newValue, forKey: Key.libraryChannelFilters) }
+    }
+
     var sharedReminders: [ProgramReminder]? {
         get { decode([ProgramReminder].self, forKey: Key.sharedReminders) }
         nonmutating set { encode(newValue, forKey: Key.sharedReminders) }
@@ -145,7 +151,7 @@ struct PreferencesStore {
     }
 
     func resetAll() {
-        [Key.startupIncomplete, Key.startupRetried, Key.preferences, Key.accounts, Key.customization, Key.languagePreferences, Key.trackRules, Key.viewing, Key.lastChannelID, Key.showSubtitleOffsets, Key.sharedLibraries, Key.sharedReminders].forEach(defaults.removeObject(forKey:))
+        [Key.startupIncomplete, Key.startupRetried, Key.preferences, Key.accounts, Key.customization, Key.languagePreferences, Key.trackRules, Key.viewing, Key.lastChannelID, Key.showSubtitleOffsets, Key.sharedLibraries, Key.libraryChannelFilters, Key.sharedReminders].forEach(defaults.removeObject(forKey:))
     }
 
     /// Refuse a cloud import before writing any field if it would exceed the
@@ -153,7 +159,7 @@ struct PreferencesStore {
     func validateSyncImport(preferences: UserPreferences, viewing: ViewingPreferences,
                             customization: LineupCustomization, rules: TrackRules,
                             offsets: ShowSubtitleOffsets, libraries: [String: Set<String>],
-                            reminders: [ProgramReminder]) throws {
+                            libraryChannelFilters: [String: ChannelRule], reminders: [ProgramReminder]) throws {
         #if os(tvOS)
         enum Limit { static let defaultsBytes = 512 * 1_024 }
         let encoder = JSONEncoder()
@@ -164,6 +170,7 @@ struct PreferencesStore {
         proposed[Key.trackRules] = try encoder.encode(rules)
         proposed[Key.showSubtitleOffsets] = try encoder.encode(offsets)
         proposed[Key.sharedLibraries] = try encoder.encode(libraries)
+        proposed[Key.libraryChannelFilters] = try encoder.encode(libraryChannelFilters)
         proposed[Key.sharedReminders] = try encoder.encode(reminders)
         let data = try PropertyListSerialization.data(fromPropertyList: proposed, format: .binary, options: 0)
         guard data.count < Limit.defaultsBytes else { throw SettingsReplica.Failure.deviceStorageLimit }

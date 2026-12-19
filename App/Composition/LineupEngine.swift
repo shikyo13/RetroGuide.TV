@@ -9,18 +9,24 @@ struct LineupEngine: Sendable {
         curated = (try? ChannelCatalog.curated()) ?? []
     }
 
-    func makeIndex(from snapshots: [LibrarySnapshot], quality: [String: VideoQuality]) async -> LibraryIndex {
+    func makeIndexes(from snapshots: [LibrarySnapshot], quality: [String: VideoQuality],
+                     automaticFilters: [String: [String: ChannelRule]]) async -> (full: LibraryIndex, automatic: LibraryIndex?) {
         await Task.detached(priority: .userInitiated) {
-            LibraryIndex(snapshots: snapshots, quality: quality)
+            let full = LibraryIndex(snapshots: snapshots, quality: quality)
+            guard !automaticFilters.isEmpty else { return (full, nil) }
+            let filtered = snapshots.map { $0.applyingAutomaticChannelFilters(automaticFilters[$0.serverID] ?? [:]) }
+            // Filtering only removes items. Reuse the full index when every item matched.
+            guard zip(snapshots, filtered).contains(where: { $0.items.count != $1.items.count }) else { return (full, nil) }
+            return (full, LibraryIndex(snapshots: filtered, quality: quality))
         }.value
     }
 
-    func makeLineup(index: LibraryIndex, customization: LineupCustomization, grid: ScheduleGrid, commercials: CommercialCatalog = .empty) async -> [Channel] {
-        var options = LineupOptions.adapted(to: index, grid: grid)
+    func makeLineup(index: LibraryIndex, automaticIndex: LibraryIndex?, customization: LineupCustomization, grid: ScheduleGrid, commercials: CommercialCatalog = .empty) async -> [Channel] {
+        var options = LineupOptions.adapted(to: automaticIndex ?? index, grid: grid)
         options.commercials = commercials
         let builder = LineupBuilder(curated: curated, options: options)
         return await Task.detached(priority: .userInitiated) {
-            let lineup = builder.build(index: index, customization: customization)
+            let lineup = builder.build(index: index, customization: customization, automaticIndex: automaticIndex)
             // Channels sharing a simulcast limit are simulated together on
             // first use; do that here rather than when the guide first opens.
             // Hidden channels are never shown or tuned, so they're left cold.

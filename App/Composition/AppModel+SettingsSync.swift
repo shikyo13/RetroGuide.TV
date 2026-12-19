@@ -57,6 +57,7 @@ extension AppModel {
         shared.subtitleRules = store.trackRules.subtitleChoices
         shared.subtitleOffsets = store.showSubtitleOffsets.choices
         shared.libraries = store.sharedLibraries
+        shared.libraryChannelFilters = libraryChannelFilters
         shared.reminders = store.sharedReminders ?? reminders.pending
         if parentalControls.hasPIN { shared.parentalPolicy = parentalControls.policy }
         return shared
@@ -91,7 +92,9 @@ extension AppModel {
         var offsets = ShowSubtitleOffsets()
         for (show, offset) in shared.subtitleOffsets.sorted(by: { $0.key < $1.key }) { offsets.set(offset, for: show) }
         try store.validateSyncImport(preferences: proposedPreferences, viewing: proposedViewing,
-            customization: shared.lineup, rules: rules, offsets: offsets, libraries: shared.libraries, reminders: shared.reminders)
+            customization: shared.lineup, rules: rules, offsets: offsets, libraries: shared.libraries,
+            libraryChannelFilters: shared.libraryChannelFilters, reminders: shared.reminders)
+        let filtersChanged = libraryChannelFilters != shared.libraryChannelFilters
         var librariesChanged = false
         isApplyingSyncedSettings = true
         defer { isApplyingSyncedSettings = false }
@@ -108,6 +111,11 @@ extension AppModel {
         store.showSubtitleOffsets = offsets
         tuner.restoreShowSubtitleOffsets(offsets)
         store.sharedLibraries = shared.libraries
+        if filtersChanged {
+            filterRebuild?.cancel()
+            libraryChannelFilters = shared.libraryChannelFilters
+            store.libraryChannelFilters = libraryChannelFilters
+        }
         store.sharedReminders = shared.reminders
         for account in servers.accounts {
             guard let selected = shared.libraries[Self.sharedServerKey(account)],
@@ -117,14 +125,18 @@ extension AppModel {
         }
         applyHomeScreenTheme()
         let gridChanged = oldPreferences.scheduleGrid != preferences.scheduleGrid
-        let rebuild = gridChanged || oldPreferences.commercials != preferences.commercials || oldLineup != regularCustomization
+        let rebuild = filtersChanged || gridChanged || oldPreferences.commercials != preferences.commercials || oldLineup != regularCustomization
         if librariesChanged || rebuild {
-            let reloadLibraries = librariesChanged
+            pendingLibraryReload = pendingLibraryReload || librariesChanged
             syncedSettingsRefresh?.cancel()
             syncedSettingsRefresh = Task { [weak self] in
                 guard let self, !Task.isCancelled else { return }
-                if reloadLibraries { await refreshLibrary() }
-                else { await rebuildIndexAndLineup() }
+                if pendingLibraryReload {
+                    pendingLibraryReload = false
+                    await refreshLibrary()
+                } else {
+                    await rebuildIndexAndLineup()
+                }
                 guard !Task.isCancelled else { return }
                 // A different grid moves program start times; rejoin live as a local change does.
                 if gridChanged, !tuner.isWatchingFromBeginning, let channel = tuner.channel {

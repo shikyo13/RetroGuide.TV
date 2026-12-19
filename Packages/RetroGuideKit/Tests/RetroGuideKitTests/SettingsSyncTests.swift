@@ -166,6 +166,33 @@ struct SettingsSyncTests {
         for _ in 0..<12 { #expect(try SharedSettings(values: encoded).encoded() == encoded) }
     }
 
+    @Test("Library filters sync independently and clearing removes the saved rule")
+    func libraryChannelFilters() throws {
+        var baseline = SharedSettings()
+        baseline.libraryChannelFilters["home/tv"] = ChannelRule(seriesIDs: ["home/show", "home/other"])
+        let initial = try baseline.encoded()
+        #expect(try SharedSettings(values: initial).encoded() == initial)
+
+        var phone = SettingsReplica(device: firstDevice)
+        try phone.capture(initial, comparedTo: SettingsValues())
+        var television = SettingsReplica(device: secondDevice)
+        try merge(phone, into: &television)
+
+        var cleared = baseline
+        cleared.libraryChannelFilters["home/tv"] = ChannelRule()
+        try phone.capture(cleared.encoded(), comparedTo: initial)
+
+        var added = baseline
+        let movies = ChannelRule(decades: [1980, 1990])
+        added.libraryChannelFilters["friend/movies"] = movies
+        try television.capture(added.encoded(), comparedTo: initial)
+
+        try merge(television, into: &phone)
+        try merge(phone, into: &television)
+        #expect(phone.values == television.values)
+        #expect(try SharedSettings(values: phone.values).libraryChannelFilters == ["friend/movies": movies])
+    }
+
     @Test("Simultaneous channel creation keeps both channels with unique numbers")
     func duplicateNumbers() throws {
         var s = SharedSettings()

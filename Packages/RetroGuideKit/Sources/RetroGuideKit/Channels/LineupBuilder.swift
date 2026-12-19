@@ -22,22 +22,23 @@ public struct LineupBuilder: Sendable {
     /// Aims to keep each show within ``LineupCustomization/simulcastLimit``
     /// automatic channels at once, excluding 24/7 and custom channels.
     /// Limited alternatives can require overlap to keep channels playing.
-    public func build(index: LibraryIndex, customization: LineupCustomization) -> [Channel] {
+    public func build(index: LibraryIndex, customization: LineupCustomization, automaticIndex: LibraryIndex? = nil) -> [Channel] {
+        let automaticIndex = automaticIndex ?? index
         let automatic = curated.sorted { $0.number < $1.number }
-            + DynamicChannelFactory.definitions(for: index.facets, options: options)
+            + DynamicChannelFactory.definitions(for: automaticIndex.facets, options: options)
         let enabled = automatic.filter { !customization.disabledSources.contains($0.source) }
-        let seasons = Self.regularSeasonCounts(index.items)
+        let seasons = Self.regularSeasonCounts(automaticIndex.items)
         // Every show is a 24/7 candidate: check seasons first, and take their
         // episodes from one grouping pass rather than a library scan each.
-        let episodesByShow = Dictionary(grouping: index.items.filter { $0.series != nil && $0.duration >= ScheduleConstants.minimumProgramDuration }, by: \.showID)
+        let episodesByShow = Dictionary(grouping: automaticIndex.items.filter { $0.series != nil && $0.duration >= ScheduleConstants.minimumProgramDuration }, by: \.showID)
         let candidates = enabled
             .filter { $0.source != .series || ($0.rule.seriesIDs.first.flatMap { seasons[$0] } ?? .zero) >= options.marathonMinimumSeasons }
             .map { definition in
                 let show = definition.source == .series ? definition.rule.seriesIDs.first : nil
-                let items = show.map { episodesByShow[$0] ?? [] } ?? schedulableItems(for: definition.rule, in: index)
-                return (definition, Self.removing(customization.removedTitles[definition.id], from: items))
+                let items = show.map { episodesByShow[$0] ?? [] } ?? schedulableItems(for: definition.rule, in: automaticIndex)
+                return (definition, Self.removing(customization.removals(for: definition), from: items))
             }
-        let minimumTitles = Set(index.items.map(\.showID)).count >= options.titleMinimumLibraryTitles ? options.minimumChannelTitles : 1
+        let minimumTitles = Set(automaticIndex.items.map(\.showID)).count >= options.titleMinimumLibraryTitles ? options.minimumChannelTitles : 1
 
         // 24/7 channels skip the other rules and have their own limit.
         let marathons = candidates
@@ -69,7 +70,7 @@ public struct LineupBuilder: Sendable {
         var formerIDs: [String: Set<String>] = [:]
         for position in resolved.indices {
             let (definition, items) = resolved[position]
-            formerIDs[definition.id] = Self.formerIDs(of: definition, items: items, index: index)
+            formerIDs[definition.id] = Self.formerIDs(of: definition, items: items, index: automaticIndex)
             resolved[position].definition = customized(definition, formerIDs: formerIDs[definition.id] ?? [], customization)
         }
         let isHidden = { (definition: ChannelDefinition) in

@@ -33,10 +33,19 @@ struct ChannelDetailView: View {
                         )
                     }
                 }
+                if channel.supportsTitleList {
+                    NavigationLink {
+                        ChannelTitlesView(channel: channel)
+                    } label: {
+                        SettingsRowLabel(title: String(localized: "Shows and movies"), systemImage: "tv",
+                                         value: String(Set(channel.items.map(\.showID)).count))
+                    }
+                    .buttonStyle(.retroRow)
+                }
                 ScheduleOrderSection(selection: channel.definition.ordering) { ordering in
                     app.setOrdering(ordering, for: channel.definition)
                 }
-                RemovedTitlesSection(channel: channel)
+                if !channel.supportsTitleList { RemovedTitlesSection(channel: channel) }
                 if channel.definition.source == .custom {
                     SettingsSection(String(localized: "Custom channel")) {
                         NavigationLink {
@@ -64,6 +73,14 @@ struct ChannelDetailView: View {
                 Text("This channel no longer has any programs.")
                     .font(Typography.body)
                     .foregroundStyle(theme.textSecondary)
+                if !app.customization.removedTitles.isEmpty {
+                    NavigationLink {
+                        RemovedTitlesPage()
+                    } label: {
+                        SettingsRowLabel(title: String(localized: "Removed from channels"), systemImage: "arrow.uturn.backward", value: nil)
+                    }
+                    .buttonStyle(.retroRow)
+                }
             }
         }
     }

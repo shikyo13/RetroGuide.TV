@@ -84,7 +84,11 @@ enum DecadeChannelMerger {
     /// for any other channel).
     static func memberIDs(of definition: ChannelDefinition) -> Set<String> {
         guard definition.source == .decade, definition.id.contains(idSeparator) else { return [] }
-        return Set(definition.id.components(separatedBy: idSeparator))
+        return components(of: definition.id)
+    }
+
+    static func components(of id: String) -> Set<String> {
+        Set(id.components(separatedBy: idSeparator))
     }
 
     static func titleCount(_ items: [MediaItem]) -> Int {
