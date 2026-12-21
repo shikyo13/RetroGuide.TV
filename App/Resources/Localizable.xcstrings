@@ -20736,6 +20736,1190 @@
         }
       }
     },
+    "Connect Your Library" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta tu biblioteca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte sua biblioteca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez votre bibliothèque"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega la tua libreria"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediathek verbinden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbind je bibliotheek"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut ditt bibliotek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz swoją bibliotekę"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připojit knihovnu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите медиатеку"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリを接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이브러리 연결"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接媒体库"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接媒體庫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी लाइब्रेरी जोड़ें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার লাইব্রেরি যুক্ত করুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमची लायब्ररी जोडा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் நூலகத்தை இணைக்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ లైబ్రరీని కలపండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારી લાઇબ્રેરી જોડો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ಲೈಬ್ರರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങളുടെ ലൈബ്രറി ബന്ധിപ്പിക്കുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਜੋੜੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ ଯୋଡ଼ନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Find Servers on My Network" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servidores en mi red"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servidores na minha rede"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des serveurs sur mon réseau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca server nella mia rete"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server im Netzwerk suchen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek servers op mijn netwerk"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sök efter servrar i mitt nätverk"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znajdź serwery w mojej sieci"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najít servery v mé síti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найти серверы в моей сети"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットワーク内のサーバを検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 네트워크에서 서버 찾기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在我的网络中查找服务器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在我的網路上尋找伺服器"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे नेटवर्क पर सर्वर ढूँढें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার নেটওয়ার্কে সার্ভার খুঁজুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माझ्या नेटवर्कवर सर्व्हर शोधा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "என் நெட்வொர்க்கில் சேவையகங்களைத் தேடு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "నా నెట్‌వర్క్‌లో సర్వర్‌లను కనుగొనండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "મારા નેટવર્ક પર સર્વર શોધો"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನನ್ನ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಸರ್ವರ್‌ಗಳನ್ನು ಹುಡುಕಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "എന്റെ നെറ്റ്‌വർക്കിൽ സെർവറുകൾ തിരയുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੇਰੇ ਨੈੱਟਵਰਕ 'ਤੇ ਸਰਵਰ ਲੱਭੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ମୋ ନେଟୱର୍କରେ ସର୍ଭର ଖୋଜନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Join a local network to search, or enter a server address." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conéctate a una red local para buscar o introduce la dirección del servidor."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre em uma rede local para buscar ou digite o endereço do servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous à un réseau local pour lancer la recherche ou saisissez une adresse de serveur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connettiti a una rete locale per cercare o inserisci l’indirizzo di un server."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dich für die Suche mit einem lokalen Netzwerk oder gib eine Serveradresse ein."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak verbinding met een lokaal netwerk om te zoeken of voer een serveradres in."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut till ett lokalt nätverk för att söka eller ange en serveradress."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz się z siecią lokalną, aby wyszukać serwer, lub wpisz jego adres."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připojte se k místní síti a vyhledejte server nebo zadejte jeho adresu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для поиска подключитесь к локальной сети или введите адрес сервера."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローカルネットワークに接続して検索するか、サーバのアドレスを入力してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 네트워크에 연결하여 검색하거나 서버 주소를 입력하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接到本地网络以搜索，或输入服务器地址。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接區域網路以搜尋，或輸入伺服器位址。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ढूँढने के लिए स्थानीय नेटवर्क से जुड़ें या सर्वर का पता डालें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "খুঁজতে স্থানীয় নেটওয়ার্কে যুক্ত হন অথবা সার্ভারের ঠিকানা দিন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शोधण्यासाठी स्थानिक नेटवर्कशी जोडा किंवा सर्व्हरचा पत्ता द्या."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தேட உள்ளூர் நெட்வொர்க்கில் சேரவும் அல்லது சேவையக முகவரியை உள்ளிடவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "వెతకడానికి స్థానిక నెట్‌వర్క్‌కి కనెక్ట్ అవ్వండి లేదా సర్వర్ చిరునామా నమోదు చేయండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શોધવા માટે સ્થાનિક નેટવર્ક સાથે જોડાઓ અથવા સર્વરનું સરનામું દાખલ કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹುಡುಕಲು ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸೇರಿ ಅಥವಾ ಸರ್ವರ್ ವಿಳಾಸ ನಮೂದಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "തിരയാൻ പ്രാദേശിക നെറ്റ്‌വർക്കിൽ ചേരുക അല്ലെങ്കിൽ സെർവർ വിലാസം നൽകുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੱਭਣ ਲਈ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਨਾਲ ਜੁੜੋ ਜਾਂ ਸਰਵਰ ਦਾ ਪਤਾ ਦਿਓ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଖୋଜିବାକୁ ସ୍ଥାନୀୟ ନେଟୱର୍କରେ ଯୋଗ ଦିଅନ୍ତୁ କିମ୍ବା ସର୍ଭର ଠିକଣା ଦିଅନ୍ତୁ।"
+          }
+        }
+      }
+    },
+    "Plex couldn’t open. Try again or use a code." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Plex. Inténtalo de nuevo o usa un código."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir o Plex. Tente novamente ou use um código."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir Plex. Réessayez ou utilisez un code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire Plex. Riprova o usa un codice."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex konnte nicht geöffnet werden. Versuche es erneut oder nutze einen Code."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex kon niet worden geopend. Probeer het opnieuw of gebruik een code."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att öppna Plex. Försök igen eller använd en kod."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się otworzyć Plex. Spróbuj ponownie lub użyj kodu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex se nepodařilo otevřít. Zkuste to znovu nebo použijte kód."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть Plex. Повторите попытку или используйте код."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexを開けませんでした。もう一度試すかコードを使ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex를 열 수 없습니다. 다시 시도하거나 코드를 사용하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开 Plex。请重试或使用代码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟 Plex。請再試一次或使用代碼。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex नहीं खुला। फिर कोशिश करें या कोड का उपयोग करें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex খুলতে পারেনি। আবার চেষ্টা করুন বা কোড ব্যবহার করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex उघडले नाही. पुन्हा प्रयत्न करा किंवा कोड वापरा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex திறக்கவில்லை. மீண்டும் முயலவும் அல்லது குறியீட்டைப் பயன்படுத்தவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex తెరుచుకోలేదు. మళ్లీ ప్రయత్నించండి లేదా కోడ్ వాడండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ખૂલ્યું નહીં. ફરી પ્રયાસ કરો અથવા કોડ વાપરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ತೆರೆಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಕೋಡ್ ಬಳಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ കോഡ് ഉപയോഗിക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਕੋਡ ਵਰਤੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ଖୋଲିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା କୋଡ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
+          }
+        }
+      }
+    },
+    "Check Plex Invitations" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver invitaciones de Plex"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver convites do Plex"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les invitations Plex"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi inviti Plex"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex-Einladungen ansehen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex-uitnodigingen bekijken"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa Plex-inbjudningar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź zaproszenia Plex"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat pozvánky Plex"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить приглашения Plex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexの招待を確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex 초대 확인"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看 Plex 邀请"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看 Plex 邀請"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex के निमंत्रण देखें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex আমন্ত্রণ দেখুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex आमंत्रणे पहा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex அழைப்புகளைப் பார்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ఆహ్వానాలు చూడండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex આમંત્રણો જુઓ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ಆಹ್ವಾನಗಳನ್ನು ನೋಡಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ക്ഷണങ്ങൾ കാണുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ਸੱਦੇ ਵੇਖੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ନିମନ୍ତ୍ରଣ ଦେଖନ୍ତୁ"
+          }
+        }
+      }
+    },
+    "Can’t connect to Plex" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede conectar a Plex"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível conectar ao Plex"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion à Plex impossible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione a Plex non riuscita"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung zu Plex"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen verbinding met Plex"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan inte ansluta till Plex"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak połączenia z Plex"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nelze se připojit k Plexu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся подключиться к Plex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexに接続できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex에 연결할 수 없습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接到 Plex"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法連接 Plex"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex से कनेक्ट नहीं हो सका"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex-এর সঙ্গে সংযোগ করা যাচ্ছে না"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex शी जोडता येत नाही"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex உடன் இணைக்க முடியவில்லை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plexకి కనెక్ట్ కాలేదు"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex સાથે જોડાઈ શકાતું નથી"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex-ലേക്ക് കണക്റ്റ് ചെയ്യാനാകുന്നില്ല"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ਨਾਲ ਜੁੜ ਨਹੀਂ ਸਕਦੇ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ"
+          }
+        }
+      }
+    },
+    "Check that Plex Media Server is running and signed in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que Plex Media Server esté en ejecución y tenga una sesión iniciada."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique se o Plex Media Server está em execução e conectado à sua conta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que Plex Media Server fonctionne et est connecté à votre compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica che Plex Media Server sia in esecuzione e collegato al tuo account."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe, ob Plex Media Server läuft und angemeldet ist."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer of Plex Media Server actief en aangemeld is."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera att Plex Media Server körs och är inloggad."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź, czy Plex Media Server działa i jest zalogowany."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte, že Plex Media Server běží a je přihlášený."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте, что Plex Media Server запущен и подключён к аккаунту."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Serverが起動し、サインインしていることを確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server가 실행 중이고 로그인되어 있는지 확인하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查 Plex Media Server 是否正在运行并已登录。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請確認 Plex Media Server 正在執行且已登入。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देखें कि Plex Media Server चल रहा है और उसमें साइन इन है।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server চলছে এবং সাইন ইন করা আছে কি না দেখুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server चालू आहे आणि साइन इन केले आहे का ते तपासा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server இயங்குகிறதா, அதில் உள்நுழைந்துள்ளீர்களா எனப் பார்க்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server నడుస్తోందని, సైన్ ఇన్ చేసి ఉన్నారని నిర్ధారించండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server ચાલુ છે અને તેમાં સાઇન ઇન કરેલું છે તે તપાસો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಮತ್ತು ಸೈನ್ ಇನ್ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server പ്രവർത്തിക്കുന്നുണ്ടെന്നും സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെന്നും ഉറപ്പാക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਂਚੋ ਕਿ Plex Media Server ਚੱਲ ਰਿਹਾ ਹੈ ਅਤੇ ਸਾਈਨ ਇਨ ਕੀਤਾ ਹੋਇਆ ਹੈ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plex Media Server ଚାଲୁଛି ଓ ସାଇନ୍ ଇନ୍ ହୋଇଛି କି ଦେଖନ୍ତୁ।"
+          }
+        }
+      }
+    },
+    "Use an account with your own library or accept a shared library invitation." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una cuenta con tu propia biblioteca o acepta una invitación a una biblioteca compartida."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use uma conta com sua própria biblioteca ou aceite um convite para uma biblioteca compartilhada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez un compte avec votre propre bibliothèque ou acceptez une invitation à une bibliothèque partagée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa un account con la tua libreria o accetta un invito a una libreria condivisa."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutze ein Konto mit eigener Mediathek oder nimm eine Einladung zu einer freigegebenen Mediathek an."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik een account met je eigen bibliotheek of accepteer een uitnodiging voor een gedeelde bibliotheek."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd ett konto med ditt eget bibliotek eller acceptera en inbjudan till ett delat bibliotek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj konta z własną biblioteką lub przyjmij zaproszenie do biblioteki udostępnionej."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte účet s vlastní knihovnou nebo přijměte pozvání ke sdílené knihovně."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите в аккаунт со своей медиатекой или примите приглашение к общей медиатеке."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のライブラリがあるアカウントを使うか、共有ライブラリへの招待を承認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 라이브러리가 있는 계정을 사용하거나 공유 라이브러리 초대를 수락하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用拥有自己媒体库的账号或接受共享媒体库邀请。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請使用擁有自己媒體庫的帳號，或接受共享媒體庫邀請。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी लाइब्रेरी वाले खाते का उपयोग करें या साझा लाइब्रेरी का निमंत्रण स्वीकार करें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নিজের লাইব্রেরি থাকা অ্যাকাউন্ট ব্যবহার করুন অথবা শেয়ার করা লাইব্রেরির আমন্ত্রণ গ্রহণ করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमची लायब्ररी असलेले खाते वापरा किंवा शेअर केलेल्या लायब्ररीचे आमंत्रण स्वीकारा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் நூலகம் உள்ள கணக்கைப் பயன்படுத்தவும் அல்லது பகிரப்பட்ட நூலகத்திற்கான அழைப்பை ஏற்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ లైబ్రరీ ఉన్న ఖాతాను వాడండి లేదా షేర్ చేసిన లైబ్రరీ ఆహ్వానాన్ని అంగీకరించండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારી લાઇબ્રેરી ધરાવતું ખાતું વાપરો અથવા શેર કરેલી લાઇબ્રેરીનું આમંત્રણ સ્વીકારો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ಲೈಬ್ರರಿ ಇರುವ ಖಾತೆಯನ್ನು ಬಳಸಿ ಅಥವಾ ಹಂಚಿಕೊಂಡ ಲೈಬ್ರರಿಯ ಆಹ್ವಾನ ಸ್ವೀಕರಿಸಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങളുടെ ലൈബ്രറിയുള്ള അക്കൗണ്ട് ഉപയോഗിക്കുക അല്ലെങ്കിൽ പങ്കിട്ട ലൈബ്രറിയുടെ ക്ഷണം സ്വീകരിക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਵਾਲਾ ਖਾਤਾ ਵਰਤੋ ਜਾਂ ਸਾਂਝੀ ਲਾਇਬ੍ਰੇਰੀ ਦਾ ਸੱਦਾ ਸਵੀਕਾਰ ਕਰੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ ଲାଇବ୍ରେରୀ ଥିବା ଆକାଉଣ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ କିମ୍ବା ସେୟାର ହୋଇଥିବା ଲାଇବ୍ରେରୀର ନିମନ୍ତ୍ରଣ ଗ୍ରହଣ କରନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Connect to Plex or Jellyfin" : {
       "localizations" : {
         "es" : {

@@ -46,6 +46,7 @@ struct SetupReadyView: View {
         }
         .columnWidth(Layout.columnWidth, alignment: .leading)
         .defaultFocus($focusesBuild, true)
+        .onAppear { focusesBuild = true }
     }
 
     private func card(_ server: OnboardingModel.PendingServer) -> some View {

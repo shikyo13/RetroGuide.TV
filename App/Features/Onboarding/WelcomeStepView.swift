@@ -17,7 +17,7 @@ struct WelcomeStepView: View {
             Image(systemName: "sparkles.tv")
                 .font(Typography.display)
                 .foregroundStyle(theme.accent)
-            Text("Connect to Plex or Jellyfin")
+            Text("Connect Your Library")
                 .font(Typography.title)
                 .foregroundStyle(theme.textPrimary)
                 .multilineTextAlignment(.center)

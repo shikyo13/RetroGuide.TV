@@ -28,6 +28,19 @@ cycle is a permutation of the channel's items produced by a seeded generator
 locating the program at any instant needs only a division and a binary search.
 Nothing is stored, and every device shows the same schedule.
 
+### Server setup
+
+First launch and Settings share `ServerSetupStepsView`. Plex sign-in opens
+on iPhone and iPad. Apple TV uses a link code. Switching accounts keeps the
+saved account until the new one is approved. An empty list, missing access
+and missing connection addresses are separate results. The optional Plex
+display name stays on the device.
+
+Jellyfin accepts a server address before any local search. On local search,
+the app checks standard ports and, where broadcast is supported, the addresses
+announced by Jellyfin. Each reply must match the sending host. A discovery
+reply never grants permission to send credentials over HTTP.
+
 ### Adding a media server backend
 
 Implement `MediaServerClient` (libraries, items, streams, track selection,

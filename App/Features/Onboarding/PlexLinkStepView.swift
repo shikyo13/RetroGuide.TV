@@ -30,6 +30,8 @@ struct PlexLinkStepView: View {
     @Environment(\.openURL) private var openURL
     #if os(iOS)
     @State private var signInSheet = PlexSignInSheet()
+    @State private var offeredSignIn = false
+    @State private var presentationFailed = false
     #endif
 
     var body: some View {
@@ -42,8 +44,18 @@ struct PlexLinkStepView: View {
         #else
         Group {
             switch signIn {
-            case .signInPage: signInPageInstructions
-            case .code: codeInstructions
+            case .signInPage:
+                signInPageInstructions
+                    .task(id: code?.id) {
+                        guard !Task.isCancelled, code != nil, !offeredSignIn else { return }
+                        offeredSignIn = true
+                        openSignInPage()
+                    }
+            case .code:
+                codeInstructions.onAppear {
+                    signInSheet.close()
+                    offeredSignIn = false
+                }
             }
         }
         .panel(padding: DesignTokens.Spacing.xl)
@@ -120,10 +132,10 @@ struct PlexLinkStepView: View {
                 .font(Typography.body)
                 .foregroundStyle(theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            if code != nil {
-                waiting
-            } else {
-                ProgressView()
+            if code == nil { ProgressView() }
+            if presentationFailed {
+                Text("Plex couldn’t open. Try again or use a code.")
+                    .secondaryText()
             }
             Button {
                 openSignInPage()
@@ -143,8 +155,18 @@ struct PlexLinkStepView: View {
     /// The model's polling sees the approval and moves setup on.
     private func openSignInPage() {
         guard let code else { return }
-        onSignInOpened()
-        signInSheet.open(code.linkURL, switchingAccounts: switchingAccounts, onClosedByViewer: onSignInClosed)
+        presentationFailed = false
+        let started = signInSheet.open(
+            code.linkURL,
+            switchingAccounts: switchingAccounts,
+            onClosedByViewer: onSignInClosed,
+            onFailure: {
+                presentationFailed = true
+                let problem = UsageEvent.SetupProblem.plexSignInFailed
+                PurchaseAttribution.shared.record(UsageEvent(.setupProblem, detail: problem.rawValue))
+            }
+        )
+        if started { onSignInOpened() }
     }
     #endif
 

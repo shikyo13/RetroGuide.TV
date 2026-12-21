@@ -110,6 +110,12 @@ struct WatchView: View {
         .alert("Server not added", isPresented: Binding(get: { app.serverNotSaved != nil }, set: { if !$0 { app.serverNotSaved = nil } })) {
             Button("OK", role: .cancel) { app.serverNotSaved = nil }
         } message: { Text(app.serverNotSaved ?? "") }
+        .onAppear {
+            // A library with no schedulable programs has nothing to show full screen.
+            if overlay == .none, app.visibleChannels.isEmpty {
+                overlay = .guide
+            }
+        }
         .onChange(of: tuner.returnToGuideRequest) { overlay = .guide }
         .watchOptions(isPresented: $isShowingOptions, tuner: tuner)
         #if os(iOS)
@@ -119,7 +125,7 @@ struct WatchView: View {
         .onChange(of: overlay) { _, current in
             isGuideTopBarActive = false
             isShowingOptions = false
-            if current == .guide {
+            if current == .guide, !app.visibleChannels.isEmpty {
                 finishedTasks += 1
             }
         }

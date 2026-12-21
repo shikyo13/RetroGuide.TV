@@ -10,7 +10,12 @@ extension OnboardingModel {
         task?.cancel()
         lastJellyfinScan = nil
         existingJellyfinServer = nil
+        jellyfinFromSearch = true
         setStep(.findingJellyfin(JellyfinScan(), isSearching: true))
+        guard JellyfinDiscovery.hasLocalNetwork else {
+            noLocalNetwork()
+            return
+        }
         let discovery = JellyfinDiscovery(service: jellyfinService)
         let excluded = excludedServerIDs
         task = Task { [weak self] in
@@ -35,6 +40,10 @@ extension OnboardingModel {
                     setStep(.findingJellyfin(scan, isSearching: true))
                 }
                 guard !Task.isCancelled else { return }
+                if found.problem == .jellyfinNoLocalNetwork {
+                    noLocalNetwork()
+                    return
+                }
                 if found.problem == .jellyfinFoundNone, await LocalNetworkAccess.check() == .blocked { continue }
                 break
             }
@@ -65,6 +74,12 @@ extension OnboardingModel {
         } && !Task.isCancelled
     }
 
+    private func noLocalNetwork() {
+        guard !Task.isCancelled else { return }
+        record(.jellyfinNoLocalNetwork)
+        setStep(.enteringJellyfinAddress(message: String(localized: "Join a local network to search, or enter a server address.")))
+    }
+
     func enterJellyfinAddress() {
         task?.cancel()
         lastJellyfinScan = nil
@@ -75,6 +90,8 @@ extension OnboardingModel {
     /// address is tried over HTTPS at the same place.
     func connectToJellyfin(address: String) {
         task?.cancel()
+        jellyfinFromSearch = false
+        PlainHTTPOrigins.clearPending()
         record(UsageEvent.SetupStep.jellyfinAddressSubmitted)
         lastJellyfinAddress = address
         guard !JellyfinAddress.candidates(from: JellyfinAddress.upgradingInsecureScheme(address)).isEmpty else {
@@ -158,6 +175,8 @@ extension OnboardingModel {
             let answer = await jellyfinService.probePlainHTTP(address)
             guard !Task.isCancelled else { return }
             guard case let .server(server) = answer else {
+                PlainHTTPOrigins.clearPending()
+                record(.jellyfinNoAnswer)
                 setStep(.enteringJellyfinAddress(message: JellyfinSetupText.noAnswer(tried: [address])))
                 return
             }
@@ -173,6 +192,7 @@ extension OnboardingModel {
     /// starts with them as tiles (tap your name; saved passwords fill in);
     /// otherwise, and on Apple TV, Quick Connect when it's turned on.
     func chooseJellyfin(_ server: JellyfinServerInfo) {
+        record(jellyfinFromSearch ? UsageEvent.SetupStep.jellyfinDiscoveredSignIn : .jellyfinAddressSignIn)
         chooseJellyfin(server, preferQuickConnect: false)
     }
 
@@ -237,7 +257,9 @@ extension OnboardingModel {
     // MARK: - Flow
 
     private func runQuickConnect(on server: JellyfinServerInfo, users: [JellyfinPublicUser]) async {
-        guard await jellyfinService.isQuickConnectEnabled(on: server) else {
+        let quickConnect = await jellyfinService.isQuickConnectEnabled(on: server)
+        guard !Task.isCancelled else { return }
+        guard quickConnect else {
             var signIn = JellyfinSignIn(server: server)
             signIn.users = users
             signIn.isQuickConnectAvailable = false
@@ -269,6 +291,7 @@ extension OnboardingModel {
     }
 
     private func finishJellyfin(_ server: JellyfinServerInfo, session: JellyfinSession) async {
+        guard !Task.isCancelled else { return }
         setStep(.connecting(serverName: server.name))
         let isHome = NetworkLocation.isLikelyLocal(server.baseURL)
         let account = ServerAccount(

@@ -13,18 +13,26 @@ final class PlexSignInSheet: NSObject, ASWebAuthenticationPresentationContextPro
 
     /// Opens `url`. `onClosedByViewer` runs if the viewer closes the page
     /// (not when the owner closes it after approval).
-    func open(_ url: URL, switchingAccounts: Bool, onClosedByViewer: @escaping @MainActor () -> Void) {
+    @discardableResult
+    func open(
+        _ url: URL,
+        switchingAccounts: Bool,
+        onClosedByViewer: @escaping @MainActor () -> Void,
+        onFailure: @escaping @MainActor () -> Void = {}
+    ) -> Bool {
         close()
         opened += 1
         let thisPage = opened
         let session: ASWebAuthenticationSession
         // The page never calls back, so an error here is the viewer's Cancel.
         let completion: ASWebAuthenticationSession.CompletionHandler = { [weak self] _, error in
-            guard (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin else { return }
+            let cancelled = (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin
+            let failed = error != nil && !cancelled
             Task { @MainActor in
                 guard let self, self.session != nil, self.opened == thisPage else { return }
                 self.session = nil
-                onClosedByViewer()
+                if failed { onFailure() }
+                if cancelled { onClosedByViewer() }
             }
         }
         if #available(iOS 17.4, *) {
@@ -35,7 +43,12 @@ final class PlexSignInSheet: NSObject, ASWebAuthenticationPresentationContextPro
         session.presentationContextProvider = self
         session.prefersEphemeralWebBrowserSession = switchingAccounts
         self.session = session
-        session.start()
+        guard session.start() else {
+            self.session = nil
+            onFailure()
+            return false
+        }
+        return true
     }
 
     func close() {

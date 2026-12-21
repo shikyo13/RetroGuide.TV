@@ -4,6 +4,7 @@ import Foundation
 public struct JellyfinScan: Sendable, Hashable {
     /// Servers that answered over HTTPS with a trusted certificate, by name.
     public var servers: [JellyfinServerInfo] = []
+    public var hasLocalNetwork = true
     /// Addresses where a server answered on a Jellyfin port, but not over HTTPS.
     public var notSecure: [String] = []
     /// Addresses where HTTPS answered with a certificate this device doesn't trust.
@@ -18,18 +19,23 @@ public struct JellyfinScan: Sendable, Hashable {
     /// Why nothing usable was found, if so.
     public var problem: UsageEvent.SetupProblem? {
         guard servers.isEmpty else { return nil }
+        if !hasLocalNetwork { return .jellyfinNoLocalNetwork }
         if !notSecure.isEmpty { return .jellyfinFoundNotSecure }
         if !untrusted.isEmpty { return .jellyfinFoundUntrusted }
         return .jellyfinFoundNone
     }
 }
 
-/// Finds Jellyfin servers on the local network by asking every address of
-/// this device's subnet, on Jellyfin's ports and over HTTPS, who it is.
-///
-/// Jellyfin also answers UDP broadcasts, but receiving broadcast replies
-/// needs Apple's multicast entitlement; HTTPS probes don't.
+/// Combine native discovery with the standard HTTPS search. Both paths
+/// validate the server before offering credentials.
 public struct JellyfinDiscovery: Sendable {
+    private enum DiscoveryResult: Sendable {
+        case announcements(Set<URL>)
+        case probe(URL, JellyfinProbe)
+    }
+
+    public static var hasLocalNetwork: Bool { !LocalInterfaces.privateIPv4Addresses().isEmpty }
+
     private enum Tuning {
         /// Simultaneous probes; most addresses never answer, so this bounds the wait.
         static let concurrentProbes = 128
@@ -52,25 +58,41 @@ public struct JellyfinDiscovery: Sendable {
     /// Everything found so far, each time something more answers, ending
     /// with the complete search. Takes a few seconds; cancel to stop early.
     public func scans() -> AsyncStream<JellyfinScan> {
-        let targets = Tuning.ports.flatMap { port in Self.localSubnetHosts().map { ($0, port) } }
+        let hosts = Self.localSubnetHosts()
+        let targets = Tuning.ports.flatMap { port in
+            hosts.compactMap { URL(string: "\(JellyfinAPI.secureScheme)://\($0):\(port)") }
+        }
         let service = service
         return AsyncStream { continuation in
             let task = Task {
                 var scan = JellyfinScan()
+                scan.hasLocalNetwork = !hosts.isEmpty
                 var seen = Set<String>()
-                await withTaskGroup(of: (String, JellyfinProbe).self) { group in
-                    var next = targets.makeIterator()
+                await withTaskGroup(of: DiscoveryResult.self) { group in
+                    var pending = Array(targets.reversed())
+                    if !pending.isEmpty {
+                        group.addTask { .announcements(await JellyfinBroadcast.destinations()) }
+                    }
                     func enqueue() {
-                        guard let (host, port) = next.next() else { return }
+                        guard !Task.isCancelled, let url = pending.popLast() else { return }
                         group.addTask {
-                            guard let url = URL(string: "\(JellyfinAPI.secureScheme)://\(host):\(port)") else { return (host, .noAnswer) }
-                            return (host, await service.probe(url, timeout: Tuning.probeTimeout))
+                            .probe(url, await service.probe(url, timeout: Tuning.probeTimeout))
                         }
                     }
-                    for _ in 0..<Tuning.concurrentProbes { enqueue() }
-                    for await (host, answer) in group {
-                        if scan.add(answer, from: host, seen: &seen) {
-                            continuation.yield(scan.tidied())
+                    for _ in 0..<min(Tuning.concurrentProbes, pending.count) { enqueue() }
+                    for await result in group {
+                        guard !Task.isCancelled else { break }
+                        switch result {
+                        case let .announcements(urls):
+                            let extra = urls.subtracting(targets)
+                            pending.append(contentsOf: extra)
+                            // The regular probes may have already finished.
+                            if !extra.isEmpty { enqueue() }
+                            continue
+                        case let .probe(url, answer):
+                            if scan.add(answer, from: Self.address(for: url), seen: &seen) {
+                                continuation.yield(scan.tidied())
+                            }
                         }
                         enqueue()
                     }
@@ -80,6 +102,13 @@ public struct JellyfinDiscovery: Sendable {
             }
             continuation.onTermination = { _ in task.cancel() }
         }
+    }
+
+    /// A nonstandard port or base path must survive the local HTTP confirmation.
+    static func address(for url: URL) -> String {
+        let host = url.host() ?? ""
+        let port = url.port.flatMap { $0 == JellyfinAPI.defaultPort ? nil : ":\($0)" } ?? ""
+        return host + port + url.path(percentEncoded: true)
     }
 
     /// The complete search.
@@ -126,8 +155,12 @@ private extension JellyfinScan {
         var scan = self
         scan.servers.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         let working = Set(scan.servers.compactMap { $0.baseURL.host() })
-        scan.notSecure.removeAll(where: working.contains)
-        scan.untrusted.removeAll(where: working.contains)
+        func isWorking(_ address: String) -> Bool {
+            guard let host = URL(string: JellyfinAPI.secureScheme + "://" + address)?.host() else { return false }
+            return working.contains(host)
+        }
+        scan.notSecure.removeAll(where: isWorking)
+        scan.untrusted.removeAll(where: isWorking)
         return scan
     }
 }

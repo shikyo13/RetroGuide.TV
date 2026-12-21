@@ -45,12 +45,11 @@ struct ServerSetupStepsView: View {
                         model.record(UsageEvent.SetupStep.plexSearchAgain)
                         model.beginPlex()
                     },
-                    onAnotherAccount: {
-                        model.record(UsageEvent.SetupStep.plexSwitchAccount)
-                        model.useAnotherPlexAccount()
-                    },
+                    onAnotherAccount: model.useAnotherPlexAccount,
                     onJellyfin: model.beginJellyfin,
-                    onCancel: onCancel
+                    onCancel: onCancel,
+                    displayName: model.plexDisplayName,
+                    issues: model.plexIssues
                 )
             case let .findingJellyfin(scan, isSearching):
                 JellyfinFindStepView(
@@ -85,7 +84,11 @@ struct ServerSetupStepsView: View {
                     address: model.lastJellyfinAddress,
                     message: message,
                     onConnect: model.connectToJellyfin,
-                    onBack: model.backFromJellyfinAddress
+                    onBack: model.backFromJellyfinAddress,
+                    onSearch: { address in
+                        model.lastJellyfinAddress = address
+                        model.findJellyfinServers()
+                    }
                 )
             case let .jellyfinSignIn(signIn):
                 JellyfinSignInStepView(
@@ -105,7 +108,23 @@ struct ServerSetupStepsView: View {
                 FailureStepView(message: message, onRetry: model.retry)
             }
         }
+        #if os(tvOS)
+        .onExitCommand(perform: remoteBack)
+        #endif
         .transition(.opacity)
         .animation(DesignTokens.Motion.standardEase, value: model.step)
     }
+
+    #if os(tvOS)
+    /// Let the system handle Back only at the start of setup.
+    private var remoteBack: (() -> Void)? {
+        switch model.step {
+        case .welcome: nil
+        case .enteringJellyfinAddress: model.backFromJellyfinAddress
+        case .findingJellyfin, .waitingForLocalNetwork(.jellyfin): model.enterJellyfinAddress
+        case .offeringPlainHTTP: model.backFromPlainHTTPOffer
+        default: onCancel
+        }
+    }
+    #endif
 }

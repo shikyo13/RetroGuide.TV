@@ -38,6 +38,18 @@ struct PlexConnectionCandidate: Sendable, Hashable {
     }
 }
 
+/// Keeps inaccessible resources separate from accounts without a media server.
+public struct PlexServerListing: Sendable {
+    public enum Issue: Sendable, Hashable {
+        case accountEmpty
+        case missingAccess
+        case missingAddress
+    }
+
+    public let servers: [PlexServerCandidate]
+    public let issues: Set<Issue>
+}
+
 /// Talks to plex.tv: device linking and server discovery.
 public struct PlexAccountService: Sendable {
     private let identity: PlexClientIdentity
@@ -101,8 +113,24 @@ public struct PlexAccountService: Sendable {
         return token
     }
 
+    /// The Plex display name stays on the device. Never use the email as a fallback.
+    public func displayName(accountToken: String) async throws -> String? {
+        struct Identity: Decodable {
+            let username: String?
+            let title: String?
+        }
+        let request = try builder.request(path: PlexAPI.Path.user, extraHeaders: [PlexAPI.Header.token: accountToken])
+        let user = try await http.decode(Identity.self, for: request)
+        return [user.username, user.title].compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { !$0.isEmpty && !$0.contains("@") }
+    }
+
     /// Lists servers the account can reach, owned servers first.
     public func servers(accountToken: String) async throws -> [PlexServerCandidate] {
+        try await listing(accountToken: accountToken).servers
+    }
+
+    public func listing(accountToken: String) async throws -> PlexServerListing {
         let request = try builder.request(
             path: PlexAPI.Path.resources,
             query: [
@@ -112,10 +140,17 @@ public struct PlexAccountService: Sendable {
             extraHeaders: [PlexAPI.Header.token: accountToken]
         )
         let resources = try await http.decode([PlexResource].self, for: request, rateLimitRetries: PlexAPI.Defaults.accountRateLimitRetries)
-        return resources
-            .filter { $0.provides.split(separator: ",").contains("server") }
-            .compactMap(Self.candidate)
+        return Self.listing(from: resources)
+    }
+
+    static func listing(from resources: [PlexResource]) -> PlexServerListing {
+        let media = resources.filter { resource in
+            resource.provides.split(separator: ",").contains { $0.trimmingCharacters(in: .whitespaces) == "server" }
+        }
+        var issues: Set<PlexServerListing.Issue> = media.isEmpty ? [.accountEmpty] : []
+        let servers = media.compactMap { candidate(from: $0, issues: &issues) }
             .sorted { ($0.isOwned ? 0 : 1, $0.name) < ($1.isOwned ? 0 : 1, $1.name) }
+        return PlexServerListing(servers: servers, issues: issues)
     }
 
     /// The account's audio and subtitle language settings.
@@ -142,14 +177,16 @@ public struct PlexAccountService: Sendable {
         }
     }
 
-    private static func candidate(from resource: PlexResource) -> PlexServerCandidate? {
-        guard let token = resource.accessToken else { return nil }
-        let connections = (resource.connections ?? []).compactMap { connection in
-            URL(string: connection.uri).map {
-                PlexConnectionCandidate(url: $0, isLocal: connection.local, isRelay: connection.relay)
-            }
+    private static func candidate(from resource: PlexResource, issues: inout Set<PlexServerListing.Issue>) -> PlexServerCandidate? {
+        let token = resource.accessToken?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let connections = (resource.connections ?? []).compactMap { connection -> PlexConnectionCandidate? in
+            guard let url = URL(string: connection.uri), let host = url.host(), !host.isEmpty,
+                  url.scheme?.lowercased() == "https" || url.scheme?.lowercased() == "http" else { return nil }
+            return PlexConnectionCandidate(url: url, isLocal: connection.local, isRelay: connection.relay)
         }
-        guard !connections.isEmpty else { return nil }
+        if token?.isEmpty != false { issues.insert(.missingAccess) }
+        if connections.isEmpty { issues.insert(.missingAddress) }
+        guard let token, !token.isEmpty, !connections.isEmpty else { return nil }
         return PlexServerCandidate(
             id: resource.clientIdentifier,
             name: resource.name,

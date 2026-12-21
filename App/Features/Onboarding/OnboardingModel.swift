@@ -65,7 +65,7 @@ final class OnboardingModel {
     private enum Flow {
         case plex
         case jellyfin
-        case sharedJellyfin(returnTo: Step)
+
     }
 
     /// How a Plex account is linked.
@@ -87,6 +87,10 @@ final class OnboardingModel {
 
     private(set) var plexSignIn = PlexSignIn.preferred
     private(set) var switchingPlexAccounts = false
+    private(set) var plexDisplayName: String?
+    private(set) var plexIssues: Set<PlexServerListing.Issue> = []
+    @ObservationIgnored private var beforeJellyfin = Step.welcome
+    @ObservationIgnored var jellyfinFromSearch = false
     /// The Jellyfin address typed last, shown again after a failed try.
     @ObservationIgnored var lastJellyfinAddress = ""
     /// The last search's results, to return to from a server chosen there.
@@ -145,7 +149,9 @@ final class OnboardingModel {
     func beginPlex() {
         flow = .plex
         task?.cancel()
-        if let accountToken {
+        plexDisplayName = nil
+        plexIssues = []
+        if let accountToken, !switchingPlexAccounts {
             step = .connecting(serverName: nil)
             task = Task { [weak self] in
                 await self?.showServers(accountToken: accountToken)
@@ -158,31 +164,34 @@ final class OnboardingModel {
         }
     }
 
-    /// Starts Jellyfin setup by looking for servers on the network.
+    /// Ask for local access only when the viewer picks search or supplies a home address.
     func beginJellyfin() {
+        switch step {
+        case .welcome, .choosingKind, .choosingServer: beforeJellyfin = step
+        default: break
+        }
         flow = .jellyfin
-        findJellyfinServers()
+        record(UsageEvent.SetupStep.jellyfinStart)
+        enterJellyfinAddress()
     }
 
-    /// A shared Jellyfin server can be on another network. Go straight to
-    /// the address without searching the LAN or requesting permission.
     func connectSharedLibrary(_ kind: ServerKind) {
         switch kind {
         case .plex:
-            beginPlex()
-        case .jellyfin:
-            flow = .sharedJellyfin(returnTo: step)
-            enterJellyfinAddress()
+            if accountToken == nil {
+                beginPlex()
+            } else {
+                useAnotherPlexAccount()
+            }
+        case .jellyfin: beginJellyfin()
         }
     }
 
     func backFromJellyfinAddress() {
-        guard case let .sharedJellyfin(previous) = flow else {
-            beginJellyfin()
-            return
-        }
-        if case .findingJellyfin = previous { flow = .jellyfin } else { flow = .plex }
-        step = previous
+        task?.cancel()
+        PlainHTTPOrigins.clearPending()
+        flow = .plex
+        step = beforeJellyfin
     }
 
     /// Links the Plex account with the other method (sign-in page or code).
@@ -191,11 +200,11 @@ final class OnboardingModel {
         beginPlex()
     }
 
-    /// Forgets the linked Plex account and links another one.
+    /// Preserve the saved credentials if the viewer cancels the switch.
     func useAnotherPlexAccount() {
+        record(UsageEvent.SetupStep.plexSwitchAccount)
         switchingPlexAccounts = true
-        accountToken = nil
-        onPlexAccountTokenChanged(nil)
+        plexSignIn = .preferred
         beginPlex()
     }
 
@@ -204,13 +213,14 @@ final class OnboardingModel {
         switch flow {
         case .plex: beginPlex()
         case .jellyfin: beginJellyfin()
-        case .sharedJellyfin: enterJellyfinAddress()
         }
     }
 
     func cancel() {
         task?.cancel()
         switchingPlexAccounts = false
+        plexSignIn = .preferred
+        refusalCheck?.cancel()
         PlainHTTPOrigins.clearPending()
         step = .welcome
     }
@@ -277,29 +287,45 @@ final class OnboardingModel {
                 step = .linking(code)
                 if let token = try await waitForApproval(of: code) {
                     guard !Task.isCancelled else { return }
+                    record(UsageEvent.SetupStep.plexAuthorized)
+                    let switched = switchingPlexAccounts
                     switchingPlexAccounts = false
                     accountToken = token
                     onPlexAccountTokenChanged(token)
-                    await showServers(accountToken: token)
+                    await showServers(accountToken: token, switched: switched)
                     return
                 }
                 guard !Task.isCancelled else { return }
                 record(.plexCodeExpired)
             } catch {
                 guard !Task.isCancelled else { return }
+                record(.plexSignInFailed)
                 fail(error)
                 return
             }
         }
     }
 
-    private func showServers(accountToken: String) async {
+    private func showServers(accountToken: String, switched: Bool = false) async {
         do {
-            let all = try await accountService.servers(accountToken: accountToken)
-            // Setup was cancelled or moved on while this was loading.
+            let listing = try await accountService.listing(accountToken: accountToken)
             guard !Task.isCancelled else { return }
-            if all.isEmpty { record(.plexNoServers) }
+            let all = listing.servers
+            plexIssues = listing.issues
+            if all.isEmpty {
+                record(.plexNoServers)
+                if plexIssues.contains(.accountEmpty) { record(.plexAccountEmpty) }
+                if plexIssues.contains(.missingAccess) { record(.plexMissingAccess) }
+                if plexIssues.contains(.missingAddress) { record(.plexMissingAddress) }
+            } else {
+                record(UsageEvent.SetupStep.plexUsableServers)
+                if switched { record(UsageEvent.SetupStep.plexSwitchFoundServers) }
+            }
             step = .choosingServer(all.filter { !excludedServerIDs.contains($0.id) }, accountHasServers: !all.isEmpty)
+            // The account label is optional. A slow profile lookup must never hold up setup.
+            let name = try? await accountService.displayName(accountToken: accountToken)
+            guard !Task.isCancelled, case .choosingServer = step else { return }
+            plexDisplayName = name
         } catch HTTPError.unauthorized {
             guard !Task.isCancelled else { return }
             self.accountToken = nil

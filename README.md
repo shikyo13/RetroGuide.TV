@@ -126,15 +126,17 @@ covers iPhone, iPad and Apple TV.
 **Plex**
 
 1. Open RetroGuide.TV and choose **Connect Plex**.
-2. Go to [plex.tv/link](https://plex.tv/link) and enter the code shown on screen.
-   On Apple TV you can scan the QR code; on iPhone and iPad, tap
-   **Open plex.tv/link**.
+2. Sign in with the Plex account that has access to the library.
+   On iPhone and iPad, Plex sign-in opens automatically. On Apple TV, scan
+   the QR code or enter the code at [plex.tv/link](https://plex.tv/link).
+   If the server is missing, check the account shown. Choose **Use Another
+   Plex Account** to switch, or **Search Again** after accepting an invitation.
 3. Pick a server and the libraries to include, then choose **Build My Channels**.
 
 **Jellyfin**
 
-1. Open RetroGuide.TV and choose **Connect Jellyfin**. Servers on your network
-   are found automatically; otherwise choose **Enter Address**.
+1. Choose **Connect Jellyfin**. Enter the server address and choose **Connect**,
+   or select **Find Servers on My Network** to search nearby.
 2. Sign in with Quick Connect (approve the code in another Jellyfin app, under
    your profile) or with your username and password.
 3. Pick the libraries to include, then choose **Build My Channels**.
