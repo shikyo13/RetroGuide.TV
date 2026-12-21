@@ -581,11 +581,16 @@ function renderWeekly(report) {
     ['Search impressions', 'searchImpressions'], ['First downloads from search', 'searchDownloads'],
     ['US iPhone search impressions', 'phoneImpressions'], ['US iPhone search downloads', 'phoneDownloads'],
     ['US iPhone downloads per 100 impressions', r => r.phoneImpressions ? (100*r.phoneDownloads/r.phoneImpressions).toFixed(2) : null],
-    ['First downloads from web and app links', 'referrals'], ['All first downloads', 'allDownloads']
+    ['First downloads from web and app links', 'referrals'],
+    ['Web links, all sites', 'webReferrals'], ['Links in apps', 'appReferrals'],
+    ['All first downloads', 'allDownloads']
   ]);
   document.getElementById('weekly-website').hidden = !report.website?.length;
   if (report.website?.length) {
-    compare('weekly-links', report.website, [['Plex', 'plex'], ['Jellyfin', 'jellyfin'], ['Retro TV', 'retro']]);
+    compare('weekly-links', report.website, [
+      ['Homepage', 'homepage'], ['Plex', 'plex'], ['Jellyfin', 'jellyfin'], ['Retro TV', 'retro'],
+      ['From retroguide.tv, including tracked links', 'siteReferrer']
+    ]);
   }
   compare('weekly-pages', report.pages, [
     ['Impressions', 'impressions'], ['Page views', 'views'], ['First downloads', 'downloads'],

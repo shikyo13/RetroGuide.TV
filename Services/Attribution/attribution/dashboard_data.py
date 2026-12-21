@@ -144,11 +144,13 @@ def weekly_comparison(path):
             'asOf': data['asOf'],
             'discoveryThrough': date.fromisoformat(data['discoveryThrough']).isoformat(),
             'downloadsThrough': date.fromisoformat(data['downloadsThrough']).isoformat(),
-            'reach': [period(row, reach, True) for row in data['reach']],
+            'reach': [{**period(row, reach, True), **period(row, 'webReferrals appReferrals')}
+                      for row in data['reach']],
             'setup': [dict(period(row, setup, True), milestones=row.get('milestones') is True)
                       for row in data['setup']],
             'pages': [period(row, 'impressions views downloads search purchases') for row in data['pages']],
-            'website': [period(row, 'plex jellyfin retro') for row in data.get('website', [])],
+            'website': [period(row, 'plex jellyfin retro homepage siteReferrer')
+                        for row in data.get('website', [])],
         }
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         return None

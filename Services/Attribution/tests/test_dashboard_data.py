@@ -87,13 +87,15 @@ def test_weekly_tables_expose_only_aggregate_counts(tmp_path):
                  jellyfinEmpty=2, both=1, manual=1, connected=1, recovered=1, paid=1, refunds=0,
                  retries=1, retryConnected=1, preview=2, help=1, previewWatched=1, milestones=True)
     data = dict(asOf=100, discoveryThrough=period['end'], downloadsThrough=period['end'],
-                reach=[search, search], setup=[setup, setup], pages=[dict(period, downloads=3)],
-                website=[dict(period, plex=1, other='unused')], notes='unused')
+                reach=[search, dict(search, webReferrals=1, appReferrals=0)],
+                setup=[setup, setup], pages=[dict(period, downloads=3)],
+                website=[dict(period, plex=1, homepage=1, siteReferrer=1, other='unused')], notes='unused')
     path.write_text(json.dumps(data))
     result = weekly_comparison(path)
     assert 'unused' not in json.dumps(result)
     assert result['pages'] == [dict(period, downloads=3)]
-    assert result['website'] == [dict(period, plex=1)]
+    assert result['website'] == [dict(period, plex=1, homepage=1, siteReferrer=1)]
+    assert result['reach'] == [search, dict(search, webReferrals=1, appReferrals=0)]
     assert result['setup'][0]['milestones'] is True
     assert 'purchases' not in result['pages'][0]
     for invalid in (None, {}, dict(data, reach=[None, search]), dict(data, pages=[dict(period, views='bad')])):

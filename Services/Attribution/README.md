@@ -48,6 +48,10 @@ Ad reports use Apple's Platform API, paginate all results, retry temporary failu
 
 Campaign and keyword totals are separate reporting levels and must not be added together. A missing keyword ID stays unknown rather than being assigned to a guessed search term. An unattributed purchase is not necessarily organic. Sales in a date range can come from ads served earlier, so period sales divided by period spend is not acquisition-cohort ROAS or profit.
 
+## Weekly referrals
+
+The optional weekly dashboard report separates first downloads from web links and links in other apps. The website table shows each campaign Apple identifies and the number of first downloads attributed to the retroguide.tv domain. A download can appear in both counts. Do not add the domain total to the campaign rows. Missing breakdowns stay unreported, including in older reports.
+
 ## Verification
 
 ```sh
