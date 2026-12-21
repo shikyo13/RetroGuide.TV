@@ -59,7 +59,20 @@
         <h2>First eight hours after registration</h2>
         <p class="note">Full weeks by local registration time. Counts include each installation once per row, using the time events arrived.</p>
         <div id="weekly-setup"></div>
-        <p class="note">An empty server list can mean missing access or no server. Setup actions appear once reported by an updated app. Sales cover all installations for the full week.</p>
+        <p class="note">Sales cover all installations for the full week. A dash means the data isn’t available.</p>
+        <details>
+          <summary>Plex setup</summary>
+          <div id="weekly-plex"></div>
+        </details>
+        <details>
+          <summary>Jellyfin setup</summary>
+          <div id="weekly-jellyfin"></div>
+        </details>
+        <details>
+          <summary>Retries and recovery</summary>
+          <div id="weekly-recovery"></div>
+          <p class="note">Late connections count the first server saved after eight hours and before day seven. Only complete weeks of follow-up are shown.</p>
+        </details>
       </article>
     </section>
   </details>

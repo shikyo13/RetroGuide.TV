@@ -23,14 +23,16 @@ const REASONS = {
   certificate: 'Certificate problem', unauthorized: 'Not authorized', serverError: 'Server error', rejected: 'Server refused',
   unreadable: 'Unreadable reply', badAddress: 'Bad address', cancelled: 'Cancelled', interrupted: 'Interrupted',
   noLibraries: 'No libraries', player: 'Player error', didNotStart: 'Picture never started', other: 'Other',
-  plexNoServers: 'Plex: no servers on account', plexSignInClosed: 'Plex: sign-in closed', plexCodeExpired: 'Plex: code expired',
-  plexLocalNetworkBlocked: 'Plex: asked for local network', plexLocalNetworkRefused: 'Plex: local network refused',
+  plexNoServers: 'No usable Plex server', plexAccountEmpty: 'No server on Plex account',
+  plexMissingAccess: 'Plex access missing', plexMissingAddress: 'Plex address missing',
+  plexSignInFailed: 'Plex sign-in failed', jellyfinNoLocalNetwork: 'No local network for Jellyfin', plexSignInClosed: 'Plex: sign-in closed', plexCodeExpired: 'Plex: code expired',
+  plexLocalNetworkBlocked: 'Plex: asked for local network', plexLocalNetworkRefused: 'Plex local access still waiting at 10s',
   jellyfinInvalidAddress: 'Jellyfin address format',
   jellyfinFoundNone: 'Jellyfin: none found', jellyfinFoundNotSecure: 'Jellyfin: found, not secure',
   jellyfinFoundUntrusted: 'Jellyfin: found, untrusted', jellyfinNotSecure: 'Jellyfin: not secure',
   jellyfinNotSecureInternet: 'Jellyfin: not secure (internet)', jellyfinUntrusted: 'Jellyfin: untrusted',
   jellyfinNoAnswer: 'Jellyfin: no answer', jellyfinUnencryptedChosen: 'Jellyfin: chose unencrypted',
-  jellyfinLocalNetworkBlocked: 'Jellyfin: asked for local network', jellyfinLocalNetworkRefused: 'Jellyfin: local network refused',
+  jellyfinLocalNetworkBlocked: 'Jellyfin: asked for local network', jellyfinLocalNetworkRefused: 'Jellyfin local access still waiting at 10s',
 };
 const NOT_REPORTED = '—';
 const SVG = 'http://www.w3.org/2000/svg';
@@ -600,12 +602,34 @@ function renderWeekly(report) {
   compare('weekly-setup', report.setup, [
     ['Registrations', 'registrations'], ['Played a program', 'watched'],
     ['Started watching', r => percent(r.watched, r.registrations)], ['Watched 15 minutes', 'minutes15'],
-    ['No server found', 'noServer'], ['Empty Plex account', 'plexEmpty'], ['Empty Jellyfin search', 'jellyfinEmpty'],
-    ['Both empty', 'both'], ['Opened address entry after empty search', 'manual'],
-    ['Connected despite empty results', 'connected'], ['Watched despite empty results', 'recovered'],
-    ['Tried another connection after empty results', action('retries')], ['Also connected', action('retryConnected')],
-    ['Opened server help', action('help')], ['Previewed guide', action('preview')],
-    ['Previewed and watched', action('previewWatched')], ['Paid purchases', 'paid'], ['Refunds processed', 'refunds']
+    ['Empty result on either service', 'noServer'], ['Both services empty', 'both'],
+    ['Opened setup help', action('help')], ['Previewed guide', action('preview')],
+    ['Connected after preview', action('previewConnected')], ['Played after preview', action('previewWatched')],
+    ['Paid purchases', 'paid'], ['Refunds processed', 'refunds']
+  ]);
+  compare('weekly-plex', report.setup, [
+    ['Started linking', 'plexLink'], ['Opened Plex on this device', 'plexOpened'],
+    ['Closed sign-in', 'plexClosed'], ['Sign-in failed', 'plexSignInFailed'],
+    ['Approved sign-in', 'plexAuthorized'], ['Reached server list', 'plexLists'],
+    ['Had a usable server', 'plexUsableServers'], ['No usable server', 'plexEmpty'],
+    ['No server on account', 'plexAccountEmpty'], ['Missing access', 'plexMissingAccess'],
+    ['Missing address', 'plexMissingAddress'], ['Checked invitations', 'plexOpenInvitations'],
+    ['Switched accounts', action('plexSwitched')], ['Found a server after switching', 'plexSwitchFoundServers'],
+    ['Connected to Plex', 'plexSaved']
+  ]);
+  compare('weekly-jellyfin', report.setup, [
+    ['Opened Jellyfin setup', 'jellyfinStart'], ['Started local search', 'jellySearched'],
+    ['No local network', 'jellyfinNoLocalNetwork'], ['Search found nothing', 'jellyfinEmpty'],
+    ['Submitted address', action('jellySubmitted')], ['No answer at address', 'jellyNoAnswer'],
+    ['Reached sign-in by search', 'jellyfinDiscoveredSignIn'], ['Connected after search sign-in', 'jellyfinDiscoveredSaved'],
+    ['Reached sign-in by address', 'jellyfinAddressSignIn'], ['Connected after address sign-in', 'jellyfinAddressSaved'],
+    ['Connected to Jellyfin', 'jellySaved']
+  ]);
+  compare('weekly-recovery', report.setup, [
+    ['Tried again after an empty result', action('retries')], ['Connected after retry', action('retryConnected')],
+    ['Submitted address after empty search', action('manual')], ['Plex connected after empty list', 'plexRetrySaved'],
+    ['Jellyfin connected after empty search', 'jellyRetrySaved'], ['Connected after either miss', 'connected'],
+    ['Played after either miss', 'recovered'], ['Late connections after a miss', 'lateConnected']
   ]);
 }
 

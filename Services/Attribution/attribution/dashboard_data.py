@@ -140,13 +140,19 @@ def weekly_comparison(path):
         reach = 'allDownloads searchImpressions searchDownloads phoneImpressions phoneDownloads referrals'
         setup = ('registrations watched minutes15 noServer plexEmpty jellyfinEmpty both manual '
                  'connected recovered paid refunds retries retryConnected preview help previewWatched')
+        recovery = ('plexLink plexOpened plexLists plexClosed plexSaved plexRetrySaved plexSwitched '
+                    'jellySearched jellyNoAnswer jellySaved jellyRetrySaved jellySubmitted previewConnected '
+                    'plexAuthorized plexUsableServers plexSwitchFoundServers plexOpenInvitations '
+                    'plexAccountEmpty plexMissingAccess plexMissingAddress plexSignInFailed '
+                    'jellyfinStart jellyfinNoLocalNetwork jellyfinDiscoveredSignIn jellyfinAddressSignIn '
+                    'jellyfinDiscoveredSaved jellyfinAddressSaved lateConnected')
         return {
             'asOf': data['asOf'],
             'discoveryThrough': date.fromisoformat(data['discoveryThrough']).isoformat(),
             'downloadsThrough': date.fromisoformat(data['downloadsThrough']).isoformat(),
             'reach': [{**period(row, reach, True), **period(row, 'webReferrals appReferrals')}
                       for row in data['reach']],
-            'setup': [dict(period(row, setup, True), milestones=row.get('milestones') is True)
+            'setup': [dict(period(row, setup, True), **period(row, recovery), milestones=row.get('milestones') is True)
                       for row in data['setup']],
             'pages': [period(row, 'impressions views downloads search purchases') for row in data['pages']],
             'website': [period(row, 'plex jellyfin retro homepage siteReferrer')

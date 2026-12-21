@@ -180,12 +180,19 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         case plexLink
         /// Plex's sign-in page or plex.tv/link was opened from setup.
         case plexSignInOpened
+        case plexAuthorized
         case plexServers
+        case plexUsableServers
+        case plexSwitchFoundServers
+        case plexOpenInvitations
         case plexSearchAgain
         case plexSwitchAccount
         case guidePreview
         case noServerHelp
+        case jellyfinStart
         case jellyfinFind
+        case jellyfinDiscoveredSignIn
+        case jellyfinAddressSignIn
         /// The Jellyfin search found at least one server it can connect to.
         case jellyfinFound
         case jellyfinAddress
@@ -198,8 +205,13 @@ public struct UsageEvent: Codable, Hashable, Sendable {
 
     /// Obstacles in server setup that explain where people stop.
     public enum SetupProblem: String, Sendable, CaseIterable {
-        /// The Plex account has no server of its own and none shared with it.
+        /// No usable candidates. The following reasons distinguish the account result.
         case plexNoServers
+        case plexAccountEmpty
+        case plexMissingAccess
+        case plexMissingAddress
+        case plexSignInFailed
+        case jellyfinNoLocalNetwork
         /// The Jellyfin search found nothing on this network.
         case jellyfinFoundNone
         case jellyfinInvalidAddress
