@@ -1078,7 +1078,8 @@ final class AppModel {
     }
 
     private func resumeLastChannelIfAvailable() {
-        guard let pending = pendingResume, let channel = tuner.channel(withID: pending.channelID) else { return }
+        // Playback that was stopped (the sleep timer, a pause) stays stopped.
+        guard tuner.signal != .off, let pending = pendingResume, let channel = tuner.channel(withID: pending.channelID) else { return }
         pendingResume = nil
         // Only if the viewer hasn't changed channel since we tuned the fallback.
         guard tuner.viewerTuneCount == pending.viewerTuneCount else { return }

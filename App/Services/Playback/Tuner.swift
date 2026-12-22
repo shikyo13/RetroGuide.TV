@@ -340,8 +340,15 @@ final class Tuner {
         commercialPlayback?.enforceAccess()
         guard let item = (independentPlayback?.program ?? program)?.item,
               !playbackAllowed(item) else { return }
+        let wasStopped = signal == .off
         stopWatching()
-        powerOff()
+        if wasStopped {
+            // Keep the channel: without one, the next lineup would start playing by itself.
+            independentPlayback = nil
+            program = nil
+        } else {
+            powerOff()
+        }
     }
 
     /// Updates the channels available for surfing, keeping the current channel if it still exists.

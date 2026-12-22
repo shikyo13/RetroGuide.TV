@@ -139,7 +139,7 @@ extension AppModel {
                 }
                 guard !Task.isCancelled else { return }
                 // A different grid moves program start times; rejoin live as a local change does.
-                if gridChanged, !tuner.isWatchingFromBeginning, let channel = tuner.channel {
+                if gridChanged, tuner.signal != .off, !tuner.isWatchingFromBeginning, let channel = tuner.channel {
                     tuner.tune(to: channel, isAutomatic: true)
                 }
                 refreshSyncedReminders()
