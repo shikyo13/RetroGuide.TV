@@ -33,12 +33,21 @@ final class ProStore {
     private(set) var isLoadingProduct = false
     private(set) var purchaseState = PurchaseState.idle
 
+    @ObservationIgnored private let preferences = PreferencesStore()
     @ObservationIgnored private var updatesTask: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: AppIdentity.bundleIdentifier, category: "Pro")
 
     /// The price as the App Store writes it for the viewer's country.
     var displayPrice: String? {
         DebugLaunchOptions.price ?? product?.displayPrice
+    }
+
+    /// The price of Pro while it's the holiday price and there's someone to
+    /// tell: without Pro, and once the App Store has said what it is.
+    var holidayPrice: String? {
+        guard hasLoaded, !isPro, let price = displayPrice,
+              HolidayPrice.isOn(at: .now, price: price, known: preferences.knownHolidayPrice) else { return nil }
+        return price
     }
 
     var access: ProAccess {
@@ -125,10 +134,11 @@ final class ProStore {
         purchaseState = isPro ? .restored : .nothingToRestore
     }
 
-    /// Loads the product if an earlier try failed (no network at launch),
-    /// e.g. when the upgrade screen opens.
-    func loadProductIfNeeded() async {
-        guard product == nil, !isLoadingProduct else { return }
+    /// Asks the App Store for the product again where its price is shown: an
+    /// earlier try may have failed (no network at launch), and the price may have
+    /// changed while the app stayed open. A failure keeps what was loaded before.
+    func refreshProduct() async {
+        guard !isLoadingProduct else { return }
         await loadProduct()
     }
 
@@ -136,7 +146,10 @@ final class ProStore {
         isLoadingProduct = true
         defer { isLoadingProduct = false }
         do {
-            product = try await Product.products(for: [ProductID.pro]).first
+            if let loaded = try await Product.products(for: [ProductID.pro]).first {
+                product = loaded
+                if HolidayPrice.isEverywhere(at: .now) { preferences.knownHolidayPrice = loaded.displayPrice }
+            }
         } catch {
             logger.error("Couldn't load products: \(error.localizedDescription, privacy: .public)")
         }

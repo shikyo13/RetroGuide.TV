@@ -1,15 +1,6 @@
 import RetroGuideKit
 import SwiftUI
 
-extension ProStore {
-    /// The price of Pro while it's the holiday price and there's someone to
-    /// tell: without Pro, and once the App Store has said what it is.
-    var holidayPrice: String? {
-        guard hasLoaded, !isPro, HolidayPrice.isOn(at: .now) else { return nil }
-        return displayPrice
-    }
-}
-
 extension AppModel {
     /// The price for the guide's one-time notice, or nil when it isn't due.
     /// Like the rating request, it leaves a guide with Parental Controls alone.
@@ -23,14 +14,18 @@ extension AppModel {
 /// with a price to show.
 private struct HolidayPriceAnnouncement: ViewModifier {
     private enum Layout {
-        static let alignment = PlatformMetric.value(tv: Alignment.bottom, touch: .center)
-        /// Apple TV: over the channels, clear of the live picture, which is drawn on top.
         static let bottomPadding = PlatformMetric.value(tv: CGFloat(140), touch: .zero)
+
+        /// Over the channels, clear of the live picture, which is drawn on top.
+        static func alignment(isShort: Bool) -> Alignment {
+            PlatformMetric.value(tv: .bottom, touch: isShort ? .bottom : .center)
+        }
     }
 
     let isGuideEmpty: Bool
 
     @Environment(AppModel.self) private var app
+    @Environment(\.isShortLayout) private var isShortLayout
     @State private var price: String?
     @State private var showsPro = false
 
@@ -40,7 +35,7 @@ private struct HolidayPriceAnnouncement: ViewModifier {
             // The remote moves within the notice until it's answered.
             .disabled(price != nil)
             #endif
-            .overlay(alignment: Layout.alignment) {
+            .overlay(alignment: Layout.alignment(isShort: isShortLayout)) {
                 if let price {
                     HolidayPriceNotice(price: price, onClose: close) {
                         close()
@@ -53,6 +48,8 @@ private struct HolidayPriceAnnouncement: ViewModifier {
                 if !isGuideEmpty { price = app.holidayPriceToAnnounce }
             }
             .onDisappear(perform: close)
+            // Bought on another device while the notice was up.
+            .onChange(of: app.pro.isPro) { _, isPro in if isPro { close() } }
             .appSheet(isPresented: $showsPro) { ProUpgradeSheet(entry: .other) }
     }
 
@@ -74,6 +71,7 @@ private struct HolidayPriceNotice: View {
 
     @Environment(\.theme) private var theme
     @FocusState private var isCloseFocused: Bool
+    @AccessibilityFocusState private var isTitleFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
@@ -81,6 +79,7 @@ private struct HolidayPriceNotice: View {
                 .font(Typography.headline)
                 .foregroundStyle(theme.textPrimary)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($isTitleFocused)
             PriceText.sentence(price: price, size: Typography.Size.body) {
                 String(localized: "\($0) through December 31. One purchase, no subscription.")
             }
@@ -98,7 +97,14 @@ private struct HolidayPriceNotice: View {
         .shadow(color: .black.opacity(DesignTokens.Shadow.opacity), radius: DesignTokens.Shadow.radius, y: DesignTokens.Shadow.offsetY)
         .padding(DesignTokens.Spacing.lg)
         .accessibilityElement(children: .contain)
-        .onAppear { isCloseFocused = true }
+        .accessibilityAddTraits(.isModal)
+        .onAppear {
+            isCloseFocused = true
+            #if os(iOS)
+            // VoiceOver reads the notice out; on Apple TV it follows the remote's focus.
+            isTitleFocused = true
+            #endif
+        }
         #if os(tvOS)
         .remoteExitCommand(perform: onClose)
         #endif

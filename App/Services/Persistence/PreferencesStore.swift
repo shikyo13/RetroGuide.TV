@@ -50,6 +50,7 @@ struct PreferencesStore {
         static let libraryChannelFilters = "libraryChannelFilters.v1"
         static let sharedReminders = "sharedProgramReminders.v1"
         static let holidayPriceAnnounced = "holidayPriceAnnounced.2026"
+        static let knownHolidayPrice = "knownHolidayPrice.2026"
     }
 
     let defaults: UserDefaults
@@ -90,6 +91,12 @@ struct PreferencesStore {
     var holidayPriceAnnounced: Bool {
         get { defaults.bool(forKey: Key.holidayPriceAnnounced) }
         nonmutating set { defaults.set(newValue, forKey: Key.holidayPriceAnnounced) }
+    }
+
+    /// What Pro cost on this device before any App Store ended the holiday price.
+    var knownHolidayPrice: String? {
+        get { defaults.string(forKey: Key.knownHolidayPrice) }
+        nonmutating set { defaults.set(newValue, forKey: Key.knownHolidayPrice) }
     }
 
     var viewing: ViewingPreferences {

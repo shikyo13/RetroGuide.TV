@@ -126,6 +126,8 @@ struct SettingsView: View {
                 #endif
             }
         }
+        // The first row shows the price of Pro.
+        .task { if !app.pro.isPro { await app.pro.refreshProduct() } }
         .onDisappear { app.parentalControls.endAuthorization() }
     }
 

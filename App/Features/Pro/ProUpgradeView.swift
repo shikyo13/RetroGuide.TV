@@ -52,7 +52,7 @@ struct ProUpgradeView: View {
             }
         }
         #endif
-        .task { await pro.loadProductIfNeeded() }
+        .task { await pro.refreshProduct() }
         .onAppear {
             if !pro.isPro { app.recordUsage(.proViewed, detail: entry.rawValue) }
         }
@@ -81,7 +81,7 @@ struct ProUpgradeView: View {
 
             if pro.product == nil, !pro.isLoadingProduct {
                 Button {
-                    Task { await pro.loadProductIfNeeded() }
+                    Task { await pro.refreshProduct() }
                 } label: {
                     Label("Try Again", systemImage: "arrow.clockwise")
                 }
