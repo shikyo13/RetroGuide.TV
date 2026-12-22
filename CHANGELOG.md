@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format is based on
 
 ### Fixed
 
+- Plex libraries load sooner when a backup connection is slow to respond.
 - Apple Player can start longer movies when the server sends a large playlist.
 - On tvOS 27 and later, the built-in player keeps audio playing when AirPlay
   reports a configuration change but the active speakers and format stay the same.

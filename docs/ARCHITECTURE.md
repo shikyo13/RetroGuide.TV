@@ -36,6 +36,11 @@ saved account until the new one is approved. An empty list, missing access
 and missing connection addresses are separate results. The optional Plex
 display name stays on the device.
 
+The Plex resolver checks the server identity before using an address. Within
+a group of addresses, it waits only for replies that could beat the best
+verified connection. Local network permission is checked on iPhone and iPad.
+On Apple TV, the address checks can start immediately.
+
 Jellyfin accepts a server address before any local search. On local search,
 the app checks standard ports and, where broadcast is supported, the addresses
 announced by Jellyfin. Each reply must match the sending host. A discovery

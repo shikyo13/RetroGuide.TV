@@ -225,14 +225,14 @@ final class OnboardingModel {
         step = .welcome
     }
 
-    /// Connects `server`. One with a home address waits for local network
-    /// access first, so the home address can win (and home playback
-    /// settings with it) instead of the internet address.
+    /// Wait for local network permission on iPhone and iPad so the home
+    /// address can win while the system is asking. tvOS has no such prompt.
     func choose(_ server: PlexServerCandidate) {
         task?.cancel()
         pendingPlexServer = server
         step = .connecting(serverName: server.name)
         task = Task { [weak self] in
+            #if !os(tvOS)
             if server.hasHomeAddress {
                 let allowed = await LocalNetworkAccess.waitUntilAllowed { [weak self] in
                     await self?.showLocalNetworkBlocked(for: .plex)
@@ -240,6 +240,7 @@ final class OnboardingModel {
                 guard allowed, !Task.isCancelled else { return }
                 self?.step = .connecting(serverName: server.name)
             }
+            #endif
             await self?.connect(to: server)
         }
     }

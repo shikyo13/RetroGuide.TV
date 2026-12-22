@@ -18,6 +18,35 @@ struct ConnectionOrderTests {
         #expect(PlexConnectionResolver.probeGroups(server(sameNetwork: nil)) == [[home, remote, relay]])
     }
 
+    @Test("A verified home address wins without waiting for remote replies")
+    func homeWinsImmediately() {
+        var round = PlexConnectionResolver.ProbeRound([home, remote, relay])
+        #expect(round.record(home, verified: true) == home)
+    }
+
+    @Test("A fast remote reply cannot displace a working home address")
+    func slowerHomeWins() {
+        var round = PlexConnectionResolver.ProbeRound([home, remote, relay])
+        #expect(round.record(remote, verified: true) == nil)
+        #expect(round.record(home, verified: true) == home)
+    }
+
+    @Test("A direct connection wins once all home addresses fail verification")
+    func directBeforeRelay() {
+        let other = PlexConnectionCandidate(url: URL(string: "https://other.example")!, isLocal: true, isRelay: false)
+        var round = PlexConnectionResolver.ProbeRound([home, other, remote, relay])
+        #expect(round.record(remote, verified: true) == nil)
+        #expect(round.record(home, verified: false) == nil)
+        #expect(round.record(other, verified: false) == remote)
+    }
+
+    @Test("A relay is a fallback only after direct connections fail")
+    func relayFallback() {
+        var round = PlexConnectionResolver.ProbeRound([remote, relay])
+        #expect(round.record(relay, verified: true) == nil)
+        #expect(round.record(remote, verified: false) == relay)
+    }
+
     @Test("Away from home, remote addresses go first and home ones last")
     func awayFromHome() {
         #expect(PlexConnectionResolver.probeGroups(server(sameNetwork: false)) == [[remote, relay], [home]])

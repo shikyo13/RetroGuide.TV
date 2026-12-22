@@ -36,8 +36,8 @@ public struct PlexConnectionResolver: Sendable {
         let groups = Self.probeGroups(server, settings: settings, isVPNActive: isVPNActive)
         guard !groups.isEmpty else { throw HTTPError.secureConnectionRequired }
         for group in groups {
-            let reachable = await reachableConnections(group, serverID: server.id)
-            if let best = reachable.min(by: { $0.preferenceRank < $1.preferenceRank }) {
+            try Task.checkCancellation()
+            if let best = await bestConnection(in: group, serverID: server.id) {
                 return (best.url, best.isLocal)
             }
         }
@@ -92,17 +92,42 @@ public struct PlexConnectionResolver: Sendable {
         static let internet = 2
     }
 
-    private func reachableConnections(_ connections: [PlexConnectionCandidate], serverID: String) async -> [PlexConnectionCandidate] {
+    /// Records replies in arrival order. A verified address wins as soon as
+    /// none of the outstanding probes could produce a better connection.
+    struct ProbeRound {
+        private var pendingByRank: [Int: Int]
+        private var best: PlexConnectionCandidate?
+
+        init(_ connections: [PlexConnectionCandidate]) {
+            pendingByRank = Dictionary(grouping: connections, by: \.preferenceRank).mapValues(\.count)
+        }
+
+        mutating func record(_ connection: PlexConnectionCandidate, verified: Bool) -> PlexConnectionCandidate? {
+            let rank = connection.preferenceRank
+            pendingByRank[rank, default: 0] -= 1
+            if verified, rank < (best?.preferenceRank ?? .max) { best = connection }
+            guard let best else { return nil }
+            let canImprove = pendingByRank.contains { rank, count in
+                count > 0 && rank < best.preferenceRank
+            }
+            return canImprove ? nil : best
+        }
+    }
+
+    private func bestConnection(in connections: [PlexConnectionCandidate], serverID: String) async -> PlexConnectionCandidate? {
         let probe = PlexIdentityProbe(identity: identity, http: HTTPClient(session: session))
-        return await withTaskGroup(of: PlexConnectionCandidate?.self) { group in
+        return await withTaskGroup(of: (PlexConnectionCandidate, Bool).self) { group in
+            var round = ProbeRound(connections)
             for connection in connections {
-                group.addTask { await probe.isServer(serverID, at: connection.url) ? connection : nil }
+                group.addTask { (connection, await probe.isServer(serverID, at: connection.url)) }
             }
-            var results: [PlexConnectionCandidate] = []
-            for await result in group {
-                if let result { results.append(result) }
+            for await (connection, verified) in group {
+                if let best = round.record(connection, verified: verified) {
+                    group.cancelAll()
+                    return best
+                }
             }
-            return results
+            return nil
         }
     }
 }
