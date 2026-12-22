@@ -747,6 +747,15 @@ final class AppModel {
         }
     }
 
+    /// Why nothing is on when the lineup is empty. A server that's offline comes
+    /// first: its channels are back as soon as it answers.
+    private var emptyLineupReason: Tuner.EmptyLineupReason {
+        guard offlineServersMessage == nil, !servers.activeSnapshots.isEmpty else { return .serversOffline }
+        return .nothingToShow(message: libraryChannelFilters.isEmpty
+            ? String(localized: "No channels here yet.")
+            : String(localized: "Check your library filters in Settings."))
+    }
+
     private var offlineServersMessage: String? {
         let offline = servers.accounts.filter { servers.status[$0.id] == .offline }.map(\.name)
         return offline.isEmpty ? nil : String(localized: "Offline: \(offline.formatted(.list(type: .and, width: .narrow)))")
@@ -870,7 +879,8 @@ final class AppModel {
         guard pro.access.canRemoveFromChannels,
               let channel = lineup.first(where: { $0.id == channelID }),
               channel.definition.source != .series,
-              channel.items.contains(where: { $0.showID == showID }),
+              // The saved choices decide, not the lineup: it still lacks a title
+              // that was put back a moment ago, until the rebuild finishes.
               !customization.removals(for: channel.definition).contains(showID) else { return false }
         return updateCustomization(coalescingTitleEdits: true) {
             $0.removedTitles[channelID, default: []].insert(showID)
@@ -1014,7 +1024,7 @@ final class AppModel {
         lineup = built
         lineupRevision += 1
         updateWhatsOnWidget()
-        tuner.setChannels(visibleChannels)
+        tuner.setChannels(visibleChannels, whenEmpty: emptyLineupReason)
         updatePersonalChannels()
         if phase == .ready && pro.hasLoaded && !lineupBuildPending {
             refreshSyncedReminders()

@@ -64,9 +64,20 @@ final class Tuner {
         static let serverOffline = String(localized: "The server for this channel isn't connected.")
     }
 
-    /// The lineup emptied because its servers went offline while a channel was
-    /// on; it's tuned again when they're back.
-    private(set) var isWaitingForServer = false
+    /// Why a lineup has no channels.
+    enum EmptyLineupReason: Equatable {
+        case serversOffline
+        /// The servers answer, but no channel has anything to show (library
+        /// filters that match nothing, for one).
+        case nothingToShow(message: String)
+    }
+
+    /// Set while the lineup is empty with a channel on: that channel is tuned
+    /// again once it's back.
+    private var emptyLineup: EmptyLineupReason?
+    var isWaitingForServer: Bool { emptyLineup == .serversOffline }
+    /// False while only the viewer can bring a picture back, by changing what's on.
+    var retriesAutomatically: Bool { emptyLineup == nil || isWaitingForServer }
 
     private struct IndependentPlayback {
         let program: ScheduledProgram
@@ -334,7 +345,8 @@ final class Tuner {
     }
 
     /// Updates the channels available for surfing, keeping the current channel if it still exists.
-    func setChannels(_ channels: [Channel]) {
+    /// `whenEmpty` says why there are none, for the screen.
+    func setChannels(_ channels: [Channel], whenEmpty: EmptyLineupReason = .serversOffline) {
         self.channels = channels
         if let independentPlayback {
             if let updated = channels.first(where: { $0.id == independentPlayback.originChannelID }) {
@@ -345,20 +357,25 @@ final class Tuner {
         guard let current = channel else { return }
         if let updated = channels.first(where: { $0.id == current.id }) {
             channel = updated
-            if isWaitingForServer {
-                // The server is back: carry on with the channel that was on.
-                isWaitingForServer = false
+            if emptyLineup != nil {
+                // The channels are back: carry on with the one that was on.
+                emptyLineup = nil
                 tune(to: updated, isAutomatic: true)
             } else {
                 refreshProgram(on: updated)
             }
         } else if channels.isEmpty, signal != .off {
-            // Every server went offline while watching: say so and keep the
-            // channel, instead of leaving the last frame on screen.
+            // The lineup emptied while watching: say why and keep the channel,
+            // instead of leaving the last frame on screen.
             stopPlayback()
-            isWaitingForServer = true
-            signal = .noSignal(Message.serverOffline)
-            onNoSignal?(.unreachable)
+            emptyLineup = whenEmpty
+            switch whenEmpty {
+            case .serversOffline:
+                signal = .noSignal(Message.serverOffline)
+                onNoSignal?(.unreachable)
+            case let .nothingToShow(message):
+                signal = .noSignal(message)
+            }
         } else if let first = channels.first {
             if signal == .off {
                 channel = first
@@ -477,7 +494,7 @@ final class Tuner {
     /// `isAutomatic`: the app retuned (a rebuilt lineup, a reconnected server),
     /// not the viewer.
     func tune(to channel: Channel, surfing: Bool = false, isAutomatic: Bool = false) {
-        isWaitingForServer = false
+        emptyLineup = nil
         if let candidate = channel.timeline.program(at: .now), !playbackAllowed(candidate.item) { return }
         if independentPlayback != nil {
             if isAutomatic {
@@ -600,7 +617,7 @@ final class Tuner {
 
     func powerOff() {
         suspend()
-        isWaitingForServer = false
+        emptyLineup = nil
         independentPlayback = nil
         channel = nil
         program = nil

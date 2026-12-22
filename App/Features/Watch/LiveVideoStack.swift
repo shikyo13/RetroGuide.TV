@@ -50,7 +50,7 @@ struct LiveVideoStack: View {
     private func overlays(picture: CGRect) -> some View {
         let scale = window.map { $0.width / max(picture.width, 1) } ?? 1
         let origin = window.map { CGPoint(x: $0.minX - picture.minX * scale, y: $0.minY - picture.minY * scale) } ?? .zero
-        return SignalOverlay(signal: tuner.signal, channel: tuner.channel, program: tuner.program)
+        return SignalOverlay(signal: tuner.signal, channel: tuner.channel, program: tuner.program, retries: tuner.retriesAutomatically)
             .frame(width: screen.width, height: screen.height)
             .mask(alignment: .topLeading) {
                 if window == nil {

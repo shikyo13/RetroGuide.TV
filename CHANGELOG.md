@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format is based on
 - Connecting a Plex server tries again, for longer, when it doesn’t answer at first.
 - Plex sign-in shows a new code when the old one expires, and keeps waiting if
   the connection drops while the code is approved in a browser.
+- Save and Rebuild Channels loads the libraries again when the selection hasn’t
+  changed.
+- Removing a title from a channel right after putting it back is no longer ignored.
+- When library filters leave nothing to watch, the screen says to check the
+  filters and not that the server isn’t connected.
 - Plex libraries load sooner when a backup connection is slow to respond.
 - Apple Player can start longer movies when the server sends a large playlist.
 - On tvOS 27 and later, the built-in player keeps audio playing when AirPlay

@@ -18,6 +18,8 @@ struct NoSignalCard: View {
     ]
 
     let message: String
+    /// The picture comes back by itself once the problem is gone.
+    let retries: Bool
 
     @Environment(\.theme) private var theme
 
@@ -39,9 +41,11 @@ struct NoSignalCard: View {
                     .font(Typography.body)
                     .foregroundStyle(theme.textSecondary)
                     .multilineTextAlignment(.center)
-                Text("Retrying automatically…")
-                    .font(Typography.caption)
-                    .foregroundStyle(theme.textSecondary)
+                if retries {
+                    Text("Retrying automatically…")
+                        .font(Typography.caption)
+                        .foregroundStyle(theme.textSecondary)
+                }
             }
             .columnWidth(Layout.slateWidth)
             .panel(padding: DesignTokens.Spacing.xl)

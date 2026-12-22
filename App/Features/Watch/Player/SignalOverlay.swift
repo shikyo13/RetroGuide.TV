@@ -6,6 +6,7 @@ struct SignalOverlay: View {
     let signal: Tuner.Signal
     let channel: Channel?
     let program: ScheduledProgram?
+    let retries: Bool
 
     var body: some View {
         ZStack {
@@ -19,7 +20,7 @@ struct SignalOverlay: View {
                         .transition(.opacity)
                 }
             case let .noSignal(message):
-                NoSignalCard(message: message)
+                NoSignalCard(message: message, retries: retries)
                     .transition(.opacity)
             case .off, .live:
                 EmptyView()
