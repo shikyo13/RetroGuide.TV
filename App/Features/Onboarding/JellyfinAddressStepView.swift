@@ -40,6 +40,7 @@ struct JellyfinAddressStepView: View {
             // Verbatim (not Markdown), so the example addresses aren't links to sites that don't exist.
             Text(verbatim: String(localized: "At home, like 192.168.1.20:8096. Over the internet, an HTTPS address like https://jellyfin.example.com."))
                 .secondaryText()
+                .fixedSize(horizontal: false, vertical: true)
             TextField("Server address", text: $address, prompt: Text(verbatim: Example.hosted))
                 .accessibilityIdentifier("jellyfin-address")
                 #if os(iOS)
@@ -54,22 +55,30 @@ struct JellyfinAddressStepView: View {
                 Text(message)
                     .font(Typography.callout)
                     .foregroundStyle(theme.accent)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Button("Connect", systemImage: "link", action: connect)
-                .buttonStyle(.retroPrimary)
-                .disabled(address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityIdentifier("jellyfin-connect")
-            if let onSearch {
-                Divider()
-                Button("Find Servers on My Network", systemImage: "magnifyingglass") {
-                    isFieldFocused = false
-                    onSearch(address)
+            #if os(tvOS)
+            // Side by side: the screen doesn't scroll, and a long message needs the height.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DesignTokens.Spacing.md) {
+                    connectButton
+                    searchButton
+                    backButton
                 }
-                .buttonStyle(.retro)
-                .accessibilityIdentifier("jellyfin-search")
+                VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+                    HStack(spacing: DesignTokens.Spacing.md) {
+                        connectButton
+                        backButton
+                    }
+                    searchButton
+                }
             }
-            Button("Back", action: onBack)
-                .buttonStyle(.retro)
+            #else
+            connectButton
+            if onSearch != nil { Divider() }
+            searchButton
+            backButton
+            #endif
         }
         .columnWidth(Layout.columnWidth, alignment: .leading)
         .panel(padding: DesignTokens.Spacing.lg)
@@ -78,6 +87,30 @@ struct JellyfinAddressStepView: View {
         // keyboard over the network search.
         .onAppear { isFieldFocused = true }
         #endif
+    }
+
+    private var connectButton: some View {
+        Button("Connect", systemImage: "link", action: connect)
+            .buttonStyle(.retroPrimary)
+            .disabled(address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityIdentifier("jellyfin-connect")
+    }
+
+    @ViewBuilder
+    private var searchButton: some View {
+        if let onSearch {
+            Button("Find Servers on My Network", systemImage: "magnifyingglass") {
+                isFieldFocused = false
+                onSearch(address)
+            }
+            .buttonStyle(.retro)
+            .accessibilityIdentifier("jellyfin-search")
+        }
+    }
+
+    private var backButton: some View {
+        Button("Back", action: onBack)
+            .buttonStyle(.retro)
     }
 
     private func connect() {

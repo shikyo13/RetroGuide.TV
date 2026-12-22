@@ -17,6 +17,7 @@ struct AddServerView: View {
                     dismiss()
                     Task { await app.addServer(account, token: pending.token, accountToken: pending.accountToken) }
                 }
+                .centeredScrollingStep()
             }
         }
         // The same side margins as first-run setup, so titles don't touch the edge.

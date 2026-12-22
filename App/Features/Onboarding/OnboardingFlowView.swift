@@ -23,14 +23,9 @@ struct OnboardingFlowView: View {
             }
             Spacer(minLength: .zero)
             #else
-            // Centered, but scrolls when a step doesn't fit (a phone in landscape).
-            GeometryReader { proxy in
-                ScrollView {
-                    steps
-                        .frame(maxWidth: .infinity, minHeight: proxy.size.height)
-                }
-                .scrollBounceBehavior(.basedOnSize)
-            }
+            // One view to center: a step can come with a button below it.
+            VStack(spacing: DesignTokens.Spacing.xl) { steps }
+                .centeredScrollingStep()
             #endif
         }
         .padding(.horizontal, PlatformMetric.value(tv: .zero, touch: DesignTokens.Spacing.md))
