@@ -85,6 +85,8 @@ final class OnboardingModel {
 
     private(set) var plexSignIn = PlexSignIn.preferred
     private(set) var switchingPlexAccounts = false
+    /// plex.tv hasn't answered for a while during sign-in, which keeps trying.
+    private(set) var isPlexUnreachable = false
     private(set) var plexDisplayName: String?
     private(set) var plexIssues: Set<PlexServerListing.Issue> = []
     @ObservationIgnored private var beforeJellyfin = Step.welcome
@@ -210,6 +212,7 @@ final class OnboardingModel {
     func retry() {
         switch flow {
         case .plex: beginPlex()
+        case .jellyfin where jellyfinFromSearch: findJellyfinServers()
         case .jellyfin: beginJellyfin()
         }
     }
@@ -279,12 +282,19 @@ final class OnboardingModel {
     // MARK: - Plex flow
 
     private func runLinkLoop() async {
+        isPlexUnreachable = false
+        var hasShownCode = false
         while !Task.isCancelled {
             do {
                 let code = try await (plexSignIn == .code ? accountService.createLinkCode() : accountService.createSignIn())
                 guard !Task.isCancelled else { return }
                 step = .linking(code)
-                if let token = try await accountService.waitForApproval(of: code) {
+                hasShownCode = true
+                isPlexUnreachable = false
+                let token = try await accountService.waitForApproval(of: code) { [weak self] isReachable in
+                    await self?.plexAnswered(isReachable)
+                }
+                if let token {
                     guard !Task.isCancelled else { return }
                     record(UsageEvent.SetupStep.plexAuthorized)
                     let switched = switchingPlexAccounts
@@ -296,6 +306,11 @@ final class OnboardingModel {
                 }
                 guard !Task.isCancelled else { return }
                 record(.plexCodeExpired)
+            } catch where hasShownCode && PlexAccountService.isTemporary(error) {
+                // Asking for the next code failed: the viewer may be signing in, so keep trying.
+                guard !Task.isCancelled else { return }
+                isPlexUnreachable = true
+                try? await Task.sleep(for: PlexAPI.Defaults.pinPollInterval)
             } catch {
                 guard !Task.isCancelled else { return }
                 record(.plexSignInFailed)
@@ -303,6 +318,11 @@ final class OnboardingModel {
                 return
             }
         }
+    }
+
+    private func plexAnswered(_ isReachable: Bool) {
+        guard !Task.isCancelled else { return }
+        isPlexUnreachable = !isReachable
     }
 
     private func showServers(accountToken: String, switched: Bool = false) async {

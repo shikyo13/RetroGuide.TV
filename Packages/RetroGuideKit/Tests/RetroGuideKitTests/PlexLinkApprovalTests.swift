@@ -10,17 +10,41 @@ struct PlexLinkApprovalTests {
     private static let pollInterval: Duration = .milliseconds(1)
 
     /// Requests a code, then waits for its approval while plex.tv gives `answers` in turn.
-    private func approval(after answers: [PinProtocol.Answer], expiresIn: Int = 900) async throws -> String? {
+    private func approval(
+        after answers: [PinProtocol.Answer],
+        expiresIn: Int = 900,
+        onReachable: @Sendable (Bool) async -> Void = { _ in }
+    ) async throws -> String? {
         PinProtocol.script.reset(expiresIn: expiresIn, answers: answers)
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [PinProtocol.self]
         let service = PlexAccountService(identity: Self.identity, http: HTTPClient(session: URLSession(configuration: configuration)))
-        return try await service.waitForApproval(of: service.createLinkCode(), pollInterval: Self.pollInterval)
+        return try await service.waitForApproval(of: service.createLinkCode(), pollInterval: Self.pollInterval, onReachable: onReachable)
     }
 
     @Test("Approval is noticed after connections were lost in the background")
     func survivesLostConnections() async throws {
         #expect(try await approval(after: [.lost(.networkConnectionLost), .waiting, .lost(.timedOut), .approved]) == "account-token")
+    }
+
+    @Test("Trouble at plex.tv, or a page from a Wi-Fi sign-in, doesn't end the wait")
+    func survivesBadReplies() async throws {
+        #expect(try await approval(after: [.trouble(502), .page, .trouble(503), .approved]) == "account-token")
+    }
+
+    @Test("A connection that stays lost is reported, and so is its return")
+    func reportsReachability() async throws {
+        let reports = Reports()
+        let token = try await approval(
+            after: [.lost(.timedOut), .waiting, .lost(.notConnectedToInternet), .page, .trouble(502), .trouble(502), .waiting, .approved]
+        ) { await reports.add($0) }
+        #expect(token == "account-token")
+        #expect(await reports.all == [false, true])
+    }
+
+    private actor Reports {
+        private(set) var all: [Bool] = []
+        func add(_ isReachable: Bool) { all.append(isReachable) }
     }
 
     @Test("A code plex.tv no longer knows asks for a new one instead of failing")
@@ -43,6 +67,9 @@ struct PlexLinkApprovalTests {
 private final class PinProtocol: URLProtocol, @unchecked Sendable {
     enum Answer {
         case waiting, approved, gone, refused
+        /// A web page where the answer should be.
+        case page
+        case trouble(Int)
         case lost(URLError.Code)
     }
 
@@ -69,6 +96,8 @@ private final class PinProtocol: URLProtocol, @unchecked Sendable {
         case .approved: answer(status: 200, token: "account-token")
         case .gone: answer(status: 404, token: nil)
         case .refused: answer(status: 401, token: nil)
+        case .page: send(status: 200, body: "<html></html>")
+        case let .trouble(status): send(status: status, body: "")
         case let .lost(code): client?.urlProtocol(self, didFailWithError: URLError(code))
         }
     }
@@ -76,6 +105,10 @@ private final class PinProtocol: URLProtocol, @unchecked Sendable {
     private func answer(status: Int, token: String?) {
         let authToken = token.map { "\"\($0)\"" } ?? "null"
         let body = #"{"id":7,"code":"ABCD","authToken":\#(authToken),"expiresIn":\#(Self.script.expiresIn)}"#
+        send(status: status, body: body)
+    }
+
+    private func send(status: Int, body: String) {
         let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))

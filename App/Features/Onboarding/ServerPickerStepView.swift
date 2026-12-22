@@ -18,6 +18,8 @@ struct ServerPickerStepView: View {
     let onSharedLibrary: ((ServerKind) -> Void)?
     let onChoose: (PlexServerCandidate) -> Void
     let onSearchAgain: () -> Void
+    /// Back in the app, perhaps from accepting an invitation at Plex.
+    let onReturn: () -> Void
     let onAnotherAccount: () -> Void
     let onJellyfin: () -> Void
     let onCancel: () -> Void
@@ -61,23 +63,23 @@ struct ServerPickerStepView: View {
             if phase == .background { leftForPlex = true }
             if leftForPlex, phase == .active {
                 leftForPlex = false
-                onSearchAgain()
+                onReturn()
             }
         }
     }
 
-    @ViewBuilder
     private var accountLabel: some View {
-        if let displayName {
-            Label {
-                Text(verbatim: displayName)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            } icon: {
-                Image(systemName: "person.crop.circle")
-            }
-            .secondaryText()
+        // The name arrives after the servers: its line is kept, so they don't move.
+        Label {
+            Text(verbatim: displayName ?? " ")
+                .lineLimit(1)
+                .truncationMode(.middle)
+        } icon: {
+            Image(systemName: "person.crop.circle")
         }
+        .secondaryText()
+        .opacity(displayName == nil ? .zero : 1)
+        .accessibilityHidden(displayName == nil)
     }
 
     private var recovery: some View {

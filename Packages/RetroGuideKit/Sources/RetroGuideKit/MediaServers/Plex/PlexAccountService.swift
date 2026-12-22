@@ -125,28 +125,50 @@ public struct PlexAccountService: Sendable {
     /// Waits for the viewer to approve `code`: the account token, or `nil` once
     /// the code is no longer good and a new one is needed.
     ///
-    /// A request that gets no answer doesn't end the wait. The app is often in
-    /// the background here, while the viewer approves the code in a browser, and
-    /// the system drops its connections.
+    /// A request that gets no usable answer doesn't end the wait. The app is
+    /// often in the background here, while the viewer approves the code in a
+    /// browser, and the system drops its connections. `onReachable` hears when
+    /// plex.tv stops answering for a while, and when it's back.
     public func waitForApproval(
         of code: PlexLinkCode,
-        pollInterval: Duration = PlexAPI.Defaults.pinPollInterval
+        pollInterval: Duration = PlexAPI.Defaults.pinPollInterval,
+        onReachable: @Sendable (Bool) async -> Void = { _ in }
     ) async throws -> String? {
         let renewal = ContinuousClock.now + code.lifetime - PlexAPI.Defaults.pinRenewalMargin
+        var unanswered = 0
         // Asks at least once, so a code approved while the app was suspended still counts.
         repeat {
             try await Task.sleep(for: pollInterval)
             do {
-                switch try await approval(of: code) {
+                let answer = try await approval(of: code)
+                if unanswered >= PlexAPI.Defaults.unansweredPollsBeforeUnreachable { await onReachable(true) }
+                unanswered = 0
+                switch answer {
                 case .waiting: continue
                 case let .approved(token): return token
                 case .expired: return nil
                 }
-            } catch let error as URLError where error.code != .cancelled {
-                continue
+            } catch where Self.isTemporary(error) {
+                unanswered += 1
+                if unanswered == PlexAPI.Defaults.unansweredPollsBeforeUnreachable { await onReachable(false) }
             }
         } while ContinuousClock.now < renewal
         return nil
+    }
+
+    /// Whether asking plex.tv again may work: no answer, an answer from
+    /// something in between (a Wi-Fi sign-in page), or trouble on its side.
+    public static func isTemporary(_ error: any Error) -> Bool {
+        switch error {
+        case let error as URLError: error.code != .cancelled
+        case let error as HTTPError:
+            switch error {
+            case .invalidResponse, .decoding: true
+            case let .status(code): code == PlexAPI.StatusCode.tooManyRequests || PlexAPI.StatusCode.serverErrors.contains(code)
+            case .secureConnectionRequired, .invalidURL, .unauthorized: false
+            }
+        default: false
+        }
     }
 
     /// Asks plex.tv once whether the viewer has approved `code`.

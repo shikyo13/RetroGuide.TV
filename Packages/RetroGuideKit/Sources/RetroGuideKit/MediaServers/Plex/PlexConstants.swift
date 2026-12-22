@@ -106,6 +106,8 @@ public enum PlexAPI {
 
     enum StatusCode {
         static let notFound = 404
+        static let tooManyRequests = 429
+        static let serverErrors = 500..<600
     }
 
     public enum Defaults {
@@ -138,6 +140,9 @@ public enum PlexAPI {
         /// A new code is requested this long before the old one stops working.
         static let pinRenewalMargin: Duration = .seconds(60)
         static let accountRateLimitRetries = 3
+        /// This many polls in a row without an answer mean plex.tv can't be reached; one or
+        /// two are ordinary when the app was in the background.
+        static let unansweredPollsBeforeUnreachable = 3
         static let millisecondsPerSecond: TimeInterval = 1_000
     }
 

@@ -29,6 +29,7 @@ struct ServerSetupStepsView: View {
                 PlexLinkStepView(
                     code: code,
                     signIn: model.plexSignIn,
+                    isPlexUnreachable: model.isPlexUnreachable,
                     switchingAccounts: model.switchingPlexAccounts,
                     onSwitchSignIn: model.switchPlexSignIn,
                     onSignInOpened: model.plexSignInOpened,
@@ -45,6 +46,7 @@ struct ServerSetupStepsView: View {
                         model.record(UsageEvent.SetupStep.plexSearchAgain)
                         model.beginPlex()
                     },
+                    onReturn: model.beginPlex,
                     onAnotherAccount: model.useAnotherPlexAccount,
                     onJellyfin: model.beginJellyfin,
                     onCancel: onCancel,
@@ -109,7 +111,7 @@ struct ServerSetupStepsView: View {
             }
         }
         #if os(tvOS)
-        .onExitCommand(perform: remoteBack)
+        .remoteExitCommand(perform: remoteBack)
         #endif
         .transition(.opacity)
         .animation(DesignTokens.Motion.standardEase, value: model.step)

@@ -18,6 +18,8 @@ struct PlexLinkStepView: View {
 
     let code: PlexLinkCode?
     let signIn: OnboardingModel.PlexSignIn
+    /// plex.tv can't be reached right now; setup keeps trying.
+    let isPlexUnreachable: Bool
     let switchingAccounts: Bool
     let onSwitchSignIn: () -> Void
     /// The viewer opened Plex's page (sign-in or plex.tv/link).
@@ -76,10 +78,24 @@ struct PlexLinkStepView: View {
     private var waiting: some View {
         HStack(spacing: DesignTokens.Spacing.sm) {
             ProgressView()
-            Text("Waiting for approval…")
-                .font(Typography.callout)
+            if isPlexUnreachable {
+                unreachable
+            } else {
+                Text("Waiting for approval…")
+                    .font(Typography.callout)
+                    .foregroundStyle(theme.textSecondary)
+            }
+        }
+    }
+
+    private var unreachable: some View {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
+            Text("Can’t connect to Plex")
+                .foregroundStyle(theme.accent)
+            Text("Retrying automatically…")
                 .foregroundStyle(theme.textSecondary)
         }
+        .font(Typography.callout)
     }
 
     private var codeInstructions: some View {
@@ -135,7 +151,11 @@ struct PlexLinkStepView: View {
                 .font(Typography.body)
                 .foregroundStyle(theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            if code == nil { ProgressView() }
+            if isPlexUnreachable {
+                waiting
+            } else if code == nil {
+                ProgressView()
+            }
             if presentationFailed {
                 Text("Plex couldn’t open. Try again or use a code.")
                     .secondaryText()
