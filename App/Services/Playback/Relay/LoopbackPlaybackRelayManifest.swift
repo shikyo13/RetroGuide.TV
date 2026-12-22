@@ -5,9 +5,8 @@ import RetroGuideKit
 enum LoopbackPlaybackRelayManifest {
     /// Rewrites playlists, keys, maps, alternate tracks and segment URIs through the relay.
     ///
-    /// Every relay address shares one directory, so each reference is written relative
-    /// to the playlist's own address: a rewritten playlist stays about the size of the
-    /// server's, even with thousands of one-second segments.
+    /// Relative references replace long signed URLs with short names in the
+    /// same directory, keeping the playlist sent to the player small.
     ///
     /// `register` is told whether the address must stay addressable for the whole stream:
     /// everything but a media playlist's segments (variant playlists, keys, maps).
@@ -45,7 +44,12 @@ enum LoopbackPlaybackRelayManifest {
             return result
         }
         var output = Data()
-        for line in text.components(separatedBy: .newlines) {
+        // Avoid allocating an array of every line in a large server playlist.
+        var remaining = text[...]
+        while !remaining.isEmpty {
+            let end = remaining.firstIndex(where: \.isNewline) ?? remaining.endIndex
+            let line = String(remaining[..<end])
+            remaining = remaining[end...].dropFirst()
             let rewritten = Data((try rewriteLine(line) + "\n").utf8)
             guard output.count + rewritten.count <= LoopbackPlaybackRelay.Limits.manifestBytes else {
                 throw HTTPError.invalidResponse

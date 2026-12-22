@@ -16,6 +16,11 @@ final class LoopbackPlaybackRelay {
         static let pinnedResources = 4_096
         static let headerBytes = 16_384
         static let sniffBytes = 16
+        /// A signed segment and its timing tags can take about 500 bytes on
+        /// the server. Budget for the same window the relay can address.
+        private static let sourceBytesPerSegment = 512
+        static let sourceManifestBytes = resources * sourceBytesPerSegment
+        /// Local playlists contain short resource names and fit in the send queue.
         static let manifestBytes = 1_048_576
         static let bufferedBytes = 1_048_576
         static let timeout: TimeInterval = 30

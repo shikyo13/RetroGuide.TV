@@ -72,6 +72,13 @@ syncs rules through `SharedSettings`, independently of library selection.
 | `Features/Watch/` | The live picture, player chrome and the guide. The live picture is one full-screen surface that is scaled into the guide preview or picture-in-picture, so the video engine never resizes. |
 | `DesignSystem/` | `DesignTokens`, `Typography`, `Theme`/`ThemeCatalog` and shared components. Views use these rather than literal values. |
 
+### Apple Player
+
+The playback relay checks server URLs and replaces them with short, local
+references. A server playlist can repeat a long signed URL for each segment.
+The relay accepts up to 16 MiB of source data, reads it one line at a time
+and limits the rewritten playlist to 1 MiB.
+
 ### Apple TV and touch
 
 Most views are shared. What differs by platform is isolated:

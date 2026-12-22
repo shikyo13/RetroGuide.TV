@@ -154,8 +154,10 @@ final class LoopbackPlaybackRelayExchange: NSObject, @preconcurrency URLSessionD
                 replacement.resume()
                 return
             }
-            guard response.expectedContentLength <= LoopbackPlaybackRelay.Limits.manifestBytes else {
-                completionHandler(.cancel); reject(502); return
+            guard response.expectedContentLength <= LoopbackPlaybackRelay.Limits.sourceManifestBytes else {
+                completionHandler(.cancel)
+                reject(502)
+                return
             }
             manifestBase = url
         } else {
@@ -172,7 +174,10 @@ final class LoopbackPlaybackRelayExchange: NSObject, @preconcurrency URLSessionD
         guard !ended, dataTask === task else { return }
         resetDeadline()
         if manifestBase != nil {
-            guard manifest.count + data.count <= LoopbackPlaybackRelay.Limits.manifestBytes else { reject(502); return }
+            guard manifest.count + data.count <= LoopbackPlaybackRelay.Limits.sourceManifestBytes else {
+                reject(502)
+                return
+            }
             manifest.append(data)
         } else if !isHead {
             if !suspended { dataTask.suspend(); suspended = true }
