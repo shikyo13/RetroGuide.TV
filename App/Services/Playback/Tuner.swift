@@ -346,7 +346,7 @@ final class Tuner {
 
     /// Updates the channels available for surfing, keeping the current channel if it still exists.
     /// `whenEmpty` says why there are none, for the screen.
-    func setChannels(_ channels: [Channel], whenEmpty: EmptyLineupReason = .serversOffline) {
+    func setChannels(_ channels: [Channel], whenEmpty: EmptyLineupReason) {
         self.channels = channels
         if let independentPlayback {
             if let updated = channels.first(where: { $0.id == independentPlayback.originChannelID }) {
@@ -494,6 +494,8 @@ final class Tuner {
     /// `isAutomatic`: the app retuned (a rebuilt lineup, a reconnected server),
     /// not the viewer.
     func tune(to channel: Channel, surfing: Bool = false, isAutomatic: Bool = false) {
+        // Retuning after a settings change can't bring back a channel that left the lineup.
+        if isAutomatic, channels.isEmpty, case .nothingToShow = emptyLineup { return }
         emptyLineup = nil
         if let candidate = channel.timeline.program(at: .now), !playbackAllowed(candidate.item) { return }
         if independentPlayback != nil {
@@ -603,6 +605,11 @@ final class Tuner {
             return
         }
         guard let channel else { return }
+        if case let .nothingToShow(message) = emptyLineup {
+            // It's no longer in the lineup: say so again rather than play it.
+            signal = .noSignal(message)
+            return
+        }
         tune(to: channel, isAutomatic: true)
     }
 

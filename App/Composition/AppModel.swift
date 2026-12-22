@@ -252,7 +252,7 @@ final class AppModel {
         searchIndex = .empty
         tuner.stopWatching()
         tuner.powerOff()
-        tuner.setChannels([])
+        tuner.setChannels([], whenEmpty: emptyLineupReason)
         parentalAllowedItemIDs = []
         lineup = []
         libraryIndex = .empty
@@ -456,6 +456,7 @@ final class AppModel {
         if resumePlayback, !sleepTimer.didExpire {
             tuner.continueStream()
             tuner.resume()
+            tuneInIfNeeded()
         }
         Task { await refreshConnections() }
     }
@@ -751,9 +752,11 @@ final class AppModel {
     /// first: its channels are back as soon as it answers.
     private var emptyLineupReason: Tuner.EmptyLineupReason {
         guard offlineServersMessage == nil, !servers.activeSnapshots.isEmpty else { return .serversOffline }
-        return .nothingToShow(message: libraryChannelFilters.isEmpty
-            ? String(localized: "No channels here yet.")
-            : String(localized: "Check your library filters in Settings."))
+        // With channels that are only hidden, the filters aren't why.
+        let filtersLeaveNothing = lineup.isEmpty && !libraryChannelFilters.isEmpty
+        return .nothingToShow(message: filtersLeaveNothing
+            ? String(localized: "Check your library filters in Settings.")
+            : String(localized: "No channels here yet."))
     }
 
     private var offlineServersMessage: String? {
@@ -1025,6 +1028,8 @@ final class AppModel {
         lineupRevision += 1
         updateWhatsOnWidget()
         tuner.setChannels(visibleChannels, whenEmpty: emptyLineupReason)
+        // The first channels to appear since the app opened without any.
+        if phase == .ready, !isInBackground, !isApplyingParentalControls { tuneInIfNeeded() }
         updatePersonalChannels()
         if phase == .ready && pro.hasLoaded && !lineupBuildPending {
             refreshSyncedReminders()
@@ -1052,8 +1057,14 @@ final class AppModel {
     private func turnOn() {
         let channels = visibleChannels
         recordUsage(.lineupReady, detail: UsageEvent.ChannelCount(channels.count).rawValue)
-        tuner.setChannels(channels)
+        tuner.setChannels(channels, whenEmpty: emptyLineupReason)
+        tuneInIfNeeded()
+    }
+
+    /// Tunes to the last watched channel (or the first one) if none is on.
+    private func tuneInIfNeeded() {
         guard tuner.channel == nil else { return }
+        let channels = visibleChannels
         if let lastChannel = tuner.channel(withID: store.lastChannelID) {
             tuner.tune(to: lastChannel, isAutomatic: true)
         } else if let first = channels.first {
