@@ -14,7 +14,7 @@ struct ServerHelpButtons: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: DesignTokens.Spacing.md) { actions.fixedSize(horizontal: true, vertical: false) }
-            VStack(spacing: DesignTokens.Spacing.sm) { actions }
+            VStack(alignment: .setupButtons, spacing: DesignTokens.Spacing.sm) { actions }
         }
         .buttonStyle(.retro)
         .appSheet(isPresented: $showsHelp, onDismiss: connectIfSelected) {

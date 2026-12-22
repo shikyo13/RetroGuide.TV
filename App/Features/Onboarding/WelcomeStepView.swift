@@ -1,9 +1,15 @@
 import RetroGuideKit
 import SwiftUI
 
+/// The first screen: what the app does, the servers to connect and a sample
+/// guide, beside the text on Apple TV and below the buttons elsewhere.
 struct WelcomeStepView: View {
     private enum Layout {
-        static let textWidth = PlatformMetric.value(tv: CGFloat(1_100), touch: 560)
+        #if os(tvOS)
+        static let textWidth: CGFloat = 780
+        #else
+        static let columnWidth: CGFloat = 560
+        #endif
     }
 
     let onPlex: () -> Void
@@ -13,23 +19,77 @@ struct WelcomeStepView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        VStack(spacing: DesignTokens.Spacing.xl) {
-            Image(systemName: "sparkles.tv")
-                .font(Typography.display)
-                .foregroundStyle(theme.accent)
-            Text("Connect Your Library")
-                .font(Typography.title)
-                .foregroundStyle(theme.textPrimary)
-                .multilineTextAlignment(.center)
-            Text(ServerHelpButtons.accessExplanation)
-                .font(Typography.body)
-                .foregroundStyle(theme.textSecondary)
-                .multilineTextAlignment(.center)
-                .columnWidth(Layout.textWidth)
-            ServerKindButtons(onPlex: onPlex, onJellyfin: onJellyfin)
-            ServerHelpButtons(onSharedLibrary: onSharedLibrary)
+        #if os(tvOS)
+        HStack(spacing: DesignTokens.Spacing.xxl) {
+            VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
+                title
+                purpose
+                access
+                connectButtons
+                helpButtons
+            }
+            .frame(width: Layout.textWidth, alignment: .leading)
+            sampleGuide
+                .frame(maxWidth: .infinity)
         }
+        #else
+        VStack(spacing: DesignTokens.Spacing.lg) {
+            title
+            purpose
+            connectButtons
+            access
+            sampleGuide
+            helpButtons
+        }
+        .multilineTextAlignment(.center)
+        .columnWidth(Layout.columnWidth)
+        #endif
     }
+
+    private var title: some View {
+        Text("Connect Your Library")
+            .font(Typography.title)
+            .foregroundStyle(theme.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var purpose: some View {
+        Text("RetroGuide.TV turns your Plex or Jellyfin library into live TV channels with a program guide.")
+            .font(Typography.headline)
+            .foregroundStyle(theme.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var access: some View {
+        Text(ServerHelpButtons.accessExplanation)
+            .font(Typography.body)
+            .foregroundStyle(theme.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var connectButtons: some View {
+        ServerKindButtons(onPlex: onPlex, onJellyfin: onJellyfin)
+    }
+
+    private var helpButtons: some View {
+        ServerHelpButtons(onSharedLibrary: onSharedLibrary)
+    }
+
+    /// A picture here: Preview Guide opens the one to move around in.
+    private var sampleGuide: some View {
+        SampleGuideView()
+            .multilineTextAlignment(.leading)
+            .disabled(true)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+extension HorizontalAlignment {
+    /// Setup buttons stacked because they don't fit side by side, in line with
+    /// the text above them: to the left on Apple TV, centered elsewhere.
+    static let setupButtons = PlatformMetric.value(tv: HorizontalAlignment.leading, touch: .center)
 }
 
 /// "Connect Plex" and "Connect Jellyfin", side by side. Plex has focus
@@ -45,7 +105,7 @@ struct ServerKindButtons: View {
         // (longer translations would be cut off).
         ViewThatFits(in: .horizontal) {
             HStack(spacing: DesignTokens.Spacing.lg) { buttons(singleLine: true) }
-            VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) { buttons(singleLine: false) }
+            VStack(alignment: .setupButtons, spacing: DesignTokens.Spacing.md) { buttons(singleLine: false) }
         }
         .onAppear { focused = .plex }
     }

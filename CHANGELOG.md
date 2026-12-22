@@ -24,6 +24,7 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- The setup screen shows a sample guide.
 - Filter each library in Settings → Servers → Libraries. Custom channels keep
   access to the full library. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
   for [contributing library filters](https://github.com/shikyo13/RetroGuide.TV/pull/4).
