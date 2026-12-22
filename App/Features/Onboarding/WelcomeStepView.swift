@@ -158,6 +158,7 @@ struct ServerKindStepView: View {
 struct ConnectingStepView: View {
     /// `nil` for the saved Plex account.
     let serverName: String?
+    let onCancel: () -> Void
 
     @Environment(\.theme) private var theme
 
@@ -167,6 +168,8 @@ struct ConnectingStepView: View {
             Text(serverName.map { String(localized: "Connecting to \($0)…") } ?? String(localized: "Connecting to your Plex account…"))
                 .font(Typography.headline)
                 .foregroundStyle(theme.textPrimary)
+                .multilineTextAlignment(.center)
+            SetupCancelButton(action: onCancel)
         }
     }
 }
@@ -174,6 +177,7 @@ struct ConnectingStepView: View {
 struct FailureStepView: View {
     let message: String
     let onRetry: () -> Void
+    let onCancel: () -> Void
 
     @Environment(\.theme) private var theme
 
@@ -188,6 +192,20 @@ struct FailureStepView: View {
                 .multilineTextAlignment(.center)
             Button("Try Again", action: onRetry)
                 .buttonStyle(.retroPrimary)
+            SetupCancelButton(action: onCancel)
         }
+    }
+}
+
+/// Leaves a step that has nothing else to press. Apple TV has Back on the remote,
+/// and a button here would take the focus while connecting.
+private struct SetupCancelButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        #if os(iOS)
+        Button("Cancel", action: action)
+            .buttonStyle(.retro)
+        #endif
     }
 }

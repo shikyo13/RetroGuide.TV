@@ -10,6 +10,7 @@ extension OnboardingModel {
         task?.cancel()
         lastJellyfinScan = nil
         existingJellyfinServer = nil
+        searchBeforeAddress = nil
         jellyfinFromSearch = true
         setStep(.findingJellyfin(JellyfinScan(), isSearching: true))
         guard JellyfinDiscovery.hasLocalNetwork else {
@@ -81,6 +82,10 @@ extension OnboardingModel {
     }
 
     func enterJellyfinAddress() {
+        switch step {
+        case .findingJellyfin, .waitingForLocalNetwork(.jellyfin): searchBeforeAddress = step
+        default: break
+        }
         task?.cancel()
         lastJellyfinScan = nil
         setStep(.enteringJellyfinAddress(message: nil))
@@ -99,7 +104,7 @@ extension OnboardingModel {
             setStep(.enteringJellyfinAddress(message: HTTPError.invalidURL.localizedDescription))
             return
         }
-        setStep(.connecting(serverName: address.trimmingCharacters(in: .whitespaces)))
+        startConnecting(to: address.trimmingCharacters(in: .whitespaces), cancelReturnsTo: .enteringJellyfinAddress(message: nil))
         let isOnLocalNetwork = JellyfinAddress.candidates(from: JellyfinAddress.upgradingInsecureScheme(address))
             .contains(where: NetworkLocation.isLikelyLocal)
         task = Task { [weak self] in
@@ -169,7 +174,7 @@ extension OnboardingModel {
         task?.cancel()
         PlainHTTPOrigins.allowPending(address)
         record(.jellyfinUnencryptedChosen)
-        setStep(.connecting(serverName: JellyfinConnectionText.short(address)))
+        startConnecting(to: JellyfinConnectionText.short(address), cancelReturnsTo: step)
         task = Task { [weak self] in
             guard let self else { return }
             let answer = await jellyfinService.probePlainHTTP(address)
@@ -292,7 +297,7 @@ extension OnboardingModel {
 
     private func finishJellyfin(_ server: JellyfinServerInfo, session: JellyfinSession) async {
         guard !Task.isCancelled else { return }
-        setStep(.connecting(serverName: server.name))
+        startConnecting(to: server.name)
         let isHome = NetworkLocation.isLikelyLocal(server.baseURL)
         let account = ServerAccount(
             id: server.id,

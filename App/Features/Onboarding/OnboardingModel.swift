@@ -90,6 +90,8 @@ final class OnboardingModel {
     private(set) var plexDisplayName: String?
     private(set) var plexIssues: Set<PlexServerListing.Issue> = []
     @ObservationIgnored private var beforeJellyfin = Step.welcome
+    /// The search that the address page was opened from, for Back.
+    @ObservationIgnored var searchBeforeAddress: Step?
     @ObservationIgnored var jellyfinFromSearch = false
     /// The Jellyfin address typed last, shown again after a failed try.
     @ObservationIgnored var lastJellyfinAddress = ""
@@ -117,6 +119,8 @@ final class OnboardingModel {
     /// The Plex server being connected, for connecting over the internet
     /// instead of waiting for local network access.
     @ObservationIgnored private var pendingPlexServer: PlexServerCandidate?
+    /// Where canceling a connection returns to; nil leaves setup.
+    @ObservationIgnored private var beforeConnecting: Step?
     /// Records a refusal if local network access is still off a while after asking.
     @ObservationIgnored private var refusalCheck: Task<Void, Never>?
 
@@ -152,7 +156,7 @@ final class OnboardingModel {
         plexDisplayName = nil
         plexIssues = []
         if let accountToken, !switchingPlexAccounts {
-            step = .connecting(serverName: nil)
+            startConnecting(to: nil)
             task = Task { [weak self] in
                 await self?.showServers(accountToken: accountToken)
             }
@@ -164,15 +168,20 @@ final class OnboardingModel {
         }
     }
 
-    /// Ask for local access only when the viewer picks search or supplies a home address.
+    /// Starts Jellyfin setup by looking for servers on the network.
     func beginJellyfin() {
+        startJellyfin()
+        findJellyfinServers()
+    }
+
+    private func startJellyfin() {
         switch step {
         case .welcome, .choosingKind, .choosingServer: beforeJellyfin = step
         default: break
         }
         flow = .jellyfin
+        searchBeforeAddress = nil
         record(UsageEvent.SetupStep.jellyfinStart)
-        enterJellyfinAddress()
     }
 
     func connectSharedLibrary(_ kind: ServerKind) {
@@ -183,11 +192,30 @@ final class OnboardingModel {
             } else {
                 useAnotherPlexAccount()
             }
-        case .jellyfin: beginJellyfin()
+        case .jellyfin:
+            // A friend's server is on another network: straight to its address.
+            startJellyfin()
+            enterJellyfinAddress()
         }
     }
 
+    /// Back to the search the address page was opened from, or to where Jellyfin was chosen.
     func backFromJellyfinAddress() {
+        guard let searchBeforeAddress else {
+            leaveJellyfin()
+            return
+        }
+        PlainHTTPOrigins.clearPending()
+        if case .findingJellyfin(_, isSearching: false) = searchBeforeAddress {
+            task?.cancel()
+            step = searchBeforeAddress
+        } else {
+            findJellyfinServers()
+        }
+    }
+
+    /// Back from the search to where Jellyfin was chosen.
+    func leaveJellyfin() {
         task?.cancel()
         PlainHTTPOrigins.clearPending()
         flow = .plex
@@ -213,7 +241,7 @@ final class OnboardingModel {
         switch flow {
         case .plex: beginPlex()
         case .jellyfin where jellyfinFromSearch: findJellyfinServers()
-        case .jellyfin: beginJellyfin()
+        case .jellyfin: enterJellyfinAddress()
         }
     }
 
@@ -231,7 +259,7 @@ final class OnboardingModel {
     func choose(_ server: PlexServerCandidate) {
         task?.cancel()
         pendingPlexServer = server
-        step = .connecting(serverName: server.name)
+        startConnecting(to: server.name, cancelReturnsTo: step)
         task = Task { [weak self] in
             #if !os(tvOS)
             if server.hasHomeAddress {
@@ -244,6 +272,20 @@ final class OnboardingModel {
             #endif
             await self?.connect(to: server)
         }
+    }
+
+    func startConnecting(to serverName: String?, cancelReturnsTo previous: Step? = nil) {
+        beforeConnecting = previous
+        step = .connecting(serverName: serverName)
+    }
+
+    /// Stops connecting and returns to where the server was chosen. False if there's nowhere to return to.
+    func cancelConnecting() -> Bool {
+        guard let beforeConnecting else { return false }
+        task?.cancel()
+        PlainHTTPOrigins.clearPending()
+        step = beforeConnecting
+        return true
     }
 
     /// While waiting for local network access: connect through the server's

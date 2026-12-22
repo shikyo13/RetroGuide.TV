@@ -101,13 +101,13 @@ struct ServerSetupStepsView: View {
                     onCancel: onCancel
                 )
             case let .connecting(name):
-                ConnectingStepView(serverName: name)
+                ConnectingStepView(serverName: name, onCancel: cancelConnecting)
             case let .choosingLibraries(pending):
                 LibraryPickerView(libraries: pending.libraries, confirmTitle: libraryConfirmTitle) { selected in
                     onComplete(pending, selected)
                 }
             case let .failed(message):
-                FailureStepView(message: message, onRetry: model.retry)
+                FailureStepView(message: message, onRetry: model.retry, onCancel: onCancel)
             }
         }
         #if os(tvOS)
@@ -117,14 +117,19 @@ struct ServerSetupStepsView: View {
         .animation(DesignTokens.Motion.standardEase, value: model.step)
     }
 
+    private func cancelConnecting() {
+        if !model.cancelConnecting() { onCancel() }
+    }
+
     #if os(tvOS)
     /// Let the system handle Back only at the start of setup.
     private var remoteBack: (() -> Void)? {
         switch model.step {
         case .welcome: nil
         case .enteringJellyfinAddress: model.backFromJellyfinAddress
-        case .findingJellyfin, .waitingForLocalNetwork(.jellyfin): model.enterJellyfinAddress
+        case .findingJellyfin, .waitingForLocalNetwork(.jellyfin): model.leaveJellyfin
         case .offeringPlainHTTP: model.backFromPlainHTTPOffer
+        case .connecting: cancelConnecting
         default: onCancel
         }
     }

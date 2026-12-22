@@ -9,13 +9,13 @@ All notable changes to this project are documented here. The format is based on
 ### Changed
 
 - On iPhone and iPad, Connect Plex opens Plex’s sign-in page right away.
-- Connect Jellyfin asks for the server’s address first. Find Servers on My
-  Network searches for it.
+- The Jellyfin address page can search the network for servers.
+- On iPhone and iPad, connecting to a server can be canceled.
 - On Apple TV, Back returns to the previous setup step.
 
 ### Fixed
 
-- Connecting a Plex server tries again, for longer, when it doesn’t answer at first.
+- Connecting to a Plex server that’s slow to answer no longer gives up too early.
 - Plex sign-in shows a new code when the old one expires, and keeps trying if
   the connection drops or Plex has trouble while the code is approved.
 - On Apple TV, the message about a Jellyfin address that doesn’t answer is no
