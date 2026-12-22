@@ -15,17 +15,13 @@ extension AppModel {
 private struct HolidayPriceAnnouncement: ViewModifier {
     private enum Layout {
         static let bottomPadding = PlatformMetric.value(tv: CGFloat(140), touch: .zero)
-
         /// Over the channels, clear of the live picture, which is drawn on top.
-        static func alignment(isShort: Bool) -> Alignment {
-            PlatformMetric.value(tv: .bottom, touch: isShort ? .bottom : .center)
-        }
+        static let alignment = Alignment.bottom
     }
 
     let isGuideEmpty: Bool
 
     @Environment(AppModel.self) private var app
-    @Environment(\.isShortLayout) private var isShortLayout
     @State private var price: String?
     @State private var showsPro = false
 
@@ -35,7 +31,7 @@ private struct HolidayPriceAnnouncement: ViewModifier {
             // The remote moves within the notice until it's answered.
             .disabled(price != nil)
             #endif
-            .overlay(alignment: Layout.alignment(isShort: isShortLayout)) {
+            .overlay(alignment: Layout.alignment) {
                 if let price {
                     HolidayPriceNotice(price: price, onClose: close) {
                         close()
