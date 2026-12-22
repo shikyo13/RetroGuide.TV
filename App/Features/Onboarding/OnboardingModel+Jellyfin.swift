@@ -83,7 +83,8 @@ extension OnboardingModel {
 
     func enterJellyfinAddress() {
         switch step {
-        case .findingJellyfin, .waitingForLocalNetwork(.jellyfin): searchBeforeAddress = step
+        case .findingJellyfin: searchBeforeAddress = step
+        case .waitingForLocalNetwork(.jellyfin) where jellyfinFromSearch: searchBeforeAddress = step
         default: break
         }
         task?.cancel()
@@ -153,6 +154,7 @@ extension OnboardingModel {
     func backFromPlainHTTPOffer() {
         if let scan = lastJellyfinScan {
             task?.cancel()
+            jellyfinFromSearch = true
             setStep(.findingJellyfin(scan, isSearching: false))
         } else {
             enterJellyfinAddress()
@@ -182,6 +184,9 @@ extension OnboardingModel {
             guard case let .server(server) = answer else {
                 PlainHTTPOrigins.clearPending()
                 record(.jellyfinNoAnswer)
+                if jellyfinFromSearch, let scan = lastJellyfinScan {
+                    searchBeforeAddress = .findingJellyfin(scan, isSearching: false)
+                }
                 setStep(.enteringJellyfinAddress(message: JellyfinSetupText.noAnswer(tried: [address])))
                 return
             }

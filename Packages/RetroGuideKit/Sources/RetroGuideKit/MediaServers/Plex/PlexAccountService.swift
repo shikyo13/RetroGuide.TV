@@ -161,13 +161,14 @@ public struct PlexAccountService: Sendable {
 
     /// Whether asking plex.tv again may work: no answer, an answer from
     /// something in between (a Wi-Fi sign-in page), or trouble on its side.
+    /// Not when it says it was asked too often: short limits were already waited out.
     public static func isTemporary(_ error: any Error) -> Bool {
         switch error {
         case let error as URLError: error.code != .cancelled
         case let error as HTTPError:
             switch error {
             case .invalidResponse, .decoding: true
-            case let .status(code): code == PlexAPI.StatusCode.tooManyRequests || PlexAPI.StatusCode.serverErrors.contains(code)
+            case let .status(code): PlexAPI.StatusCode.serverErrors.contains(code)
             case .secureConnectionRequired, .invalidURL, .unauthorized: false
             }
         default: false

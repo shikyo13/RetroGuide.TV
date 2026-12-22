@@ -59,9 +59,10 @@ struct PlexPatientProbe: Sendable {
     private func answers(_ connection: PlexConnectionCandidate) async -> Bool {
         let start = ContinuousClock.now
         if await isServer(connection, limits.total) { return true }
+        let left = limits.total - limits.secondTryDelay - (ContinuousClock.now - start) / .seconds(1)
+        guard left > .zero else { return false }
         await pause(limits.secondTryDelay)
-        let left = limits.total - (ContinuousClock.now - start) / .seconds(1)
-        guard left > .zero, !Task.isCancelled else { return false }
+        guard !Task.isCancelled else { return false }
         return await isServer(connection, left)
     }
 

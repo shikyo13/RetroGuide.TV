@@ -106,7 +106,6 @@ public enum PlexAPI {
 
     enum StatusCode {
         static let notFound = 404
-        static let tooManyRequests = 429
         static let serverErrors = 500..<600
     }
 

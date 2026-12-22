@@ -208,6 +208,7 @@ final class OnboardingModel {
         PlainHTTPOrigins.clearPending()
         if case .findingJellyfin(_, isSearching: false) = searchBeforeAddress {
             task?.cancel()
+            jellyfinFromSearch = true
             step = searchBeforeAddress
         } else {
             findJellyfinServers()
