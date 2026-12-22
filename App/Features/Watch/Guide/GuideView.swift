@@ -58,7 +58,7 @@ struct GuideView: View {
             } description: {
                 if !app.visibleChannels.isEmpty {
                     Text("Choose Favorites in Settings, or switch back to All Channels.")
-                } else if !app.libraryChannelFilters.isEmpty {
+                } else if app.lineup.isEmpty, !app.libraryChannelFilters.isEmpty {
                     Text("Check your library filters in Settings.")
                 }
             } actions: {

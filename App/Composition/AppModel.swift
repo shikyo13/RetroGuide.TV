@@ -1029,7 +1029,7 @@ final class AppModel {
         updateWhatsOnWidget()
         tuner.setChannels(visibleChannels, whenEmpty: emptyLineupReason)
         // The first channels to appear since the app opened without any.
-        if phase == .ready, !isInBackground, !isApplyingParentalControls { tuneInIfNeeded() }
+        if phase == .ready, !isInBackground, !isApplyingParentalControls, !sleepTimer.didExpire { tuneInIfNeeded() }
         updatePersonalChannels()
         if phase == .ready && pro.hasLoaded && !lineupBuildPending {
             refreshSyncedReminders()

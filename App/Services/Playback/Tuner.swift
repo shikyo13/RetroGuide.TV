@@ -357,18 +357,21 @@ final class Tuner {
         guard let current = channel else { return }
         if let updated = channels.first(where: { $0.id == current.id }) {
             channel = updated
-            if emptyLineup != nil {
+            let wasEmpty = emptyLineup != nil
+            emptyLineup = nil
+            if wasEmpty, signal != .off {
                 // The channels are back: carry on with the one that was on.
-                emptyLineup = nil
                 tune(to: updated, isAutomatic: true)
             } else {
                 refreshProgram(on: updated)
             }
-        } else if channels.isEmpty, signal != .off {
-            // The lineup emptied while watching: say why and keep the channel,
-            // instead of leaving the last frame on screen.
-            stopPlayback()
+        } else if channels.isEmpty {
+            // Keep the channel for when the others are back. Playback that was
+            // stopped (the sleep timer, a pause) stays stopped until it's resumed.
             emptyLineup = whenEmpty
+            guard signal != .off else { return }
+            // Say why, instead of leaving the last frame on screen.
+            stopPlayback()
             switch whenEmpty {
             case .serversOffline:
                 signal = .noSignal(Message.serverOffline)
@@ -378,13 +381,12 @@ final class Tuner {
             }
         } else if let first = channels.first {
             if signal == .off {
+                emptyLineup = nil
                 channel = first
                 program = first.timeline.program(at: .now)
             } else {
                 tune(to: first, isAutomatic: true)
             }
-        } else {
-            powerOff()
         }
     }
 
