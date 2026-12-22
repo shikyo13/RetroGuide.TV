@@ -37,6 +37,9 @@ struct JellyfinAddressStepView: View {
             Text("Server address")
                 .font(Typography.headline)
                 .foregroundStyle(theme.textPrimary)
+            // Verbatim (not Markdown), so the example addresses aren't links to sites that don't exist.
+            Text(verbatim: String(localized: "At home, like 192.168.1.20:8096. Over the internet, an HTTPS address like https://jellyfin.example.com."))
+                .secondaryText()
             TextField("Server address", text: $address, prompt: Text(verbatim: Example.hosted))
                 .accessibilityIdentifier("jellyfin-address")
                 #if os(iOS)
@@ -70,6 +73,11 @@ struct JellyfinAddressStepView: View {
         }
         .columnWidth(Layout.columnWidth, alignment: .leading)
         .panel(padding: DesignTokens.Spacing.lg)
+        #if os(tvOS)
+        // The remote needs somewhere to start. On iPhone and iPad this would raise the
+        // keyboard over the network search.
+        .onAppear { isFieldFocused = true }
+        #endif
     }
 
     private func connect() {
