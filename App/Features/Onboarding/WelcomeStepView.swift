@@ -171,6 +171,10 @@ struct ConnectingStepView: View {
                 .multilineTextAlignment(.center)
             SetupCancelButton(action: onCancel)
         }
+        #if os(tvOS)
+        // Without something to focus, Back leaves the app instead of stopping.
+        .focusable()
+        #endif
     }
 }
 

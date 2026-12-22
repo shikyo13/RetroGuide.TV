@@ -27,7 +27,15 @@ struct JellyfinAddressStepView: View {
         self.onBack = onBack
         self.onSearch = onSearch
     }
-    @FocusState private var isFieldFocused: Bool
+
+    private enum Field: Hashable {
+        case address, connect
+    }
+    @FocusState private var focus: Field?
+
+    private var hasAddress: Bool {
+        !address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
@@ -49,8 +57,14 @@ struct JellyfinAddressStepView: View {
                 .textFieldStyle(.roundedBorder)
                 #endif
                 .autocorrectionDisabled()
-                .focused($isFieldFocused)
+                .focused($focus, equals: .address)
                 .onSubmit(connect)
+                #if os(tvOS)
+                // Down would go to the button under the middle of the field, not the one that's next.
+                .onMoveCommand { direction in
+                    if direction == .down, hasAddress { focus = .connect }
+                }
+                #endif
             if let message {
                 Text(message)
                     .font(Typography.callout)
@@ -85,14 +99,15 @@ struct JellyfinAddressStepView: View {
         #if os(tvOS)
         // The remote needs somewhere to start. On iPhone and iPad this would raise the
         // keyboard over the network search.
-        .onAppear { isFieldFocused = true }
+        .onAppear { focus = .address }
         #endif
     }
 
     private var connectButton: some View {
         Button("Connect", systemImage: "link", action: connect)
             .buttonStyle(.retroPrimary)
-            .disabled(address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(!hasAddress)
+            .focused($focus, equals: .connect)
             .accessibilityIdentifier("jellyfin-connect")
     }
 
@@ -100,7 +115,7 @@ struct JellyfinAddressStepView: View {
     private var searchButton: some View {
         if let onSearch {
             Button("Find Servers on My Network", systemImage: "magnifyingglass") {
-                isFieldFocused = false
+                focus = nil
                 onSearch(address)
             }
             .buttonStyle(.retro)
@@ -114,7 +129,7 @@ struct JellyfinAddressStepView: View {
     }
 
     private func connect() {
-        guard !address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard hasAddress else { return }
         onConnect(address)
     }
 }
