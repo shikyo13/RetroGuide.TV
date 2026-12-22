@@ -40,6 +40,8 @@ The Plex resolver checks the server identity before using an address. Within
 a group of addresses, it waits only for replies that could beat the best
 verified connection. Local network permission is checked on iPhone and iPad.
 On Apple TV, the address checks can start immediately.
+During setup, a server that doesn't answer gets a second, longer check of every
+address. Background checks don't, since they run again on their own.
 
 Jellyfin accepts a server address before any local search. On local search,
 the app checks standard ports and, where broadcast is supported, the addresses

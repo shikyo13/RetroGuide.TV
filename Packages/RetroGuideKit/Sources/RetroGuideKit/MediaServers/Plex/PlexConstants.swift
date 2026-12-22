@@ -112,6 +112,11 @@ public enum PlexAPI {
         static let requestTimeout: TimeInterval = 30
         /// Short timeout used when probing which server address is reachable.
         static let probeTimeout: TimeInterval = 4
+        /// Longer timeout for the second try while someone waits to connect: looking up a
+        /// server's address for the first time can take most of ``probeTimeout`` on its own.
+        static let patientProbeTimeout: TimeInterval = 10
+        /// Pause before that second try, so an address that refused at once gets a fresh chance.
+        static let secondTryDelay: Duration = .seconds(1)
         /// Track selection is fetched while tuning, so it must never hold up playback for long.
         static let trackSelectionTimeout: TimeInterval = 2
         /// Saving a track choice happens in the background, so it can wait longer.

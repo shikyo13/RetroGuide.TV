@@ -9,9 +9,10 @@ import Foundation
 struct PlexIdentityProbe: Sendable {
     let identity: PlexClientIdentity
     let http: HTTPClient
+    var timeout = PlexAPI.Defaults.probeTimeout
 
     func isServer(_ serverID: String, at baseURL: URL) async -> Bool {
-        let builder = RequestBuilder(baseURL: baseURL, headers: identity.headers, timeout: PlexAPI.Defaults.probeTimeout)
+        let builder = RequestBuilder(baseURL: baseURL, headers: identity.headers, timeout: timeout)
         guard let request = try? builder.request(path: PlexAPI.Path.identity),
               let answer = try? await http.decode(PlexEnvelope<PlexServerIdentity>.self, for: request)
         else { return false }

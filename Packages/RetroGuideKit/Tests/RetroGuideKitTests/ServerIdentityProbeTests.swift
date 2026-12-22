@@ -23,6 +23,31 @@ struct ServerIdentityProbeTests {
         #expect(await !plex(at: "html.example").isReachable())
         #expect(IdentityProtocol.log.sawToken == false)
     }
+
+    /// Resolves a Plex server whose only address is `host`.
+    private func resolve(_ host: String, triesAgain: Bool) async throws -> URL {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [IdentityProtocol.self]
+        let resolver = PlexConnectionResolver(identity: Self.identity, session: URLSession(configuration: configuration))
+        let address = PlexConnectionCandidate(url: URL(string: "https://\(host):32400")!, isLocal: false, isRelay: false)
+        let server = PlexServerCandidate(id: "server-1", name: "Server", isOwned: true, accessToken: "secret-token", connections: [address])
+        return try await resolver.resolveConnection(server, triesAgain: triesAgain).url
+    }
+
+    @Test("A server slower than the first check connects on the second try")
+    func slowServerConnectsOnSecondTry() async throws {
+        IdentityProtocol.log.reset()
+        #expect(try await resolve("slow.example", triesAgain: true).host() == "slow.example")
+        await #expect(throws: PlexConnectionError.self) { try await resolve("slow.example", triesAgain: false) }
+        #expect(IdentityProtocol.log.sawToken == false)
+    }
+
+    @Test("The second try still refuses a different server")
+    func secondTryChecksIdentity() async {
+        IdentityProtocol.log.reset()
+        await #expect(throws: PlexConnectionError.self) { try await resolve("other.example", triesAgain: true) }
+        #expect(IdentityProtocol.log.sawToken == false)
+    }
 }
 
 private final class IdentityProtocol: URLProtocol, @unchecked Sendable {
@@ -42,8 +67,13 @@ private final class IdentityProtocol: URLProtocol, @unchecked Sendable {
     override func startLoading() {
         Self.log.record(request)
         let host = request.url?.host ?? ""
+        // Answers too late for the first, quick check.
+        if host == "slow.example", request.timeoutInterval <= PlexAPI.Defaults.probeTimeout {
+            client?.urlProtocol(self, didFailWithError: URLError(.timedOut))
+            return
+        }
         let (type, body): (String, String) = switch host {
-        case "right.example": ("application/json", #"{"MediaContainer":{"machineIdentifier":"server-1"}}"#)
+        case "right.example", "slow.example": ("application/json", #"{"MediaContainer":{"machineIdentifier":"server-1"}}"#)
         case "other.example": ("application/json", #"{"MediaContainer":{"machineIdentifier":"server-2"}}"#)
         default: ("text/html", "<html><body>Welcome</body></html>")
         }

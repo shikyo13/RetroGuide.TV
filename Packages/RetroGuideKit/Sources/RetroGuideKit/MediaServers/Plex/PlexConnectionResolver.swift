@@ -28,16 +28,27 @@ public struct PlexConnectionResolver: Sendable {
     }
 
     /// The best reachable address and whether it is on the local network.
+    ///
+    /// With `triesAgain`, a server that doesn't answer is given a second, longer
+    /// try at every address: for connecting while someone waits, where giving up
+    /// ends setup. Background checks leave it off, since they run again anyway.
     public func resolveConnection(
         _ server: PlexServerCandidate,
         settings: ServerConnectionSettings = .automatic,
-        isVPNActive: Bool = false
+        isVPNActive: Bool = false,
+        triesAgain: Bool = false
     ) async throws -> (url: URL, isLocal: Bool) {
         let groups = Self.probeGroups(server, settings: settings, isVPNActive: isVPNActive)
         guard !groups.isEmpty else { throw HTTPError.secureConnectionRequired }
         for group in groups {
             try Task.checkCancellation()
-            if let best = await bestConnection(in: group, serverID: server.id) {
+            if let best = await bestConnection(in: group, serverID: server.id, timeout: PlexAPI.Defaults.probeTimeout) {
+                return (best.url, best.isLocal)
+            }
+        }
+        if triesAgain {
+            try await Task.sleep(for: PlexAPI.Defaults.secondTryDelay)
+            if let best = await bestConnection(in: groups.flatMap(\.self), serverID: server.id, timeout: PlexAPI.Defaults.patientProbeTimeout) {
                 return (best.url, best.isLocal)
             }
         }
@@ -114,8 +125,12 @@ public struct PlexConnectionResolver: Sendable {
         }
     }
 
-    private func bestConnection(in connections: [PlexConnectionCandidate], serverID: String) async -> PlexConnectionCandidate? {
-        let probe = PlexIdentityProbe(identity: identity, http: HTTPClient(session: session))
+    private func bestConnection(
+        in connections: [PlexConnectionCandidate],
+        serverID: String,
+        timeout: TimeInterval
+    ) async -> PlexConnectionCandidate? {
+        let probe = PlexIdentityProbe(identity: identity, http: HTTPClient(session: session), timeout: timeout)
         return await withTaskGroup(of: (PlexConnectionCandidate, Bool).self) { group in
             var round = ProbeRound(connections)
             for connection in connections {
