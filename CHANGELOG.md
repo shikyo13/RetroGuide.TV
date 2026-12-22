@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format is based on
 - Save and Rebuild Channels loads the libraries again when the selection hasn’t
   changed.
 - Removing a title from a channel right after putting it back is no longer ignored.
+- The upgrade page opened by removing a title describes removing titles.
 - When library filters leave nothing to watch, the screen says to check the
   filters and not that the server isn’t connected.
 - Plex libraries load sooner when a backup connection is slow to respond.

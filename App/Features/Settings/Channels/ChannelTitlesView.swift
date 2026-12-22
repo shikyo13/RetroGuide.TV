@@ -49,7 +49,9 @@ struct ChannelTitlesView: View {
             guard !Task.isCancelled else { return }
             rows = result
         }
-        .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: .guide) }
+        .appSheet(isPresented: $showsUpgrade) {
+            ProUpgradeSheet(entry: .guide, featuredBenefit: .removal(title: String(localized: "Remove from \(channel.name)")))
+        }
     }
 
     private func filterButton(_ label: LocalizedStringKey, removed: Bool) -> some View {

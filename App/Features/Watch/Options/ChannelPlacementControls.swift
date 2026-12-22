@@ -66,22 +66,15 @@ struct ChannelPlacementControls: View {
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {
-                    Text(removalExplanation)
+                    Text(ProBenefit.removalExplanation)
                 }
             } else {
                 ProLockedButton(
                     title: removeTitle, systemImage: "minus.circle", entry: .other,
-                    featuredBenefit: ProBenefit(
-                        id: "removal", systemImage: "minus.circle", title: removeTitle,
-                        detail: removalExplanation
-                    )
+                    featuredBenefit: .removal(title: removeTitle)
                 )
             }
         }
-    }
-
-    private var removalExplanation: String {
-        String(localized: "It stays on your other channels. You can put it back any time in Settings › Advanced › Removed from channels.")
     }
 
     /// "Remove this show from this channel", or "…movie…" for a movie.

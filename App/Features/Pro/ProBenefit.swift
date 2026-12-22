@@ -63,6 +63,18 @@ struct ProBenefit: Identifiable {
         detail: String(localized: "Pick each channel's order and start programs on the hour and half hour.")
     )
 
+    /// Taking a show or movie off one channel, led with where that was tried.
+    static func removal(title: String) -> ProBenefit {
+        ProBenefit(
+            id: "removal",
+            systemImage: "minus.circle",
+            title: title,
+            detail: removalExplanation
+        )
+    }
+
+    static let removalExplanation = String(localized: "It stays on your other channels. You can put it back any time in Settings › Advanced › Removed from channels.")
+
     static let all: [ProBenefit] = [
         favorites, reminders, widgets, ads, servers, customChannels, themes, scheduling
     ]

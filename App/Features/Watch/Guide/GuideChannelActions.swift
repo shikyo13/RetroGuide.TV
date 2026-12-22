@@ -14,6 +14,13 @@ final class GuideChannelActions {
     var managed: Channel?
     var removal: Removal?
     var showsUpgrade = false
+    /// Names the Pro page after what the viewer tried to do. Kept while the page closes.
+    private(set) var upgradeTitle = ""
+
+    func offerUpgrade(toRemoveFrom channel: Channel) {
+        upgradeTitle = String(localized: "Remove from \(channel.name)")
+        showsUpgrade = true
+    }
 
     func pendingUndo(in app: AppModel) -> Removal? {
         guard let removal, !app.parentalControls.needsAuthorization,
@@ -39,7 +46,7 @@ struct GuideTitleMenu: View {
         if channel.supportsTitleList && !app.parentalControls.needsAuthorization {
             Button("Remove from \(channel.name)", systemImage: "minus.circle") {
                 if !app.pro.access.canRemoveFromChannels {
-                    actions.showsUpgrade = true
+                    actions.offerUpgrade(toRemoveFrom: channel)
                 } else if app.removeTitle(showID: item.showID, fromChannel: channel.id) {
                     actions.removal = .init(channel: channel.definition, title: item.showID, name: item.headline)
                 }
@@ -101,6 +108,8 @@ struct GuideChannelControls: ViewModifier {
                     ChannelTitlesView(channel: channel, onExit: { actions.managed = nil })
                 }
             }
-            .appSheet(isPresented: $actions.showsUpgrade) { ProUpgradeSheet(entry: .guide) }
+            .appSheet(isPresented: $actions.showsUpgrade) {
+                ProUpgradeSheet(entry: .guide, featuredBenefit: .removal(title: actions.upgradeTitle))
+            }
     }
 }
