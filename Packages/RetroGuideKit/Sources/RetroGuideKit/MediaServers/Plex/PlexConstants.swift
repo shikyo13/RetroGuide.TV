@@ -104,6 +104,10 @@ public enum PlexAPI {
         static let clearLogo = "clearLogo"
     }
 
+    enum StatusCode {
+        static let notFound = 404
+    }
+
     public enum Defaults {
         /// Items requested per page when paging through a library.
         static let pageSize = 1_000
@@ -129,6 +133,10 @@ public enum PlexAPI {
         static let playbackDecisionTimeout: TimeInterval = 5
         /// How often to poll plex.tv while waiting for the user to enter a link code.
         public static let pinPollInterval: Duration = .seconds(5)
+        /// How long a link code lasts when plex.tv doesn't say.
+        static let pinLifetime: Duration = .seconds(15 * 60)
+        /// A new code is requested this long before the old one stops working.
+        static let pinRenewalMargin: Duration = .seconds(60)
         static let accountRateLimitRetries = 3
         static let millisecondsPerSecond: TimeInterval = 1_000
     }

@@ -30,7 +30,8 @@ struct PlexLinkStepView: View {
     @Environment(\.openURL) private var openURL
     #if os(iOS)
     @State private var signInSheet = PlexSignInSheet()
-    @State private var offeredSignIn = false
+    /// The code Plex's page was opened with, once it has opened by itself.
+    @State private var offeredCodeID: Int?
     @State private var presentationFailed = false
     #endif
 
@@ -47,14 +48,16 @@ struct PlexLinkStepView: View {
             case .signInPage:
                 signInPageInstructions
                     .task(id: code?.id) {
-                        guard !Task.isCancelled, code != nil, !offeredSignIn else { return }
-                        offeredSignIn = true
-                        openSignInPage()
+                        guard !Task.isCancelled, let codeID = code?.id, codeID != offeredCodeID else { return }
+                        let isFirst = offeredCodeID == nil
+                        offeredCodeID = codeID
+                        // A page still open for the previous code can't sign anyone in.
+                        if isFirst { openSignInPage() } else { signInSheet.close() }
                     }
             case .code:
                 codeInstructions.onAppear {
                     signInSheet.close()
-                    offeredSignIn = false
+                    offeredCodeID = nil
                 }
             }
         }

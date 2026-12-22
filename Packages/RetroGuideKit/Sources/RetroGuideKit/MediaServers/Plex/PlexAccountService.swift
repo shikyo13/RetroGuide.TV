@@ -6,6 +6,23 @@ public struct PlexLinkCode: Sendable, Hashable {
     public let code: String
     /// The page where the user types `code` (also encoded as the QR code).
     public let linkURL: URL
+    /// How long plex.tv accepts the code, counted from when it was requested.
+    let lifetime: Duration
+
+    init(pin: PlexPin, linkURL: URL) {
+        id = pin.id
+        code = pin.code
+        self.linkURL = linkURL
+        lifetime = pin.expiresIn.map { .seconds($0) } ?? PlexAPI.Defaults.pinLifetime
+    }
+}
+
+/// Where a link code stands while the app waits for the viewer.
+enum PlexLinkApproval: Sendable, Equatable {
+    case waiting
+    case approved(token: String)
+    /// plex.tv no longer knows the code, so it can't be approved any more.
+    case expired
 }
 
 /// A Plex Media Server the signed-in account can access.
@@ -74,7 +91,7 @@ public struct PlexAccountService: Sendable {
             query: [URLQueryItem(name: "strong", value: "false")]
         )
         let pin = try await http.decode(PlexPin.self, for: request, rateLimitRetries: PlexAPI.Defaults.accountRateLimitRetries)
-        return PlexLinkCode(id: pin.id, code: pin.code, linkURL: PlexAPI.linkPageURL)
+        return PlexLinkCode(pin: pin, linkURL: PlexAPI.linkPageURL)
     }
 
     /// Requests a code for Plex's sign-in page, for signing in on this device:
@@ -86,7 +103,7 @@ public struct PlexAccountService: Sendable {
             query: [URLQueryItem(name: "strong", value: "true")]
         )
         let pin = try await http.decode(PlexPin.self, for: request, rateLimitRetries: PlexAPI.Defaults.accountRateLimitRetries)
-        return PlexLinkCode(id: pin.id, code: pin.code, linkURL: Self.signInPage(code: pin.code, identity: identity))
+        return PlexLinkCode(pin: pin, linkURL: Self.signInPage(code: pin.code, identity: identity))
     }
 
     /// `https://app.plex.tv/auth#?clientID=…&code=…`: Plex reads its
@@ -105,12 +122,43 @@ public struct PlexAccountService: Sendable {
         return page?.url ?? PlexAPI.linkPageURL
     }
 
-    /// Returns the account token once the user has entered the code, otherwise `nil`.
-    public func token(for code: PlexLinkCode) async throws -> String? {
+    /// Waits for the viewer to approve `code`: the account token, or `nil` once
+    /// the code is no longer good and a new one is needed.
+    ///
+    /// A request that gets no answer doesn't end the wait. The app is often in
+    /// the background here, while the viewer approves the code in a browser, and
+    /// the system drops its connections.
+    public func waitForApproval(
+        of code: PlexLinkCode,
+        pollInterval: Duration = PlexAPI.Defaults.pinPollInterval
+    ) async throws -> String? {
+        let renewal = ContinuousClock.now + code.lifetime - PlexAPI.Defaults.pinRenewalMargin
+        // Asks at least once, so a code approved while the app was suspended still counts.
+        repeat {
+            try await Task.sleep(for: pollInterval)
+            do {
+                switch try await approval(of: code) {
+                case .waiting: continue
+                case let .approved(token): return token
+                case .expired: return nil
+                }
+            } catch let error as URLError where error.code != .cancelled {
+                continue
+            }
+        } while ContinuousClock.now < renewal
+        return nil
+    }
+
+    /// Asks plex.tv once whether the viewer has approved `code`.
+    func approval(of code: PlexLinkCode) async throws -> PlexLinkApproval {
         let request = try builder.request(path: "\(PlexAPI.Path.pins)/\(code.id)")
-        let pin = try await http.decode(PlexPin.self, for: request, rateLimitRetries: PlexAPI.Defaults.accountRateLimitRetries)
-        guard let token = pin.authToken, !token.isEmpty else { return nil }
-        return token
+        do {
+            let pin = try await http.decode(PlexPin.self, for: request, rateLimitRetries: PlexAPI.Defaults.accountRateLimitRetries)
+            guard let token = pin.authToken, !token.isEmpty else { return .waiting }
+            return .approved(token: token)
+        } catch HTTPError.status(PlexAPI.StatusCode.notFound) {
+            return .expired
+        }
     }
 
     /// The Plex display name stays on the device. Never use the email as a fallback.

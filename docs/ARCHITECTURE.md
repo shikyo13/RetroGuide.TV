@@ -36,6 +36,10 @@ saved account until the new one is approved. An empty list, missing access
 and missing connection addresses are separate results. The optional Plex
 display name stays on the device.
 
+While a link code waits for approval, a request that gets no answer is ignored,
+since the system drops connections while the app is in the background. A code
+plex.tv no longer knows is replaced with a new one.
+
 The Plex resolver checks the server identity before using an address. Within
 a group of addresses, it waits only for replies that could beat the best
 verified connection. Local network permission is checked on iPhone and iPad.

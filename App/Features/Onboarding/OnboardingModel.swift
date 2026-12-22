@@ -55,8 +55,6 @@ final class OnboardingModel {
     }
 
     private enum Timing {
-        /// Plex link codes expire after ~15 minutes; request a fresh one a little earlier.
-        static let codeLifetime: Duration = .seconds(14 * 60)
         /// Local network access still off this long after asking counts as refused
         /// (answering the system's question takes a few seconds).
         static let localNetworkRefusal: Duration = .seconds(10)
@@ -286,7 +284,7 @@ final class OnboardingModel {
                 let code = try await (plexSignIn == .code ? accountService.createLinkCode() : accountService.createSignIn())
                 guard !Task.isCancelled else { return }
                 step = .linking(code)
-                if let token = try await waitForApproval(of: code) {
+                if let token = try await accountService.waitForApproval(of: code) {
                     guard !Task.isCancelled else { return }
                     record(UsageEvent.SetupStep.plexAuthorized)
                     let switched = switchingPlexAccounts
@@ -336,18 +334,6 @@ final class OnboardingModel {
             guard !Task.isCancelled else { return }
             fail(error)
         }
-    }
-
-    /// Polls plex.tv until the code is approved (token) or expires (nil).
-    private func waitForApproval(of code: PlexLinkCode) async throws -> String? {
-        let deadline = ContinuousClock.now + Timing.codeLifetime
-        while ContinuousClock.now < deadline {
-            try await Task.sleep(for: PlexAPI.Defaults.pinPollInterval)
-            if let token = try await accountService.token(for: code) {
-                return token
-            }
-        }
-        return nil
     }
 
     private func connect(to server: PlexServerCandidate) async {
