@@ -1365,6 +1365,155 @@
         }
       }
     },
+    "%@ holiday price" : {
+      "comment" : "Settings row value: the price of RetroGuide Pro",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, precio navideño"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, preço de fim de ano"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, prix spécial fêtes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, prezzo delle feste"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festtagspreis %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feestdagenprijs %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Julpris %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Świąteczna cena %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sváteční cena %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праздничная цена: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホリデー価格 %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연말 특가 %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "节日优惠价 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "節日優惠價 %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्योहारी कीमत %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ছুটির দাম %@"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सणासुदीची किंमत %@"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பண்டிகைக் கால விலை %@"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పండుగ ధర %@"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તહેવારની કિંમત %@"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಬ್ಬದ ಬೆಲೆ %@"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഉത്സവകാല വില %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤਿਉਹਾਰੀ ਕੀਮਤ %@"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଛୁଟିଦିନ ମୂଲ୍ୟ %@"
+          }
+        }
+      }
+    },
     "%@ is already added." : {
       "localizations" : {
         "es" : {
@@ -3344,6 +3493,155 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ହଟାଯାଇଛି"
+          }
+        }
+      }
+    },
+    "%@ through December 31. One purchase, no subscription." : {
+      "comment" : "The price of RetroGuide Pro, under “Holiday price on RetroGuide Pro”",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hasta el 31 de diciembre. Un solo pago, sin suscripción."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ até 31 de dezembro. Uma compra, sem assinatura."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jusqu'au 31 décembre. Un seul achat, sans abonnement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fino al 31 dicembre. Un solo acquisto, nessun abbonamento."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bis 31. Dezember. Ein Kauf, kein Abo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tot en met 31 december. Eén aankoop, geen abonnement."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ till och med 31 december. Ett köp, inget abonnemang."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ do 31 grudnia. Jeden zakup, bez subskrypcji."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ do 31. prosince. Jeden nákup, žádné předplatné."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ до 31 декабря. Одна покупка, без подписки."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12月31日まで%@。1回購入するだけで、サブスクリプションは不要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12월 31일까지 %@. 한 번 구입하면 구독이 필요 없습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，截至 12 月 31 日。一次购买，无需订阅。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，至 12 月 31 日止。一次購買，無須訂閱。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 दिसंबर तक %@। एक बार ख़रीदें, कोई सब्सक्रिप्शन नहीं।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "৩১ ডিসেম্বর পর্যন্ত %@। একবার কিনুন, কোনো সাবস্ক্রিপশন নেই।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 डिसेंबरपर्यंत %@. एकदाच खरेदी, सबस्क्रिप्शन नाही."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டிசம்பர் 31 வரை %@. ஒருமுறை வாங்குதல், சந்தா இல்லை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "డిసెంబర్ 31 వరకు %@. ఒక్కసారి కొనుగోలు, సబ్‌స్క్రిప్షన్ లేదు."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ડિસેમ્બર સુધી %@. એક જ ખરીદી, કોઈ સબ્સ્ક્રિપ્શન નહીં."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಡಿಸೆಂಬರ್ 31ರವರೆಗೆ %@. ಒಂದು ಬಾರಿ ಖರೀದಿ, ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഡിസംബർ 31 വരെ %@. ഒറ്റ വാങ്ങൽ, സബ്സ്ക്രിപ്ഷൻ ഇല്ല."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ਦਸੰਬਰ ਤੱਕ %@। ਇੱਕ ਵਾਰ ਦੀ ਖ਼ਰੀਦ, ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ଡିସେମ୍ବର ପର୍ଯ୍ୟନ୍ତ %@। ଥରେ କିଣନ୍ତୁ, କୌଣସି ସବସ୍କ୍ରିପସନ୍ ନାହିଁ।"
           }
         }
       }
@@ -48782,6 +49080,304 @@
         }
       }
     },
+    "Holiday price on RetroGuide Pro" : {
+      "comment" : "Title of a notice shown once in the guide",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precio navideño en RetroGuide Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preço de fim de ano no RetroGuide Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix spécial fêtes sur RetroGuide Pro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prezzo delle feste per RetroGuide Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festtagspreis für RetroGuide Pro"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feestdagenprijs voor RetroGuide Pro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Julpris på RetroGuide Pro"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Świąteczna cena RetroGuide Pro"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sváteční cena RetroGuide Pro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праздничная цена на RetroGuide Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Proのホリデー価格"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro 연말 특가"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro 节日优惠价"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro 節日優惠價"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro पर त्योहारी कीमत"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro-তে ছুটির দাম"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro साठी सणासुदीची किंमत"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro-க்கு பண்டிகைக் கால விலை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Proపై పండుగ ధర"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro પર તહેવારની કિંમત"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Proಗೆ ಹಬ್ಬದ ಬೆಲೆ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro-യ്ക്ക് ഉത്സവകാല വില"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro 'ਤੇ ਤਿਉਹਾਰੀ ਕੀਮਤ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide Pro ପାଇଁ ଛୁଟିଦିନ ମୂଲ୍ୟ"
+          }
+        }
+      }
+    },
+    "Holiday price through December 31" : {
+      "comment" : "Above the button that buys RetroGuide Pro",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precio navideño hasta el 31 de diciembre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preço de fim de ano até 31 de dezembro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix spécial fêtes jusqu'au 31 décembre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prezzo delle feste fino al 31 dicembre"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festtagspreis bis 31. Dezember"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feestdagenprijs tot en met 31 december"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Julpris till och med 31 december"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Świąteczna cena do 31 grudnia"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sváteční cena do 31. prosince"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праздничная цена до 31 декабря"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12月31日までのホリデー価格"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12월 31일까지 연말 특가"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "节日优惠价，截至 12 月 31 日"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "節日優惠價，至 12 月 31 日止"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 दिसंबर तक त्योहारी कीमत"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "৩১ ডিসেম্বর পর্যন্ত ছুটির দাম"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 डिसेंबरपर्यंत सणासुदीची किंमत"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "டிசம்பர் 31 வரை பண்டிகைக் கால விலை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "డిసెంబర్ 31 వరకు పండుగ ధర"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ડિસેમ્બર સુધી તહેવારની કિંમત"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಡಿಸೆಂಬರ್ 31ರವರೆಗೆ ಹಬ್ಬದ ಬೆಲೆ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഡിസംബർ 31 വരെ ഉത്സവകാല വില"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ਦਸੰਬਰ ਤੱਕ ਤਿਉਹਾਰੀ ਕੀਮਤ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "31 ଡିସେମ୍ବର ପର୍ଯ୍ୟନ୍ତ ଛୁଟିଦିନ ମୂଲ୍ୟ"
+          }
+        }
+      }
+    },
     "Home Screen" : {
       "localizations" : {
         "es" : {
@@ -56929,6 +57525,155 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ସିଗନାଲ୍ ନାହିଁ"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "comment" : "Closes the notice about RetroGuide Pro",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora não"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ora"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet nu"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inte nu"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie teraz"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teď ne"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はしない"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以后再说"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稍後再說"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी नहीं"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এখন নয়"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आत्ता नाही"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இப்போது வேண்டாம்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఇప్పుడు కాదు"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હમણાં નહીં"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಈಗ ಬೇಡ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇപ്പോൾ വേണ്ട"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਣੇ ਨਹੀਂ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏବେ ନୁହେଁ"
           }
         }
       }
@@ -77695,6 +78440,154 @@
         }
       }
     },
+    "RetroGuide.TV turns your Plex or Jellyfin library into live TV channels with a program guide." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV convierte tu biblioteca de Plex o Jellyfin en canales de TV en vivo con guía de programación."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O RetroGuide.TV transforma sua biblioteca do Plex ou Jellyfin em canais de TV ao vivo com guia de programação."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV transforme votre bibliothèque Plex ou Jellyfin en chaînes de télé en direct avec un guide des programmes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV trasforma la tua libreria Plex o Jellyfin in canali TV in diretta con una guida ai programmi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV verwandelt deine Plex- oder Jellyfin-Bibliothek in Live-TV-Kanäle mit TV-Programm."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV maakt van je Plex- of Jellyfin-bibliotheek live-tv-zenders met een tv-gids."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV gör ditt Plex- eller Jellyfin-bibliotek till direktsända tv-kanaler med programguide."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV zamienia twoją bibliotekę Plex lub Jellyfin w kanały telewizyjne na żywo z przewodnikiem po programach."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV promění tvou knihovnu Plex nebo Jellyfin v živé TV kanály s TV programem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV превращает вашу медиатеку Plex или Jellyfin в телеканалы с телегидом."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TVは、PlexまたはJellyfinのライブラリを番組表付きのライブテレビチャンネルに変えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV는 Plex 또는 Jellyfin 라이브러리를 편성표가 있는 실시간 TV 채널로 바꿔 줍니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV 将你的 Plex 或 Jellyfin 媒体库变成带节目表的直播电视频道。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV 將你的 Plex 或 Jellyfin 媒體庫變成附節目表的直播電視頻道。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV आपकी Plex या Jellyfin लाइब्रेरी को प्रोग्राम गाइड वाले लाइव टीवी चैनलों में बदल देता है।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV আপনার Plex বা Jellyfin লাইব্রেরিকে অনুষ্ঠান গাইডসহ লাইভ টিভি চ্যানেলে বদলে দেয়।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV तुमची Plex किंवा Jellyfin लायब्ररी कार्यक्रम गाइडसह लाइव्ह टीव्ही चॅनेलमध्ये बदलते."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV உங்கள் Plex அல்லது Jellyfin லைப்ரரியை நிகழ்ச்சி வழிகாட்டியுடன் கூடிய நேரலை டிவி சேனல்களாக மாற்றுகிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV మీ Plex లేదా Jellyfin లైబ్రరీని ప్రోగ్రామ్ గైడ్‌తో లైవ్ TV ఛానెల్‌లుగా మారుస్తుంది."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV તમારી Plex કે Jellyfin લાઇબ્રેરીને પ્રોગ્રામ ગાઇડ સાથેની લાઇવ ટીવી ચેનલોમાં ફેરવે છે."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV ನಿಮ್ಮ Plex ಅಥವಾ Jellyfin ಲೈಬ್ರರಿಯನ್ನು ಕಾರ್ಯಕ್ರಮ ಗೈಡ್ ಇರುವ ಲೈವ್ ಟಿವಿ ಚಾನಲ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸುತ್ತದೆ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV നിങ്ങളുടെ Plex അല്ലെങ്കിൽ Jellyfin ലൈബ്രറിയെ പ്രോഗ്രാം ഗൈഡുള്ള ലൈവ് ടിവി ചാനലുകളാക്കി മാറ്റുന്നു."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV ਤੁਹਾਡੀ Plex ਜਾਂ Jellyfin ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਪ੍ਰੋਗਰਾਮ ਗਾਈਡ ਵਾਲੇ ਲਾਈਵ TV ਚੈਨਲਾਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RetroGuide.TV ଆପଣଙ୍କ Plex ବା Jellyfin ଲାଇବ୍ରେରୀକୁ ପ୍ରୋଗ୍ରାମ ଗାଇଡ୍ ସହ ଲାଇଭ୍ TV ଚ୍ୟାନେଲରେ ପରିଣତ କରେ।"
+          }
+        }
+      }
+    },
     "Retrying automatically…" : {
       "localizations" : {
         "es" : {
@@ -82015,6 +82908,155 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ସୁରକ୍ଷା"
+          }
+        }
+      }
+    },
+    "See Pro" : {
+      "comment" : "Opens the RetroGuide Pro page",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir Pro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ansehen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk Pro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa Pro"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz Pro"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit Pro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробнее о Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro 보기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看 Pro"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看 Pro"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro देखें"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro দেখুন"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro पाहा"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro-வைப் பார்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro చూడండి"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro જુઓ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ನೋಡಿ"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro കാണുക"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ਦੇਖੋ"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ଦେଖନ୍ତୁ"
           }
         }
       }

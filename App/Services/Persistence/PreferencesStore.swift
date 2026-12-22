@@ -49,6 +49,7 @@ struct PreferencesStore {
         static let sharedLibraries = "sharedLibrarySelections.v1"
         static let libraryChannelFilters = "libraryChannelFilters.v1"
         static let sharedReminders = "sharedProgramReminders.v1"
+        static let holidayPriceAnnounced = "holidayPriceAnnounced.2026"
     }
 
     let defaults: UserDefaults
@@ -83,6 +84,12 @@ struct PreferencesStore {
     var lastChannelID: String? {
         get { defaults.string(forKey: Key.lastChannelID) ?? preferences.lastChannelID }
         nonmutating set { defaults.set(newValue, forKey: Key.lastChannelID) }
+    }
+
+    /// The guide has mentioned the holiday price on this device. Signing out keeps it: once is once.
+    var holidayPriceAnnounced: Bool {
+        get { defaults.bool(forKey: Key.holidayPriceAnnounced) }
+        nonmutating set { defaults.set(newValue, forKey: Key.holidayPriceAnnounced) }
     }
 
     var viewing: ViewingPreferences {

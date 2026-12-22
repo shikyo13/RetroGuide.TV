@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The format is based on
 - The upgrade page opened by removing a title describes removing titles.
 - When library filters leave nothing to watch, the screen says to check the
   filters and not that the server isn’t connected.
+- The price on the upgrade button matches the rest of the button.
 - Plex libraries load sooner when a backup connection is slow to respond.
 - Apple Player can start longer movies when the server sends a large playlist.
 - On tvOS 27 and later, the built-in player keeps audio playing when AirPlay
@@ -25,6 +26,8 @@ All notable changes to this project are documented here. The format is based on
 ### Added
 
 - The setup screen shows a sample guide.
+- The guide, Settings and the upgrade page mention RetroGuide Pro’s holiday
+  price through December 31.
 - Filter each library in Settings → Servers → Libraries. Custom channels keep
   access to the full library. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
   for [contributing library filters](https://github.com/shikyo13/RetroGuide.TV/pull/4).

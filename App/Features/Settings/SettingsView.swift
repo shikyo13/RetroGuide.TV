@@ -30,7 +30,8 @@ struct SettingsView: View {
                             SettingsRowLabel(
                                 title: app.pro.isPro ? Self.proName : String(localized: "Upgrade to Pro"),
                                 systemImage: "star.circle",
-                                value: proSummary
+                                value: proSummary,
+                                shortValue: app.pro.holidayPrice
                             )
                         }
                         #if os(tvOS)
@@ -130,7 +131,8 @@ struct SettingsView: View {
 
     private var proSummary: String {
         if app.pro.isPro { return String(localized: "Active", comment: "Settings row value: the RetroGuide Pro purchase is in effect") }
-        return app.pro.product?.displayPrice ?? ProLockedRow.badge
+        if let price = app.pro.holidayPrice { return String(localized: "\(price) holiday price") }
+        return app.pro.displayPrice ?? ProLockedRow.badge
     }
 
     /// "107 channels · Favorites 4".

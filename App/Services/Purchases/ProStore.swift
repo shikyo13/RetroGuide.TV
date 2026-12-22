@@ -36,6 +36,11 @@ final class ProStore {
     @ObservationIgnored private var updatesTask: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: AppIdentity.bundleIdentifier, category: "Pro")
 
+    /// The price as the App Store writes it for the viewer's country.
+    var displayPrice: String? {
+        DebugLaunchOptions.price ?? product?.displayPrice
+    }
+
     var access: ProAccess {
         ProAccess(isPro: isPro)
     }

@@ -7,6 +7,8 @@ import SwiftUI
 /// - `RETROGUIDE_DEV_SEARCH`: text to search for when Search opens.
 /// - `RETROGUIDE_DEV_ORIENTATION`: `landscape` or `portrait` to start that way (iPhone).
 /// - `RETROGUIDE_DEV_PRO`: `1` to act as if RetroGuide Pro were purchased.
+/// - `RETROGUIDE_DEV_PRICE`: the price to show for Pro where the App Store has
+///   none to give (the simulator).
 /// - `RETROGUIDE_DEV_SETTINGS_PAGE`: `theme` or `pro` to open that page when
 ///   Settings opens (with `RETROGUIDE_DEV_OVERLAY=settings`).
 /// - `RETROGUIDE_DEV_BANNER_SECONDS`: how long the info banner stays up after
@@ -52,6 +54,7 @@ enum DebugLaunchOptions {
         static let search = "RETROGUIDE_DEV_SEARCH"
         static let orientation = "RETROGUIDE_DEV_ORIENTATION"
         static let pro = "RETROGUIDE_DEV_PRO"
+        static let price = "RETROGUIDE_DEV_PRICE"
         static let autoTune = "RETROGUIDE_DEV_AUTOTUNE"
         static let settingsPage = "RETROGUIDE_DEV_SETTINGS_PAGE"
         static let bannerSeconds = "RETROGUIDE_DEV_BANNER_SECONDS"
@@ -115,6 +118,10 @@ enum DebugLaunchOptions {
 
     static var forcesPro: Bool {
         value(for: Variable.pro) == enabled
+    }
+
+    static var price: String? {
+        value(for: Variable.price)
     }
 
     static var attributionURL: String? {

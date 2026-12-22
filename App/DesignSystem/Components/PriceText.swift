@@ -15,13 +15,19 @@ struct PriceText: View {
         if parts.count == 2 {
             HStack(spacing: DesignTokens.Spacing.xs) {
                 fragment(parts[0])
-                Text(verbatim: price)
-                    .font(Self.latinDigitsFont)
+                Self.amount(price, size: Typography.Size.body)
                 fragment(parts[1])
             }
         } else {
             Text(verbatim: format(price))
         }
+    }
+
+    /// The same for a sentence that can run over several lines, in the font size it's shown at.
+    static func sentence(price: String, size: CGFloat, format: (String) -> String) -> Text {
+        let parts = format(marker).components(separatedBy: marker)
+        guard parts.count == 2, needsLatinDigitsFont else { return Text(verbatim: format(price)) }
+        return Text("\(Text(verbatim: parts[0]))\(amount(price, size: size))\(Text(verbatim: parts[1]))")
     }
 
     @ViewBuilder
@@ -30,13 +36,19 @@ struct PriceText: View {
         if !trimmed.isEmpty { Text(verbatim: trimmed) }
     }
 
-    /// App languages whose system font draws Latin digits in the script's own
-    /// style (Odia's "9" looks like its "2"). The price uses a Latin font there;
-    /// elsewhere it keeps the surrounding font (nil).
-    private static let latinDigitsFont: Font? = {
+    /// The price in a Latin font where the app's language needs one; elsewhere
+    /// it keeps the surrounding font.
+    private static func amount(_ price: String, size: CGFloat) -> Text {
+        let amount = Text(verbatim: price)
+        guard needsLatinDigitsFont else { return amount }
+        return amount.font(.custom(Typography.LatinDigits.fontName, fixedSize: size))
+    }
+
+    /// True in app languages whose system font draws Latin digits in the
+    /// script's own style (Odia's "9" looks like its "2").
+    private static let needsLatinDigitsFont: Bool = {
         let shown = Bundle.main.preferredLocalizations.first ?? ""
-        guard Typography.LatinDigits.languages.contains(shown) else { return nil }
-        return .custom(Typography.LatinDigits.fontName, size: Typography.Size.body)
+        return Typography.LatinDigits.languages.contains(shown)
     }()
     /// Unlikely in any translation; stands in for the price.
     private static let marker = "\u{E000}"

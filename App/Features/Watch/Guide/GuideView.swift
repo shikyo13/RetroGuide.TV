@@ -41,7 +41,9 @@ struct GuideView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        guide.modifier(GuideChannelControls())
+        guide
+            .modifier(GuideChannelControls())
+            .holidayPriceAnnouncement(isGuideEmpty: channels.isEmpty)
     }
 
     @ViewBuilder

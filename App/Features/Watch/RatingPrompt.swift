@@ -29,7 +29,8 @@ private struct RatingPrompt: ViewModifier {
     }
 
     private func returnedToGuide() {
-        guard scenePhase == .active, !app.parentalControls.policy.isEnabled else { return }
+        // The holiday price notice has this return to the guide to itself.
+        guard scenePhase == .active, !app.parentalControls.policy.isEnabled, app.holidayPriceToAnnounce == nil else { return }
         let blockedByAd = ads.isPresentingInterstitial || (app.pro.access.showsAds && ads.isInterstitialDue)
         switch prompter.decisionOnGuideReturn(isPlaying: tuner.signal == .live, blockedByAd: blockedByAd) {
         case .skip:

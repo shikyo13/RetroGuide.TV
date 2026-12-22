@@ -110,10 +110,23 @@ struct SettingsRowLabel: View {
     let title: String
     let systemImage: String
     let value: String?
+    /// Shown in place of `value` where that doesn't fit beside the title on one line.
+    var shortValue: String?
     var accessory: String? = "chevron.right"
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
+        if let shortValue {
+            ViewThatFits(in: .horizontal) {
+                row(value: value)
+                row(value: shortValue)
+            }
+        } else {
+            row(value: value)
+        }
+    }
+
+    private func row(value: String?) -> some View {
         HStack(spacing: DesignTokens.Spacing.md) {
             Image(systemName: systemImage)
                 .font(Typography.body)
