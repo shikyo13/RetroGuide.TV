@@ -57,7 +57,10 @@ extension AppModel {
             servers.setSelectedLibraries(ids, serverID: current.id)
             store.sharedLibraries[Self.sharedServerKey(current)] = ids
             recordSettingsChange()
-            if !isManagingStartup { Task { [weak self] in await self?.refreshLibrary() } }
+        }
+        // Saving the same libraries still loads them again, for what's new on the server.
+        if update != .conflict, !isManagingStartup {
+            Task { [weak self] in await self?.refreshLibrary() }
         }
         return update
     }
