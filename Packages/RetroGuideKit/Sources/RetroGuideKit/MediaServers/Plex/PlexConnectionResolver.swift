@@ -29,26 +29,29 @@ public struct PlexConnectionResolver: Sendable {
 
     /// The best reachable address and whether it is on the local network.
     ///
-    /// With `triesAgain`, a server that doesn't answer is given a second, longer
-    /// try at every address: for connecting while someone waits, where giving up
-    /// ends setup. Background checks leave it off, since they run again anyway.
+    /// With `patiently`, a slow server gets longer to answer: for connecting while
+    /// someone waits, where giving up ends setup. Background checks leave it off,
+    /// since they run again anyway.
     public func resolveConnection(
         _ server: PlexServerCandidate,
         settings: ServerConnectionSettings = .automatic,
         isVPNActive: Bool = false,
-        triesAgain: Bool = false
+        patiently: Bool = false
     ) async throws -> (url: URL, isLocal: Bool) {
         let groups = Self.probeGroups(server, settings: settings, isVPNActive: isVPNActive)
         guard !groups.isEmpty else { throw HTTPError.secureConnectionRequired }
+        if patiently {
+            let probe = PlexPatientProbe { connection, timeout in
+                await identityProbe(timeout: timeout).isServer(server.id, at: connection.url)
+            }
+            guard let best = await probe.bestConnection(in: groups) else {
+                throw PlexConnectionError.unreachable(serverName: server.name)
+            }
+            return (best.url, best.isLocal)
+        }
         for group in groups {
             try Task.checkCancellation()
-            if let best = await bestConnection(in: group, serverID: server.id, timeout: PlexAPI.Defaults.probeTimeout) {
-                return (best.url, best.isLocal)
-            }
-        }
-        if triesAgain {
-            try await Task.sleep(for: PlexAPI.Defaults.secondTryDelay)
-            if let best = await bestConnection(in: groups.flatMap(\.self), serverID: server.id, timeout: PlexAPI.Defaults.patientProbeTimeout) {
+            if let best = await bestConnection(in: group, serverID: server.id) {
                 return (best.url, best.isLocal)
             }
         }
@@ -106,31 +109,49 @@ public struct PlexConnectionResolver: Sendable {
     /// Records replies in arrival order. A verified address wins as soon as
     /// none of the outstanding probes could produce a better connection.
     struct ProbeRound {
-        private var pendingByRank: [Int: Int]
-        private var best: PlexConnectionCandidate?
+        private let groups: [[PlexConnectionCandidate]]
+        private var pendingByRank: [Int: Int] = [:]
+        private(set) var best: PlexConnectionCandidate?
+        /// Every probe has replied.
+        var isFinished: Bool { pendingByRank.values.allSatisfy { $0 <= 0 } }
 
         init(_ connections: [PlexConnectionCandidate]) {
-            pendingByRank = Dictionary(grouping: connections, by: \.preferenceRank).mapValues(\.count)
+            self.init(groups: [connections])
+        }
+
+        /// Any address in an earlier group is better than those in later ones.
+        init(groups: [[PlexConnectionCandidate]]) {
+            self.groups = groups
+            for connection in groups.flatMap(\.self) { pendingByRank[rank(of: connection), default: 0] += 1 }
+        }
+
+        private func rank(of connection: PlexConnectionCandidate) -> Int {
+            let group = groups.firstIndex { $0.contains(connection) } ?? groups.count
+            return group * PlexConnectionCandidate.preferenceRanks + connection.preferenceRank
         }
 
         mutating func record(_ connection: PlexConnectionCandidate, verified: Bool) -> PlexConnectionCandidate? {
-            let rank = connection.preferenceRank
+            let rank = rank(of: connection)
             pendingByRank[rank, default: 0] -= 1
-            if verified, rank < (best?.preferenceRank ?? .max) { best = connection }
+            if verified, rank < (best.map(rank(of:)) ?? .max) { best = connection }
             guard let best else { return nil }
+            let bestRank = self.rank(of: best)
             let canImprove = pendingByRank.contains { rank, count in
-                count > 0 && rank < best.preferenceRank
+                count > 0 && rank < bestRank
             }
             return canImprove ? nil : best
         }
     }
 
+    private func identityProbe(timeout: TimeInterval) -> PlexIdentityProbe {
+        PlexIdentityProbe(identity: identity, http: HTTPClient(session: session), timeout: timeout)
+    }
+
     private func bestConnection(
         in connections: [PlexConnectionCandidate],
-        serverID: String,
-        timeout: TimeInterval
+        serverID: String
     ) async -> PlexConnectionCandidate? {
-        let probe = PlexIdentityProbe(identity: identity, http: HTTPClient(session: session), timeout: timeout)
+        let probe = identityProbe(timeout: PlexAPI.Defaults.probeTimeout)
         return await withTaskGroup(of: (PlexConnectionCandidate, Bool).self) { group in
             var round = ProbeRound(connections)
             for connection in connections {

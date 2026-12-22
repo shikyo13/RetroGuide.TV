@@ -358,7 +358,7 @@ final class OnboardingModel {
 
     private func connect(to server: PlexServerCandidate) async {
         do {
-            let connection = try await resolver.resolveConnection(server, isVPNActive: VPNStatus.isActive, triesAgain: true)
+            let connection = try await resolver.resolveConnection(server, isVPNActive: VPNStatus.isActive, patiently: true)
             let baseURL = connection.url
             let account = ServerAccount(
                 id: server.id,

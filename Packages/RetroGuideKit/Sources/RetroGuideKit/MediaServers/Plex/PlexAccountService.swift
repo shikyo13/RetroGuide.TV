@@ -48,6 +48,9 @@ struct PlexConnectionCandidate: Sendable, Hashable {
     let isLocal: Bool
     let isRelay: Bool
 
+    /// How many values ``preferenceRank`` can have.
+    static let preferenceRanks = 3
+
     /// Lower is better: local first, then direct remote, then Plex relay.
     var preferenceRank: Int {
         if isLocal { return 0 }

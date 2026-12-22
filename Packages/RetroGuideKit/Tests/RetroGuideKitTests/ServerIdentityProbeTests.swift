@@ -25,27 +25,27 @@ struct ServerIdentityProbeTests {
     }
 
     /// Resolves a Plex server whose only address is `host`.
-    private func resolve(_ host: String, triesAgain: Bool) async throws -> URL {
+    private func resolve(_ host: String, patiently: Bool) async throws -> URL {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [IdentityProtocol.self]
         let resolver = PlexConnectionResolver(identity: Self.identity, session: URLSession(configuration: configuration))
         let address = PlexConnectionCandidate(url: URL(string: "https://\(host):32400")!, isLocal: false, isRelay: false)
         let server = PlexServerCandidate(id: "server-1", name: "Server", isOwned: true, accessToken: "secret-token", connections: [address])
-        return try await resolver.resolveConnection(server, triesAgain: triesAgain).url
+        return try await resolver.resolveConnection(server, patiently: patiently).url
     }
 
-    @Test("A server slower than the first check connects on the second try")
-    func slowServerConnectsOnSecondTry() async throws {
+    @Test("A server too slow for the quick check still connects for someone who waits")
+    func slowServerConnectsPatiently() async throws {
         IdentityProtocol.log.reset()
-        #expect(try await resolve("slow.example", triesAgain: true).host() == "slow.example")
-        await #expect(throws: PlexConnectionError.self) { try await resolve("slow.example", triesAgain: false) }
+        #expect(try await resolve("slow.example", patiently: true).host() == "slow.example")
+        await #expect(throws: PlexConnectionError.self) { try await resolve("slow.example", patiently: false) }
         #expect(IdentityProtocol.log.sawToken == false)
     }
 
-    @Test("The second try still refuses a different server")
-    func secondTryChecksIdentity() async {
+    @Test("Waiting longer still refuses a different server")
+    func patienceChecksIdentity() async {
         IdentityProtocol.log.reset()
-        await #expect(throws: PlexConnectionError.self) { try await resolve("other.example", triesAgain: true) }
+        await #expect(throws: PlexConnectionError.self) { try await resolve("other.example", patiently: true) }
         #expect(IdentityProtocol.log.sawToken == false)
     }
 }
