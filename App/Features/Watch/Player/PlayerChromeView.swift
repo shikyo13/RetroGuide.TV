@@ -16,6 +16,8 @@ enum PlayerChromeFocus: Hashable {
 struct PlayerChromeView: View {
     private enum Timing {
         static let osdDuration: Duration = .seconds(3)
+        /// iPhone in landscape, where the number stands in for the round buttons.
+        static let shortLayoutOSDDuration: Duration = .seconds(1.4)
         static let bannerDuration: Duration = .seconds(6)
     }
 
@@ -46,7 +48,8 @@ struct PlayerChromeView: View {
             showsNext = false
             isOSDVisible = true
             isBannerVisible = true
-            try? await Task.sleep(for: Timing.osdDuration)
+            try? await Task.sleep(for: isShortLayout ? Timing.shortLayoutOSDDuration : Timing.osdDuration)
+            guard !Task.isCancelled else { return }
             isOSDVisible = false
         }
         .task(id: BannerTrigger(generation: tuner.tuneGeneration, request: bannerRequest)) {
@@ -74,13 +77,11 @@ struct PlayerChromeView: View {
         VStack(spacing: DesignTokens.Spacing.md) {
             #if os(iOS)
             if isBannerVisible {
-                PlayerTouchControls(onCommand: handle) {
-                    if isShortLayout { channelNumber }
-                }
-                .transition(.move(edge: .top).combined(with: .opacity))
+                PlayerTouchControls(areIconsFaded: isShortLayout && isOSDVisible, onCommand: handle)
+                    .transition(.move(edge: .top).combined(with: .opacity))
             }
             #endif
-            if !isNumberBesideControls {
+            if !isShortLayout {
                 HStack {
                     Spacer()
                     channelNumber
@@ -103,15 +104,15 @@ struct PlayerChromeView: View {
                     .allowsHitTesting(false)
             }
         }
+        .frame(maxWidth: .infinity)
+        .overlay(alignment: .topTrailing) {
+            // iPhone in landscape is too short for the number on a row of its
+            // own: it takes the round buttons' place while it shows.
+            if isShortLayout { channelNumber }
+        }
         .padding(PlatformMetric.value(tv: .zero, touch: DesignTokens.Spacing.md))
         .landscapeTopClearance()
         .ignoresSafeArea(.container, edges: isShortLayout ? .bottom : [])
-    }
-
-    /// iPhone in landscape is too short for the number on a row of its own
-    /// between the controls and the banner: it goes beside the controls.
-    private var isNumberBesideControls: Bool {
-        isShortLayout && isBannerVisible
     }
 
     @ViewBuilder
