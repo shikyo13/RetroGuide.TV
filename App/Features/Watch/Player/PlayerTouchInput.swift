@@ -62,8 +62,11 @@ struct PlayerTouchInput: View {
 
 /// On-screen buttons shown with the info banner on iPhone and iPad: Guide is
 /// the one highlighted button; the rest are icons with short captions.
-struct PlayerTouchControls: View {
+struct PlayerTouchControls<Accessory: View>: View {
     let onCommand: (PlayerCommand) -> Void
+    /// Shown in the free space beside the icons. It may hang below the row and
+    /// never changes the row's height.
+    @ViewBuilder let accessory: Accessory
 
     var body: some View {
         HStack(alignment: .top, spacing: DesignTokens.Spacing.sm) {
@@ -79,6 +82,11 @@ struct PlayerTouchControls: View {
             .buttonStyle(.retroPrimary)
             .layoutPriority(1)
             Spacer(minLength: DesignTokens.Spacing.md)
+                .overlay(alignment: .topTrailing) {
+                    accessory
+                        .fixedSize()
+                        .padding(.trailing, DesignTokens.Spacing.md)
+                }
             CaptionedIconButton(String(localized: "Options"), caption: String(localized: "Options"), systemImage: "slider.horizontal.3") {
                 onCommand(.openOptions)
             }

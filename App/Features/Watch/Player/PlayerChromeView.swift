@@ -74,19 +74,19 @@ struct PlayerChromeView: View {
         VStack(spacing: DesignTokens.Spacing.md) {
             #if os(iOS)
             if isBannerVisible {
-                PlayerTouchControls(onCommand: handle)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                PlayerTouchControls(onCommand: handle) {
+                    if isShortLayout { channelNumber }
+                }
+                .transition(.move(edge: .top).combined(with: .opacity))
             }
             #endif
-            HStack {
-                Spacer()
-                if isOSDVisible, let channel = tuner.channel {
-                    ChannelNumberOSD(number: channel.number, callSign: channel.callSign)
-                        .transition(.opacity)
-                        .allowsHitTesting(false)
+            if !isNumberBesideControls {
+                HStack {
+                    Spacer()
+                    channelNumber
                 }
             }
-            Spacer()
+            Spacer(minLength: .zero)
             #if os(iOS)
             // With the program it restarts, not among the controls.
             if isBannerVisible, tuner.program != nil {
@@ -106,6 +106,21 @@ struct PlayerChromeView: View {
         .padding(PlatformMetric.value(tv: .zero, touch: DesignTokens.Spacing.md))
         .landscapeTopClearance()
         .ignoresSafeArea(.container, edges: isShortLayout ? .bottom : [])
+    }
+
+    /// iPhone in landscape is too short for the number on a row of its own
+    /// between the controls and the banner: it goes beside the controls.
+    private var isNumberBesideControls: Bool {
+        isShortLayout && isBannerVisible
+    }
+
+    @ViewBuilder
+    private var channelNumber: some View {
+        if isOSDVisible, let channel = tuner.channel {
+            ChannelNumberOSD(number: channel.number, callSign: channel.callSign)
+                .transition(.opacity)
+                .allowsHitTesting(false)
+        }
     }
 
     #if os(iOS)
