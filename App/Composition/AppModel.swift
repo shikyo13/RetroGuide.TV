@@ -461,6 +461,13 @@ final class AppModel {
         Task { await refreshConnections() }
     }
 
+    /// A policy rebuild can clear the channel while the sleep screen is up.
+    func resumeAfterSleep() {
+        sleepTimer.resumeWatching()
+        tuner.resume()
+        tuneInIfNeeded()
+    }
+
     /// Opens a link to the app: `retroguide://channel?id=…` (the What's On
     /// widget) tunes that channel, now or once the lineup is ready.
     func open(_ url: URL) {

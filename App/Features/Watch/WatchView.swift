@@ -77,8 +77,7 @@ struct WatchView: View {
                 VStack(spacing: DesignTokens.Spacing.md) {
                     Text("Sleep timer finished").font(Typography.title)
                     Button("Resume watching") {
-                        app.sleepTimer.resumeWatching()
-                        tuner.resume()
+                        app.resumeAfterSleep()
                     }.buttonStyle(.retroPrimary)
                 }
                 .panel()
