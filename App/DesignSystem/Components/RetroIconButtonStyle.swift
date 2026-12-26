@@ -19,14 +19,16 @@ private struct RetroIconButtonBody: View {
     @Environment(\.isIconButtonFaded) private var isFaded
 
     var body: some View {
+        let opacity: Double = isFaded ? 0 : 1
         configuration.label
             .labelStyle(.iconOnly)
             .font(Typography.bodyEmphasis)
-            .foregroundStyle(isEnabled ? theme.textPrimary : theme.textSecondary.opacity(DesignTokens.Opacity.muted))
+            .foregroundStyle((isEnabled ? theme.textPrimary : theme.textSecondary.opacity(DesignTokens.Opacity.muted)).opacity(opacity))
             .frame(width: RetroIconButtonStyle.diameter, height: RetroIconButtonStyle.diameter)
-            .background(theme.surface, in: Circle())
-            .opacity(isFaded ? .zero : 1)
-            .contentShape(Circle())
+            .background(theme.surface.opacity(opacity), in: Circle())
+            // With no circle to aim for, taps anywhere in the button frame
+            // must still change the channel instead of hiding the banner.
+            .contentShape(RoundedRectangle(cornerRadius: isFaded ? 0 : RetroIconButtonStyle.diameter / 2))
             .scaleEffect(configuration.isPressed ? DesignTokens.Scale.pressed : 1)
             .animation(DesignTokens.Motion.quickEase, value: configuration.isPressed)
     }
