@@ -59,8 +59,10 @@ public final class NetworkChangeMonitor {
         current.start(queue: queue) { [weak self, weak current] signature in
             Task { @MainActor in
                 guard let self, let current, self.monitor === current else { return }
-                defer { self.lastSignature = signature }
-                guard let previous = self.lastSignature, previous != signature else { return }
+                let previous = self.lastSignature
+                // The callback may synchronously stop and restart monitoring.
+                self.lastSignature = signature
+                guard let previous, previous != signature else { return }
                 onChange()
             }
         }

@@ -91,6 +91,31 @@ struct NetworkChangeMonitorTests {
         #expect(changes == 2)
     }
 
+    @Test("A restart inside a callback establishes its own baseline")
+    func restartsInsideCallback() async throws {
+        let first = FakePathMonitor()
+        let second = FakePathMonitor()
+        var paths = [first, second]
+        let monitor = NetworkChangeMonitor { paths.removeFirst() }
+        var changes = 0
+        monitor.start {
+            monitor.stop()
+            monitor.start { changes += 1 }
+        }
+        first.emit("wifi")
+        await Task.yield()
+        first.emit("cellular")
+        await Task.yield()
+        try #require(second.started)
+        second.emit("wifi")
+        await Task.yield()
+        #expect(changes == 0)
+        second.emit("offline")
+        await Task.yield()
+        #expect(changes == 1)
+        monitor.stop()
+    }
+
     @Test("Repeated start while active reuses the monitor and repeated stop is safe")
     func idempotentStartAndStop() {
         var created: [FakePathMonitor] = []
