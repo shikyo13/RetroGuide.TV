@@ -80,6 +80,7 @@ protocol PlaybackEngine: AnyObject {
 
 extension PlaybackEngine {
     var position: TimeInterval? { nil }
+
     /// Engines that leave HDR handling to the system ignore this.
     func setPrefersHDROutput(_ prefersHDROutput: Bool) {}
 
