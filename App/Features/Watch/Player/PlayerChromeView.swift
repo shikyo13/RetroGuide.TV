@@ -16,8 +16,8 @@ enum PlayerChromeFocus: Hashable {
 struct PlayerChromeView: View {
     private enum Timing {
         static let osdDuration: Duration = .seconds(3)
-        /// iPhone in landscape, where the number stands in for the round buttons.
-        static let shortLayoutOSDDuration: Duration = .seconds(1.4)
+        /// On a landscape touch screen, the number stands in for the round buttons.
+        static let landscapeOSDDuration: Duration = .seconds(1.4)
         static let bannerDuration: Duration = .seconds(6)
     }
 
@@ -38,9 +38,20 @@ struct PlayerChromeView: View {
     @Environment(\.isShortLayout) private var isShortLayout
 
     var body: some View {
+        #if os(iOS)
+        // A landscape iPad still has a regular vertical size class.
+        GeometryReader { geometry in
+            chrome(usesCorner: isShortLayout || geometry.size.width > geometry.size.height)
+        }
+        #else
+        chrome(usesCorner: false)
+        #endif
+    }
+
+    private func chrome(usesCorner: Bool) -> some View {
         ZStack {
             input
-            overlays
+            overlays(usesCorner: usesCorner)
         }
         .animation(DesignTokens.Motion.standardEase, value: isBannerVisible)
         .animation(DesignTokens.Motion.quickEase, value: isOSDVisible)
@@ -48,7 +59,7 @@ struct PlayerChromeView: View {
             showsNext = false
             isOSDVisible = true
             isBannerVisible = true
-            try? await Task.sleep(for: isShortLayout ? Timing.shortLayoutOSDDuration : Timing.osdDuration)
+            try? await Task.sleep(for: usesCorner ? Timing.landscapeOSDDuration : Timing.osdDuration)
             guard !Task.isCancelled else { return }
             isOSDVisible = false
         }
@@ -73,15 +84,15 @@ struct PlayerChromeView: View {
         #endif
     }
 
-    private var overlays: some View {
+    private func overlays(usesCorner: Bool) -> some View {
         VStack(spacing: DesignTokens.Spacing.md) {
             #if os(iOS)
             if isBannerVisible {
-                PlayerTouchControls(areIconsFaded: isShortLayout && isOSDVisible, onCommand: handle)
+                PlayerTouchControls(areIconsFaded: usesCorner && isOSDVisible, onCommand: handle)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
             #endif
-            if !isShortLayout {
+            if !usesCorner {
                 HStack {
                     Spacer()
                     channelNumber
@@ -106,9 +117,9 @@ struct PlayerChromeView: View {
         }
         .frame(maxWidth: .infinity)
         .overlay(alignment: .topTrailing) {
-            // iPhone in landscape is too short for the number on a row of its
-            // own: it takes the round buttons' place while it shows.
-            if isShortLayout { channelNumber }
+            // In landscape, the number takes the round buttons
+            // area without moving the banner or the hit targets.
+            if usesCorner { channelNumber }
         }
         .padding(PlatformMetric.value(tv: .zero, touch: DesignTokens.Spacing.md))
         .landscapeTopClearance()

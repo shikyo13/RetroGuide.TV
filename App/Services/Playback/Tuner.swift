@@ -284,11 +284,12 @@ final class Tuner {
     /// Swaps the playback engine (from Settings) and rejoins the current channel.
     func useEngine(_ kind: PlaybackEngineKind) {
         guard kind != engine.kind else { return }
+        let wasActive = signal != .off
         suspend()
         engine = PlaybackEngineFactory.make(kind)
         attach(engine)
         setVideoFormat(nil)
-        resume()
+        if wasActive { resume() }
     }
 
     private func attach(_ engine: any PlaybackEngine) {
@@ -496,6 +497,12 @@ final class Tuner {
     /// The viewer's choices where they made any, otherwise the server's.
     private func resolvedSelection(for program: ScheduledProgram, tracks: ItemTracks) -> TrackSelection {
         trackRules.selection(for: program.item, tracks: tracks)
+    }
+
+    /// A settings change can finish after the viewer pauses or the sleep timer expires.
+    func retuneIfActive() {
+        guard signal != .off, let channel else { return }
+        tune(to: channel, isAutomatic: true)
     }
 
     // MARK: - Remote actions

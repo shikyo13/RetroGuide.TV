@@ -461,6 +461,13 @@ final class AppModel {
         Task { await refreshConnections() }
     }
 
+    /// A policy rebuild can clear the channel while the sleep screen is up.
+    func resumeAfterSleep() {
+        sleepTimer.resumeWatching()
+        tuner.resume()
+        tuneInIfNeeded()
+    }
+
     /// Opens a link to the app: `retroguide://channel?id=…` (the What's On
     /// widget) tunes that channel, now or once the lineup is ready.
     func open(_ url: URL) {
@@ -614,9 +621,7 @@ final class AppModel {
         if qualityChanged {
             await rebuildIndexAndLineup()
         }
-        if let channel = tuner.channel {
-            tuner.tune(to: channel, isAutomatic: true)
-        }
+        tuner.retuneIfActive()
     }
 
     /// Changes how a server is connected to and re-tunes onto the new address.
@@ -625,9 +630,7 @@ final class AppModel {
         await servers.setConnection(connection, serverID: serverID)
         refreshError = offlineServersMessage
         await rebuildIndexAndLineup()
-        if let channel = tuner.channel {
-            tuner.tune(to: channel, isAutomatic: true)
-        }
+        tuner.retuneIfActive()
     }
 
     func setJellyfinAddresses(home: String, away: String, allowsUnencrypted: Bool, serverID: String) async -> ServerLibrary.JellyfinAddressesResult {
@@ -636,9 +639,7 @@ final class AppModel {
         guard result.saved else { return result }
         refreshError = offlineServersMessage
         await rebuildIndexAndLineup()
-        if let channel = tuner.channel {
-            tuner.tune(to: channel, isAutomatic: true)
-        }
+        tuner.retuneIfActive()
         return result
     }
 
@@ -1063,7 +1064,7 @@ final class AppModel {
 
     /// Tunes to the last watched channel (or the first one) if none is on.
     private func tuneInIfNeeded() {
-        guard tuner.channel == nil else { return }
+        guard tuner.channel == nil, !sleepTimer.didExpire else { return }
         let channels = visibleChannels
         if let lastChannel = tuner.channel(withID: store.lastChannelID) {
             tuner.tune(to: lastChannel, isAutomatic: true)
@@ -1121,9 +1122,7 @@ final class AppModel {
         if old.scheduleGrid != preferences.scheduleGrid {
             Task {
                 await rebuildLineup()
-                if !tuner.isWatchingFromBeginning, let channel = tuner.channel {
-                    tuner.tune(to: channel, isAutomatic: true)
-                }
+                if !tuner.isWatchingFromBeginning { tuner.retuneIfActive() }
             }
         }
     }
