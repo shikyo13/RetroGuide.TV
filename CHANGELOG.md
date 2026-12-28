@@ -28,6 +28,10 @@ All notable changes to this project are documented here. The format is based on
   filters and not that the server isn’t connected. The picture comes back when
   the filters are cleared.
 - Playback stays off after the sleep timer when a server reconnects.
+- On Apple TV, use the arrows to move a custom channel one slot at a time.
+  The selected channel stays in view as it moves. Thanks to
+  [Jeff Andersen](https://github.com/jeffandersen) for
+  [improving channel reordering](https://github.com/shikyo13/RetroGuide.TV/pull/5).
 - Changing channel on an iPhone held sideways no longer pushes the controls and
   program info off the screen.
 - The price on the upgrade button matches the rest of the button, and is checked
