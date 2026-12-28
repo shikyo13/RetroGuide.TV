@@ -27,8 +27,10 @@ struct ChannelManagerView: View {
     }
 
     var body: some View {
-        SettingsPage(title: String(localized: "Channels"), onExit: remoteExit) {
-            channelBrowser
+        ScrollViewReader { scroll in
+            SettingsPage(title: String(localized: "Channels"), onExit: remoteExit) {
+                channelBrowser(scroll)
+            }
         }
         .task(id: shouldRefreshOrder) {
             guard shouldRefreshOrder else { return }
@@ -80,7 +82,7 @@ struct ChannelManagerView: View {
         #endif
     }
 
-    private var channelBrowser: some View {
+    private func channelBrowser(_ scroll: ScrollViewProxy) -> some View {
         let channels = matching
         let canEditOrder = app.customization.customChannels.count > 1 && !app.parentalControls.needsAuthorization
         return Group {
@@ -104,7 +106,7 @@ struct ChannelManagerView: View {
                         }
                     } content: {
                         if let draft {
-                            orderRows(draft)
+                            orderRows(draft, scroll: scroll)
                         } else {
                             channelRows(group)
                         }
@@ -189,7 +191,7 @@ struct ChannelManagerView: View {
     }
     #endif
 
-    private func orderRows(_ draft: CustomChannelOrderDraft) -> some View {
+    private func orderRows(_ draft: CustomChannelOrderDraft, scroll: ScrollViewProxy) -> some View {
         let definitions = draft.preview(in: app.customization)
         let hasOrderChange = draft.change(in: app.customization) != nil
         let resolved = Dictionary(app.lineup.filter { $0.definition.source == .custom }.map { ($0.id, $0) },
@@ -219,6 +221,15 @@ struct ChannelManagerView: View {
                     }
                 )
                 ChannelListRow(definition: definition, channel: resolved[definition.id], reorder: actions)
+                    #if os(tvOS)
+                    .id(definition.id)
+                    .onChange(of: index) {
+                        // Moving the row keeps the same arrow focused, so tvOS
+                        // doesn't scroll it back into view on its own.
+                        guard case let .move(id, _) = orderFocus, id == definition.id else { return }
+                        scroll.scrollTo(id)
+                    }
+                    #endif
             }
             #if os(tvOS)
             // Keep the handles available to the focus engine even when the
@@ -248,6 +259,7 @@ struct ChannelManagerView: View {
     private func closeOrder() {
         #if os(tvOS)
         hasEnteredOrderRows = false
+        orderFocus = .button
         #endif
         movingChannelID = nil
         orderDraft = nil
