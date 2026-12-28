@@ -83061,6 +83061,155 @@
         }
       }
     },
+    "Select a channel’s handle to move it." : {
+      "comment" : "Apple TV instruction for opening the move controls while editing custom channel order.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona el control de un canal para moverlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione a alça de um canal para movê-lo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez la poignée d’une chaîne pour la déplacer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona la maniglia di un canale per spostarlo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle den Griff eines Senders aus, um ihn zu verschieben."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecteer de greep van een zender om die te verplaatsen."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj kanalens handtag för att flytta den."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz uchwyt kanału, aby go przesunąć."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte úchyt kanálu, který chcete přesunout."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите значок перемещения канала, чтобы изменить его положение."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャンネルのハンドルを選択して移動します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "채널을 이동하려면 해당 채널의 핸들을 선택하세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择频道的移动手柄即可移动频道。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取頻道的移動把手即可移動頻道。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी चैनल को खिसकाने के लिए उसका हैंडल चुनें।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চ্যানেল সরাতে তার হ্যান্ডেল নির্বাচন করুন।"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चॅनेल हलवण्यासाठी त्याचे हँडल निवडा."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேனலை நகர்த்த அதன் கைப்பிடியைத் தேர்வுசெய்யுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఛానల్‌ను తరలించడానికి దాని హ్యాండిల్‌ని ఎంచుకోండి."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ચૅનલ ખસેડવા માટે તેનું હૅન્ડલ પસંદ કરો."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಚಾನೆಲ್‌ ಅನ್ನು ಸರಿಸಲು ಅದರ ಹಿಡಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ചാനൽ നീക്കാൻ അതിന്റെ ഹാൻഡിൽ തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੈਨਲ ਨੂੰ ਹਿਲਾਉਣ ਲਈ ਉਸ ਦਾ ਹੈਂਡਲ ਚੁਣੋ।"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଚ୍ୟାନେଲ ସ୍ଥାନାନ୍ତର କରିବାକୁ ତାହାର ହ୍ୟାଣ୍ଡଲ୍ ବାଛନ୍ତୁ।"
+          }
+        }
+      }
+    },
     "Selected" : {
       "localizations" : {
         "es" : {

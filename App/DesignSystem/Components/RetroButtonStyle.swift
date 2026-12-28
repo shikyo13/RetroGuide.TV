@@ -12,9 +12,10 @@ struct RetroButtonStyle: ButtonStyle {
 
     var prominence: Prominence = .secondary
     var scaleAnchor: UnitPoint = .center
+    var expandsOnFocus = true
 
     func makeBody(configuration: Configuration) -> some View {
-        RetroButtonBody(configuration: configuration, prominence: prominence, scaleAnchor: scaleAnchor)
+        RetroButtonBody(configuration: configuration, prominence: prominence, scaleAnchor: scaleAnchor, expandsOnFocus: expandsOnFocus)
     }
 }
 
@@ -22,6 +23,7 @@ private struct RetroButtonBody: View {
     let configuration: ButtonStyleConfiguration
     let prominence: RetroButtonStyle.Prominence
     let scaleAnchor: UnitPoint
+    let expandsOnFocus: Bool
 
     @Environment(\.isFocused) private var isFocused
     @Environment(\.isEnabled) private var isEnabled
@@ -62,7 +64,7 @@ private struct RetroButtonBody: View {
 
     private var scale: CGFloat {
         if configuration.isPressed { return DesignTokens.Scale.pressed }
-        return isFocused ? DesignTokens.Scale.focused : 1
+        return isFocused && expandsOnFocus ? DesignTokens.Scale.focused : 1
     }
 }
 

@@ -16,7 +16,11 @@ struct ChannelManagerView: View {
     @State private var filter = Filter.all
     @State private var orderDraft: CustomChannelOrderDraft?
     @State private var confirmsDiscard = false
+    @State private var movingChannelID: String?
     @FocusState private var orderFocus: ChannelOrderFocus?
+    #if os(tvOS)
+    @State private var hasEnteredOrderRows = false
+    #endif
 
     private var shouldRefreshOrder: Bool {
         scenePhase == .active && app.settingsSync.canWatchChannelOrder
@@ -30,6 +34,19 @@ struct ChannelManagerView: View {
             guard shouldRefreshOrder else { return }
             await app.settingsSync.watchChannelOrder()
         }
+        #if os(tvOS)
+        .onChange(of: orderFocus) { previous, focus in
+            guard orderDraft != nil else { return }
+            switch focus {
+            case .handle:
+                hasEnteredOrderRows = true
+            case .favorite, .visibility:
+                if previous == .button { focusFirstOrderHandle() }
+            default:
+                break
+            }
+        }
+        #endif
         #if os(iOS)
         .navigationBarBackButtonHidden(orderDraft != nil)
         .toolbar {
@@ -41,14 +58,23 @@ struct ChannelManagerView: View {
         }
         #endif
         .confirmationDialog("Discard order changes?", isPresented: $confirmsDiscard) {
-            Button("Discard Changes", role: .destructive) { orderDraft = nil }
+            Button("Discard Changes", role: .destructive, action: closeOrder)
             Button("Keep Editing", role: .cancel) {}
         }
     }
 
     private var remoteExit: (() -> Void)? {
         #if os(tvOS)
-        { if orderDraft == nil { dismiss() } else { cancelOrder() } }
+        {
+            if let movingChannelID {
+                self.movingChannelID = nil
+                orderFocus = .handle(movingChannelID)
+            } else if orderDraft == nil {
+                dismiss()
+            } else {
+                cancelOrder()
+            }
+        }
         #else
         nil
         #endif
@@ -58,11 +84,7 @@ struct ChannelManagerView: View {
         let channels = matching
         let canEditOrder = app.customization.customChannels.count > 1 && !app.parentalControls.needsAuthorization
         return Group {
-            TextField("Find a channel", text: $query)
-                .font(Typography.settingsBody)
-                .padding(.horizontal, DesignTokens.Spacing.md)
-                .frame(minHeight: DesignTokens.Control.minimumHeight)
-                .background(theme.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.medium))
+            channelSearch
             filters
             ForEach(ChannelSource.allCases, id: \.self) { source in
                 let group = channels.filter { $0.definition.source == source }
@@ -70,35 +92,21 @@ struct ChannelManagerView: View {
                 if !group.isEmpty || draft != nil || (source == .custom && canEditOrder) {
                     SettingsSection(source.displayName) {
                         if source == .custom && (canEditOrder || draft != nil) {
-                            Button(draft == nil ? String(localized: "Edit Order") : String(localized: "Save Order")) {
-                                if let draft {
-                                    if app.saveCustomChannelOrder(draft) { orderDraft = nil }
-                                } else {
-                                    orderDraft = CustomChannelOrderDraft()
-                                }
+                            if isEditingOrderOnTV && draft?.change(in: app.customization) == nil {
+                                // Reserve the header space without creating a
+                                // focus destination above an untouched draft.
+                                orderButton(draft)
+                                    .hidden()
+                                    .accessibilityHidden(true)
+                            } else {
+                                orderButton(draft)
                             }
-                            .buttonStyle(RetroButtonStyle(
-                                prominence: draft == nil ? .secondary : .primary,
-                                scaleAnchor: .trailing
-                            ))
-                            .disabled(app.parentalControls.needsAuthorization)
-                            #if os(tvOS)
-                            .focused($orderFocus, equals: .button)
-                            .onMoveCommand(perform: moveFromSaveOrder)
-                            .onKeyPress(.downArrow) {
-                                focusFirstOrderHandle() ? .handled : .ignored
-                            }
-                            #endif
                         }
                     } content: {
                         if let draft {
                             orderRows(draft)
                         } else {
-                            LazyVStack(spacing: DesignTokens.Spacing.sm) {
-                                ForEach(group) { channel in
-                                    ChannelListRow(definition: channel.definition, channel: channel)
-                                }
-                            }
+                            channelRows(group)
                         }
                     }
                 }
@@ -111,40 +119,115 @@ struct ChannelManagerView: View {
         }
     }
 
+    private func channelRows(_ channels: [Channel]) -> some View {
+        let rows = ForEach(channels) { channel in
+            ChannelListRow(definition: channel.definition, channel: channel, isReadOnly: isEditingOrderOnTV)
+        }
+        #if os(tvOS)
+        // Keep row positions stable for remote focus across long lineups.
+        return VStack(spacing: DesignTokens.Spacing.sm) { rows }
+        #else
+        return LazyVStack(spacing: DesignTokens.Spacing.sm) { rows }
+        #endif
+    }
+
+    private var channelSearch: some View {
+        Group {
+            if isEditingOrderOnTV {
+                Text(query.isEmpty ? String(localized: "Find a channel") : query)
+                    .foregroundStyle(theme.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .opacity(DesignTokens.Opacity.muted)
+            } else {
+                TextField("Find a channel", text: $query)
+            }
+        }
+        .font(Typography.settingsBody)
+        .padding(.horizontal, DesignTokens.Spacing.md)
+        .frame(minHeight: DesignTokens.Control.minimumHeight)
+        .background(theme.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.medium))
+    }
+
+    private var isEditingOrderOnTV: Bool {
+        #if os(tvOS)
+        orderDraft != nil && hasEnteredOrderRows
+        #else
+        false
+        #endif
+    }
+
+    private func orderButton(_ draft: CustomChannelOrderDraft?) -> some View {
+        Button(draft == nil ? String(localized: "Edit Order") : String(localized: "Save Order")) {
+            if let draft {
+                if app.saveCustomChannelOrder(draft) { closeOrder() }
+            } else {
+                orderDraft = CustomChannelOrderDraft()
+            }
+        }
+        .buttonStyle(RetroButtonStyle(
+            prominence: draft == nil ? .secondary : .primary,
+            scaleAnchor: .trailing,
+            expandsOnFocus: !PlatformMetric.isTV
+        ))
+        .disabled(app.parentalControls.needsAuthorization)
+        #if os(tvOS)
+        .focused($orderFocus, equals: .button)
+        .onMoveCommand(perform: moveFromOrderButton)
+        .onKeyPress(.downArrow, phases: .down) { _ in
+            guard orderFocus == .button else { return .ignored }
+            return focusFirstOrderHandle() ? .handled : .ignored
+        }
+        #endif
+    }
+
+    #if os(tvOS)
+    private var moveFromOrderButton: ((MoveCommandDirection) -> Void)? {
+        guard orderDraft != nil else { return nil }
+        return { direction in
+            if direction == .down, orderFocus == .button { focusFirstOrderHandle() }
+        }
+    }
+    #endif
+
     private func orderRows(_ draft: CustomChannelOrderDraft) -> some View {
         let definitions = draft.preview(in: app.customization)
+        let hasOrderChange = draft.change(in: app.customization) != nil
         let resolved = Dictionary(app.lineup.filter { $0.definition.source == .custom }.map { ($0.id, $0) },
                                   uniquingKeysWith: { first, _ in first })
         return Group {
             #if os(tvOS)
-            Text("Press Select to pick up a channel, Up or Down to move it, and Select again to drop it.")
+            Text("Select a channel’s handle to move it.")
+                .font(Typography.caption)
                 .secondaryText()
+                .frame(maxWidth: .infinity, alignment: .leading)
             #else
             Text("Drag the handles to reorder channels.")
                 .secondaryText()
             #endif
-            LazyVStack(spacing: DesignTokens.Spacing.sm) {
-                ForEach(Array(definitions.enumerated()), id: \.element.id) { index, definition in
-                    let goToSaveOrder: (() -> Void)? = index == 0 ? { focusSaveOrder() } : nil
-                    let actions = ChannelMoveActions(
-                        session: draft.session,
-                        focus: $orderFocus,
-                        up: index > 0 ? { move(from: definition.id, to: definitions[index - 1].id) } : nil,
-                        down: index + 1 < definitions.count ? { move(from: definition.id, to: definitions[index + 1].id) } : nil,
-                        focusSaveOrder: goToSaveOrder,
-                        drop: { id in
-                            guard orderDraft?.session == draft.session else { return false }
-                            return move(from: id, to: definition.id)
-                        }
-                    )
-                    ChannelListRow(definition: definition, channel: resolved[definition.id], reorder: actions)
-                }
+            let rows = ForEach(Array(definitions.enumerated()), id: \.element.id) { index, definition in
+                let focusSaveOrder: (() -> Void)? = index == 0 && hasOrderChange ? { orderFocus = .button } : nil
+                let actions = ChannelMoveActions(
+                    session: draft.session,
+                    focus: $orderFocus,
+                    movingChannelID: $movingChannelID,
+                    up: index > 0 ? { moveOneSlot(definition.id, direction: .up) } : nil,
+                    down: index + 1 < definitions.count ? { moveOneSlot(definition.id, direction: .down) } : nil,
+                    focusSaveOrder: focusSaveOrder,
+                    drop: { id in
+                        guard orderDraft?.session == draft.session else { return false }
+                        return move(from: id, to: definition.id)
+                    }
+                )
+                ChannelListRow(definition: definition, channel: resolved[definition.id], reorder: actions)
             }
+            #if os(tvOS)
+            // Keep the handles available to the focus engine even when the
+            // generated sections put My Channels far below the viewport.
+            VStack(spacing: DesignTokens.Spacing.sm) { rows }
+            #else
+            LazyVStack(spacing: DesignTokens.Spacing.sm) { rows }
+            #endif
         }
-    }
-
-    private func focusSaveOrder() {
-        orderFocus = .button
     }
 
     @discardableResult
@@ -156,19 +239,27 @@ struct ChannelManagerView: View {
         return true
     }
 
-    #if os(tvOS)
-    private var moveFromSaveOrder: ((MoveCommandDirection) -> Void)? {
-        guard orderDraft != nil else { return nil }
-        return { direction in
-            if direction == .down { focusFirstOrderHandle() }
-        }
-    }
-    #endif
-
     private func cancelOrder() {
         guard let orderDraft else { return }
-        if orderDraft.change(in: app.customization) == nil { self.orderDraft = nil }
+        if orderDraft.change(in: app.customization) == nil { closeOrder() }
         else { confirmsDiscard = true }
+    }
+
+    private func closeOrder() {
+        #if os(tvOS)
+        hasEnteredOrderRows = false
+        #endif
+        movingChannelID = nil
+        orderDraft = nil
+    }
+
+    private func moveOneSlot(_ id: String, direction: ChannelMoveDirection) -> Bool {
+        guard let orderDraft else { return false }
+        let channels = orderDraft.preview(in: app.customization)
+        guard let index = channels.firstIndex(where: { $0.id == id }) else { return false }
+        let target = index + direction.rawValue
+        guard channels.indices.contains(target) else { return false }
+        return move(from: id, to: channels[target].id)
     }
 
     @discardableResult
@@ -182,22 +273,39 @@ struct ChannelManagerView: View {
         return true
     }
 
+    @ViewBuilder
     private var filters: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: DesignTokens.Spacing.sm) {
-                chip(String(localized: "All \(app.lineup.count)"), .all)
-                if app.pro.isPro {
-                    chip(String(localized: "Favorites \(app.lineup.filter(app.viewing.isFavorite).count)"), .favorites)
-                }
-                chip(String(localized: "Hidden \(app.lineup.filter(\.isHidden).count)"), .hidden)
-            }
+        if isEditingOrderOnTV {
+            filterChips.frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) { filterChips }
+                .scrollClipDisabled()
         }
-        .scrollClipDisabled()
     }
 
+    private var filterChips: some View {
+        HStack(spacing: DesignTokens.Spacing.sm) {
+            chip(String(localized: "All \(app.lineup.count)"), .all)
+            if app.pro.isPro {
+                chip(String(localized: "Favorites \(app.lineup.filter(app.viewing.isFavorite).count)"), .favorites)
+            }
+            chip(String(localized: "Hidden \(app.lineup.filter(\.isHidden).count)"), .hidden)
+        }
+    }
+
+    @ViewBuilder
     private func chip(_ title: String, _ value: Filter) -> some View {
-        Button(title) { filter = value }
-            .buttonStyle(filter == value ? .retroPrimary : .retro)
+        if isEditingOrderOnTV {
+            Text(title)
+                .font(Typography.bodyEmphasis)
+                .padding(.horizontal, DesignTokens.Spacing.lg)
+                .frame(minHeight: DesignTokens.Control.minimumHeight)
+                .background(filter == value ? theme.surfaceRaised : theme.surface, in: Capsule())
+                .opacity(DesignTokens.Opacity.muted)
+        } else {
+            Button(title) { filter = value }
+                .buttonStyle(filter == value ? .retroPrimary : .retro)
+        }
     }
 
     private var matching: [Channel] {
@@ -220,6 +328,7 @@ private struct ChannelListRow: View {
     let definition: ChannelDefinition
     let channel: Channel?
     var reorder: ChannelMoveActions?
+    var isReadOnly = false
 
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
@@ -228,42 +337,43 @@ private struct ChannelListRow: View {
     var body: some View {
         HStack(spacing: DesignTokens.Spacing.sm) {
             channelBox
-            Button {
-                toggleFavorite()
-            } label: {
-                Label(isFavorite ? String(localized: "Remove favorite") : String(localized: "Add favorite"),
-                      systemImage: isFavorite ? "star.fill" : "star")
-                    .labelStyle(.iconOnly)
+            if isReadOnly {
+                readOnlyIcon(isFavorite ? "star.fill" : "star")
+                readOnlyIcon(isHidden ? "eye.slash" : "eye")
+            } else {
+                Button {
+                    toggleFavorite()
+                } label: {
+                    Label(isFavorite ? String(localized: "Remove favorite") : String(localized: "Add favorite"),
+                          systemImage: isFavorite ? "star.fill" : "star")
+                        .labelStyle(.iconOnly)
+                }
+                .channelRowIconStyle()
+                .modifier(ChannelOrderRowActionFocus(actions: reorder, target: .favorite(definition.id)))
+                Button {
+                    app.setHidden(!isHidden, channelID: definition.id)
+                } label: {
+                    Label(isHidden ? String(localized: "Show in guide") : String(localized: "Hide from guide"),
+                          systemImage: isHidden ? "eye.slash" : "eye")
+                        .labelStyle(.iconOnly)
+                }
+                .channelRowIconStyle()
+                .modifier(ChannelOrderRowActionFocus(actions: reorder, target: .visibility(definition.id)))
             }
-            .channelRowIconStyle()
-            Button {
-                app.setHidden(!isHidden, channelID: definition.id)
-            } label: {
-                Label(isHidden ? String(localized: "Show in guide") : String(localized: "Hide from guide"),
-                      systemImage: isHidden ? "eye.slash" : "eye")
-                    .labelStyle(.iconOnly)
-            }
-            .channelRowIconStyle()
         }
-        #if os(tvOS)
-        .onMoveCommand(perform: moveToSaveOrder)
-        .onKeyPress(.upArrow) {
-            guard let focusSaveOrder = reorder?.focusSaveOrder else { return .ignored }
-            focusSaveOrder()
-            return .handled
-        }
-        #endif
+        .opacity(isReadOnly ? DesignTokens.Opacity.muted : 1)
         .appSheet(isPresented: $showsUpgrade) { ProUpgradeSheet(entry: .favorites) }
     }
 
-    #if os(tvOS)
-    private var moveToSaveOrder: ((MoveCommandDirection) -> Void)? {
-        guard let focusSaveOrder = reorder?.focusSaveOrder else { return nil }
-        return { direction in
-            if direction == .up { focusSaveOrder() }
-        }
+    private func readOnlyIcon(_ systemImage: String) -> some View {
+        Image(systemName: systemImage)
+            .font(Typography.bodyEmphasis)
+            .padding(.horizontal, DesignTokens.Spacing.lg)
+            .padding(.vertical, DesignTokens.Spacing.sm)
+            .frame(minHeight: DesignTokens.Control.minimumHeight)
+            .background(theme.surface, in: Capsule())
+            .accessibilityHidden(true)
     }
-    #endif
 
     @ViewBuilder
     private var channelBox: some View {
@@ -280,6 +390,15 @@ private struct ChannelListRow: View {
             .frame(minHeight: DesignTokens.Control.minimumHeight)
             .background(theme.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.medium))
             .modifier(ChannelOrderDropTarget(actions: reorder))
+        } else if isReadOnly {
+            label
+                .lineLimit(1)
+                .font(Typography.settingsBody)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, DesignTokens.Spacing.md)
+                .padding(.vertical, DesignTokens.Spacing.sm)
+                .frame(minHeight: DesignTokens.Control.minimumHeight)
+                .background(theme.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.medium))
         } else {
             NavigationLink {
                 ChannelDetailView(channelID: definition.id)
@@ -345,11 +464,38 @@ private struct ChannelRowLabel: View {
 private enum ChannelOrderFocus: Hashable {
     case button
     case handle(String)
+    case favorite(String)
+    case visibility(String)
+    case move(String, ChannelMoveDirection)
+    case done(String)
+}
+
+private struct ChannelOrderRowActionFocus: ViewModifier {
+    let actions: ChannelMoveActions?
+    let target: ChannelOrderFocus
+
+    func body(content: Content) -> some View {
+        #if os(tvOS)
+        if let actions {
+            content.focused(actions.focus, equals: target)
+        } else {
+            content
+        }
+        #else
+        content
+        #endif
+    }
+}
+
+private enum ChannelMoveDirection: Int, Hashable {
+    case up = -1
+    case down = 1
 }
 
 private struct ChannelMoveActions {
     let session: UUID
     let focus: FocusState<ChannelOrderFocus?>.Binding
+    let movingChannelID: Binding<String?>
     let up: (() -> Bool)?
     let down: (() -> Bool)?
     let focusSaveOrder: (() -> Void)?
@@ -363,14 +509,24 @@ private struct ChannelOrderHandle: View {
 
     @Environment(\.theme) private var theme
     #if os(tvOS)
-    @State private var isPickedUp = false
-    @State private var isMoving = false
-
     private var isFocused: Bool { actions.focus.wrappedValue == .handle(channelID) }
+    private var showsMoveButtons: Bool { actions.movingChannelID.wrappedValue == channelID }
     #endif
 
     var body: some View {
-        control
+        #if os(tvOS)
+        if showsMoveButtons {
+            moveButtons
+        } else {
+            accessibleHandle
+        }
+        #else
+        accessibleHandle
+        #endif
+    }
+
+    private var accessibleHandle: some View {
+        handle
             .accessibilityLabel(Text("Reorder \(name)"))
             .accessibilityActions {
                 if let up = actions.up { Button("Move Up") { _ = up() } }
@@ -378,38 +534,23 @@ private struct ChannelOrderHandle: View {
             }
     }
 
-    private var control: some View {
+    private var handle: some View {
         #if os(tvOS)
-        let handlesMove = isPickedUp || actions.focusSaveOrder != nil
-        let moveAction: ((MoveCommandDirection) -> Void)? = handlesMove ? { move($0) } : nil
-        let hint = isPickedUp ? Text("Press Select to drop.") : Text("Press Select to pick up.")
-        return Button {
-            isPickedUp.toggle()
+        Button {
+            actions.movingChannelID.wrappedValue = channelID
+            actions.focus.wrappedValue = .move(channelID, actions.up == nil ? .down : .up)
         } label: {
             dots
-                .opacity(isPickedUp ? 0 : 1)
-                .overlay {
-                    if isPickedUp {
-                        Image(systemName: moveIndicator)
-                            .font(Typography.callout)
-                            .accessibilityHidden(true)
-                    }
-                }
                 .foregroundStyle(isFocused ? theme.textOnFocus : theme.accent)
         }
         .channelRowIconStyle()
         .focused(actions.focus, equals: .handle(channelID))
-        .onChange(of: isFocused) { _, focused in
-            if !focused && !isMoving { isPickedUp = false }
-        }
-        .onMoveCommand(perform: moveAction)
-        .onKeyPress(keys: [.upArrow, .downArrow]) { press in
-            guard isPickedUp || (press.key == .upArrow && actions.focusSaveOrder != nil) else { return .ignored }
-            move(press.key == .upArrow ? .up : .down)
+        .onMoveCommand(perform: moveToSaveOrder)
+        .onKeyPress(.upArrow, phases: .down) { _ in
+            guard isFocused, let focusSaveOrder = actions.focusSaveOrder else { return .ignored }
+            focusSaveOrder()
             return .handled
         }
-        .accessibilityValue(isPickedUp ? Text("Picked up") : Text(""))
-        .accessibilityHint(hint)
         #else
         dots
             .foregroundStyle(theme.accent)
@@ -433,33 +574,40 @@ private struct ChannelOrderHandle: View {
     }
 
     #if os(tvOS)
-    private var moveIndicator: String {
-        if actions.up == nil { return "arrow.down" }
-        if actions.down == nil { return "arrow.up" }
-        return "arrow.up.and.down"
+    private var moveToSaveOrder: ((MoveCommandDirection) -> Void)? {
+        guard let focusSaveOrder = actions.focusSaveOrder else { return nil }
+        return { direction in
+            if direction == .up, isFocused { focusSaveOrder() }
+        }
     }
 
-    private func move(_ direction: MoveCommandDirection) {
-        if direction == .up, let focusSaveOrder = actions.focusSaveOrder {
-            focusSaveOrder()
-            return
+    private var moveButtons: some View {
+        HStack(spacing: DesignTokens.Spacing.xs) {
+            moveButton("Move Up", systemImage: "arrow.up", direction: .up, action: actions.up)
+            moveButton("Move Down", systemImage: "arrow.down", direction: .down, action: actions.down)
+            Button("Done") {
+                actions.movingChannelID.wrappedValue = nil
+                actions.focus.wrappedValue = .handle(channelID)
+            }
+            .focused(actions.focus, equals: .done(channelID))
         }
-        guard isPickedUp else { return }
-        let action: (() -> Bool)?
-        switch direction {
-        case .up: action = actions.up
-        case .down: action = actions.down
-        default: return
+        .buttonStyle(.retro)
+    }
+
+    private func moveButton(_ title: LocalizedStringKey, systemImage: String, direction: ChannelMoveDirection,
+                            action: (() -> Bool)?) -> some View {
+        let focus = ChannelOrderFocus.move(channelID, direction)
+        return Button {
+            guard action?() == true else { return }
+            actions.focus.wrappedValue = focus
+        } label: {
+            Label(title, systemImage: systemImage)
+                .labelStyle(.iconOnly)
         }
-        guard let action else { return }
-        isMoving = true
-        withAnimation(DesignTokens.Motion.quickEase) {
-            _ = action()
-        } completion: {
-            // tvOS can leave focus at the old row position as the list moves.
-            actions.focus.wrappedValue = .handle(channelID)
-            isMoving = false
-        }
+        .focused(actions.focus, equals: focus)
+        // Keep the current control focused at either end, so another Select
+        // cannot accidentally move the channel back or finish the edit.
+        .opacity(action == nil ? DesignTokens.Opacity.muted : 1)
     }
     #endif
 }
