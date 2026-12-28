@@ -14,6 +14,9 @@ enum RemotePlaybackNotification {
 @MainActor
 final class NowPlayingPublisher {
     struct Actions {
+        /// Out of sight only Pause counts. Headphones, a car or the system send
+        /// Play to the app that played last, and nobody has asked for a channel then.
+        let isInSight: () -> Bool
         let play: () -> Void
         let pause: () -> Void
         let channelUp: () -> Void
@@ -30,20 +33,20 @@ final class NowPlayingPublisher {
 
     init(actions: Actions) {
         let commands = MPRemoteCommandCenter.shared()
-        register(commands.playCommand) {
+        register(commands.playCommand, when: { actions.isInSight() }) {
             #if os(tvOS)
             if Self.routeForegroundPlayPause() { return }
             #endif
             actions.play()
         }
-        register(commands.pauseCommand) {
+        register(commands.pauseCommand, when: { true }) {
             #if os(tvOS)
             if Self.routeForegroundPlayPause() { return }
             #endif
             actions.pause()
         }
-        register(commands.nextTrackCommand) { actions.channelUp() }
-        register(commands.previousTrackCommand) { actions.channelDown() }
+        register(commands.nextTrackCommand, when: { actions.isInSight() }) { actions.channelUp() }
+        register(commands.previousTrackCommand, when: { actions.isInSight() }) { actions.channelDown() }
     }
 
     isolated deinit {
@@ -82,11 +85,14 @@ final class NowPlayingPublisher {
     }
     #endif
 
-    private func register(_ command: MPRemoteCommand, perform action: @escaping @MainActor () -> Void) {
+    private func register(_ command: MPRemoteCommand, when isAllowed: @escaping @MainActor () -> Bool, perform action: @escaping @MainActor () -> Void) {
         command.isEnabled = true
         let target = command.addTarget { _ in
-            MainActor.assumeIsolated { action() }
-            return .success
+            MainActor.assumeIsolated {
+                guard isAllowed() else { return .noActionableNowPlayingItem }
+                action()
+                return .success
+            }
         }
         commandTargets.append((command, target))
     }

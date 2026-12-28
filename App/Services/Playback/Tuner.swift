@@ -279,6 +279,40 @@ final class Tuner {
         #endif
     }
 
+    // MARK: - In sight or not
+
+    /// Whether anyone can see the channel: in the app or in Picture in Picture.
+    var visibility: PlaybackVisibility {
+        PlaybackVisibility(
+            isInBackground: UIApplication.shared.applicationState == .background,
+            isPictureInPictureActive: isPictureInPictureActive
+        )
+    }
+
+    /// Every stream starts here or not at all, whether a command, the schedule
+    /// or a new lineup asks for it. The channel is kept, and ``resume()``
+    /// tunes in when the app is back.
+    private func staysOffOutOfSight() -> Bool {
+        guard !visibility.allowsPlayback else { return false }
+        logger.notice("out of sight: not playing")
+        suspend()
+        return true
+    }
+
+    /// The app went out of sight. Returns whether the stream is held.
+    func leavesSight() -> Bool {
+        switch visibility.departure(isLive: signal == .live && commercialPlayback == nil) {
+        case .continues:
+            return false
+        case .holds:
+            pauseStream()
+            return true
+        case .releases:
+            suspend()
+            return false
+        }
+    }
+
     // MARK: - Engine
 
     /// Swaps the playback engine (from Settings) and rejoins the current channel.
@@ -586,7 +620,7 @@ final class Tuner {
 
     /// Continues a paused stream from where it stopped.
     func continueStream() {
-        guard isReceiving else { return }
+        guard isReceiving, !staysOffOutOfSight() else { return }
         engine.setPaused(false)
         playbackReporting.pause(false)
         #if os(iOS)
@@ -657,6 +691,7 @@ final class Tuner {
     }
 
     private func startPlayback() async {
+        guard !staysOffOutOfSight() else { return }
         guard let program = independentPlayback?.program ?? channel?.timeline.program(at: .now) else {
             signal = .noSignal(String(localized: "Nothing is scheduled on this channel."))
             return
@@ -737,6 +772,8 @@ final class Tuner {
                 signal = .noSignal(String(localized: "This program is restricted by parental controls."))
                 return
             }
+            // The viewer may have left while the stream was being prepared.
+            guard !staysOffOutOfSight() else { return }
             let selection = tracks.map { resolvedSelection(for: program, tracks: $0) }
             currentTracks = tracks
             currentSelection = selection
@@ -902,6 +939,7 @@ final class Tuner {
     }
 
     private func enterIntermission(until date: Date) {
+        guard !staysOffOutOfSight() else { return }
         UIApplication.shared.isIdleTimerDisabled = true
         endActiveStream()
         engine.stop()

@@ -90,6 +90,8 @@ extension PictureInPictureController: AVPictureInPictureControllerDelegate {
             isActive = false
             isRestoring = false
             onActiveChanged?(false)
+            // The app may be out of sight already, counting on the window.
+            onClose?()
             let failure = error as NSError
             logger.error("Picture in Picture could not start: \(failure.domain, privacy: .public) (\(failure.code))")
         }

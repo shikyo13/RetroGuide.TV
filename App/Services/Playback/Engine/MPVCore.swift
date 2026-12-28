@@ -120,6 +120,9 @@ final class MPVCore: @unchecked Sendable {
         static let pausedForCacheProperty = "paused-for-cache"
         static let subtitleDelayProperty = "sub-delay"
         static let pauseProperty = "pause"
+        /// The audio track that is playing, and the choice the next file starts with.
+        static let audioTrack = "aid"
+        static let audioTrackOption = "options/aid"
         static let maxBytesProperty = "demuxer-max-bytes"
         static let readaheadProperty = "demuxer-readahead-secs"
         /// libmpv log verbosity forwarded to the unified log in debug builds.
@@ -167,6 +170,15 @@ final class MPVCore: @unchecked Sendable {
     private var awaitedSubtitle: URL?
     private let subtitleFiles = SubtitleFileCache.shared
     private let generationLock = NSLock()
+    /// What a paused stream goes on with. Used on the main thread.
+    private var held: HeldAudio?
+    private var audioTrackForNextFile: String?
+
+    private struct HeldAudio {
+        let track: String
+        /// Chosen while the stream was paused.
+        var tracks: TrackSelection?
+    }
 
     init?(layer: CAMetalLayer) {
         renderLayer = layer
@@ -240,7 +252,12 @@ final class MPVCore: @unchecked Sendable {
             mpv_set_property_string(handle, Option.audioDelay, MPVAudioRouteTiming.audioDelay)
         }
         // A released background stream may have left the player paused.
-        setPaused(false)
+        held = nil
+        if let audioTrackForNextFile {
+            mpv_set_property_string(handle, Option.audioTrack, audioTrackForNextFile)
+        }
+        audioTrackForNextFile = nil
+        mpv_set_property_string(handle, Option.pauseProperty, Option.disabled)
         let file = DebugLaunchOptions.playURLOverride ?? url
         let protocols = file.scheme?.lowercased() == "http" ? Option.plainProtocols : Option.secureProtocols
         mpv_set_property_string(handle, Option.streamProtocols, protocols)
@@ -270,12 +287,38 @@ final class MPVCore: @unchecked Sendable {
         }
         generationLock.unlock()
         guard !isLoading else { return }
+        guard held == nil else {
+            held?.tracks = tracks
+            return
+        }
         apply(tracks, handle: handle)
     }
 
+    /// Pausing also closes the sound output. An open one starts itself again when
+    /// the output changes, for example when another app takes the microphone of
+    /// the headphones.
     func setPaused(_ paused: Bool) {
         guard let handle else { return }
-        mpv_set_property_string(handle, Option.pauseProperty, paused ? "yes" : "no")
+        if paused {
+            mpv_set_property_string(handle, Option.pauseProperty, Option.enabled)
+            guard held == nil, let track = string(Option.audioTrack) else { return }
+            held = HeldAudio(track: track)
+            audioTrackForNextFile = audioTrackForNextFile ?? string(Option.audioTrackOption)
+            mpv_set_property_string(handle, Option.audioTrack, Option.disabled)
+        } else {
+            if let held {
+                self.held = nil
+                mpv_set_property_string(handle, Option.audioTrack, held.track)
+                if let tracks = held.tracks { apply(tracks, handle: handle) }
+            }
+            mpv_set_property_string(handle, Option.pauseProperty, Option.disabled)
+        }
+    }
+
+    private func string(_ property: String) -> String? {
+        guard let handle, let value = mpv_get_property_string(handle, property) else { return nil }
+        defer { mpv_free(value) }
+        return String(cString: value)
     }
 
     /// Shows subtitles `seconds` later (earlier when negative). mpv keeps it across files.

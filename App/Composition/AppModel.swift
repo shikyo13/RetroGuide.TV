@@ -201,6 +201,7 @@ final class AppModel {
             self?.pictureInPictureClosed()
         }
         nowPlaying = NowPlayingPublisher(actions: .init(
+            isInSight: { [weak self] in self?.tuner.visibility.allowsPlayback ?? false },
             play: { [weak self] in self?.tuner.resume() },
             pause: { [weak self] in self?.tuner.suspend() },
             channelUp: { [weak self] in self?.tuner.channelUp() },
@@ -211,7 +212,9 @@ final class AppModel {
             #if os(iOS)
             noteSignal()
             #endif
-            nowPlaying?.update(channel: tuner.channel, program: tuner.program, isPlaying: tuner.signal == .live, independentPosition: tuner.independentPlaybackPosition)
+            // Off and out of sight there is nothing to go on with from the lock screen or headphones.
+            let isShown = tuner.signal != .off || tuner.visibility.allowsPlayback
+            nowPlaying?.update(channel: isShown ? tuner.channel : nil, program: tuner.program, isPlaying: tuner.signal == .live, independentPosition: tuner.independentPlaybackPosition)
             if tuner.signal == .live { recordWatching() }
             countWatchTime()
         }
@@ -416,10 +419,10 @@ final class AppModel {
         whatsOnWidget.reloadForHomeScreen()
         guard !tuner.isPictureInPictureActive else { return }
         backgroundedAt = .now
+        backgroundRelease?.cancel()
         // Out of sight and not in Picture in Picture: hold the stream rather
         // than play sound to a picture that can't be drawn.
-        tuner.pauseStream()
-        backgroundRelease?.cancel()
+        guard tuner.leavesSight() else { return }
         backgroundRelease = Task { [weak self] in
             try? await Task.sleep(for: Lifecycle.backgroundGrace)
             guard !Task.isCancelled, let self, !tuner.isPictureInPictureActive else { return }
