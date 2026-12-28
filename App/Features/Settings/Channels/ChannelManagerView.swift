@@ -38,7 +38,11 @@ struct ChannelManagerView: View {
         }
         #if os(tvOS)
         .onChange(of: orderFocus) { previous, focus in
-            guard orderDraft != nil else { return }
+            // Focus may briefly disappear as a handle becomes the move buttons.
+            guard orderDraft != nil, let focus else { return }
+            if let movingChannelID, focus.moveControlsID != movingChannelID {
+                self.movingChannelID = nil
+            }
             switch focus {
             case .handle:
                 hasEnteredOrderRows = true
@@ -68,7 +72,7 @@ struct ChannelManagerView: View {
     private var remoteExit: (() -> Void)? {
         #if os(tvOS)
         {
-            if let movingChannelID {
+            if let movingChannelID, orderFocus?.moveControlsID == movingChannelID {
                 self.movingChannelID = nil
                 orderFocus = .handle(movingChannelID)
             } else if orderDraft == nil {
@@ -480,6 +484,13 @@ private enum ChannelOrderFocus: Hashable {
     case visibility(String)
     case move(String, ChannelMoveDirection)
     case done(String)
+
+    var moveControlsID: String? {
+        switch self {
+        case let .move(id, _), let .done(id): id
+        default: nil
+        }
+    }
 }
 
 private struct ChannelOrderRowActionFocus: ViewModifier {

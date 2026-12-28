@@ -31,7 +31,8 @@ All notable changes to this project are documented here. The format is based on
 - Server connections are checked again after switching networks, even after
   network monitoring restarts.
 - On Apple TV, use the arrows to move a custom channel one slot at a time.
-  The selected channel stays in view as it moves. Thanks to
+  The selected channel stays in view as it moves. Moving to another row closes
+  the arrows so Back leaves the editor or asks to discard changes. Thanks to
   [Jeff Andersen](https://github.com/jeffandersen) for
   [improving channel reordering](https://github.com/shikyo13/RetroGuide.TV/pull/5).
 - In landscape on iPhone and iPad, the channel number appears in the corner.
