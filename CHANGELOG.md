@@ -28,6 +28,8 @@ All notable changes to this project are documented here. The format is based on
   filters and not that the server isn’t connected. The picture comes back when
   the filters are cleared.
 - Playback stays off after the sleep timer when a server reconnects.
+- Changing channel on an iPhone held sideways no longer pushes the controls and
+  program info off the screen.
 - The price on the upgrade button matches the rest of the button, and is checked
   again each time the upgrade page opens.
 - Plex libraries load sooner when a backup connection is slow to respond.

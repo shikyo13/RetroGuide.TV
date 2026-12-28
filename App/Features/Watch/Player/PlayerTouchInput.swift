@@ -63,6 +63,14 @@ struct PlayerTouchInput: View {
 /// On-screen buttons shown with the info banner on iPhone and iPad: Guide is
 /// the one highlighted button; the rest are icons with short captions.
 struct PlayerTouchControls: View {
+    private enum Fade {
+        static let out = DesignTokens.Motion.quickEase
+        /// The icons return once the channel number has faded.
+        static let back = DesignTokens.Motion.standardEase.delay(DesignTokens.Motion.quick)
+    }
+
+    /// True while the channel number shows in the icons' place.
+    let areIconsFaded: Bool
     let onCommand: (PlayerCommand) -> Void
 
     var body: some View {
@@ -79,6 +87,14 @@ struct PlayerTouchControls: View {
             .buttonStyle(.retroPrimary)
             .layoutPriority(1)
             Spacer(minLength: DesignTokens.Spacing.md)
+            icons
+                .environment(\.isIconButtonFaded, areIconsFaded)
+                .animation(areIconsFaded ? Fade.out : Fade.back, value: areIconsFaded)
+        }
+    }
+
+    private var icons: some View {
+        HStack(alignment: .top, spacing: DesignTokens.Spacing.sm) {
             CaptionedIconButton(String(localized: "Options"), caption: String(localized: "Options"), systemImage: "slider.horizontal.3") {
                 onCommand(.openOptions)
             }
@@ -104,6 +120,7 @@ private struct CaptionedIconButton: View {
     let action: () -> Void
 
     @Environment(\.theme) private var theme
+    @Environment(\.isIconButtonFaded) private var isFaded
 
     init(_ title: String, caption: String, systemImage: String, action: @escaping () -> Void) {
         self.title = title
@@ -122,6 +139,7 @@ private struct CaptionedIconButton: View {
                 .font(Typography.micro)
                 .foregroundStyle(theme.textSecondary)
                 .lineLimit(1)
+                .opacity(isFaded ? .zero : 1)
                 .accessibilityHidden(true)
         }
     }
