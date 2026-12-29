@@ -296,12 +296,13 @@ final class MPVCore: @unchecked Sendable {
 
     /// Pausing also closes the sound output. An open one starts itself again when
     /// the output changes, for example when another app takes the microphone of
-    /// the headphones.
+    /// the headphones. A file that is still loading has none yet, and mpv still
+    /// names the audio track of the file before it.
     func setPaused(_ paused: Bool) {
         guard let handle else { return }
         if paused {
             mpv_set_property_string(handle, Option.pauseProperty, Option.enabled)
-            guard held == nil, let track = string(Option.audioTrack) else { return }
+            guard held == nil, !isLoading, let track = string(Option.audioTrack) else { return }
             held = HeldAudio(track: track)
             audioTrackForNextFile = audioTrackForNextFile ?? string(Option.audioTrackOption)
             mpv_set_property_string(handle, Option.audioTrack, Option.disabled)
@@ -360,6 +361,13 @@ final class MPVCore: @unchecked Sendable {
         pendingTracks = tracks
         awaitedSubtitle = nil
         generationLock.unlock()
+    }
+
+    /// Whether the latest load has not started, or its tracks have yet to be chosen.
+    private var isLoading: Bool {
+        generationLock.lock()
+        defer { generationLock.unlock() }
+        return pendingTracks != nil || eventGeneration != currentGeneration
     }
 
     private func takePendingTracks() -> TrackSelection? {
