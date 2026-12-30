@@ -1,4 +1,6 @@
 <p align="center">
+
+[Engineering guides](docs/engineering/Contents.md) | [Editable architecture diagrams](docs/engineering/Architecture.drawio) | [Playback](docs/engineering/Playback.md) | [Release differences](docs/engineering/Release-history.md)
   <img src="docs/images/banner.png" alt="RetroGuide.TV" width="720">
 </p>
 

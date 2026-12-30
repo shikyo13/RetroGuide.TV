@@ -1,5 +1,7 @@
 # Purchase attribution
 
+[Engineering guides](../../docs/engineering/Contents.md) | [Editable architecture diagrams](../../docs/engineering/Architecture.drawio) | [Playback](../../docs/engineering/Playback.md) | [Release differences](../../docs/engineering/Release-history.md)
+
 First-party Apple Ads acquisition and StoreKit purchase measurement. StoreKit remains the sole authority for Pro access. The service does not grant, restore, or revoke entitlements in the app.
 
 ## Collection
