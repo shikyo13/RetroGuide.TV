@@ -1,5 +1,7 @@
 # Architecture
 
+[Engineering guides](engineering/Contents.md) | [1.12.0 architecture diagrams](engineering/Architecture.drawio) | [Playback](engineering/Playback.md) | [1.12.1 release differences](engineering/Release-history.md)
+
 RetroGuide.TV has two parts:
 
 - **`Packages/RetroGuideKit`**: a platform-independent Swift package with all of
