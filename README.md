@@ -1,6 +1,4 @@
 <p align="center">
-
-[Engineering guides](docs/engineering/Contents.md) | [Editable architecture diagrams](docs/engineering/Architecture.drawio) | [Playback](docs/engineering/Playback.md) | [Release differences](docs/engineering/Release-history.md)
   <img src="docs/images/banner.png" alt="RetroGuide.TV" width="720">
 </p>
 
@@ -8,6 +6,8 @@
   <strong>Your media library, on the air.</strong><br>
   A native app for Apple TV, iPhone and iPad that turns your Plex or Jellyfin library into live TV channels with a classic program guide.
 </p>
+
+[Engineering guides](docs/engineering/Contents.md) | [Editable architecture diagrams](docs/engineering/Architecture.drawio) | [Playback](docs/engineering/Playback.md) | [Release differences](docs/engineering/Release-history.md)
 
 ---
 
