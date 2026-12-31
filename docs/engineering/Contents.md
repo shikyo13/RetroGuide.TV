@@ -38,3 +38,7 @@ The editable diagrams and supporting guides use 1.12.0 build 20261222.1 (`3fe8a7
 | [SECURITY.md](SECURITY.md) | Security boundaries across Plex, Jellyfin, iCloud, ads, measurement, and on-device storage |
 | [NOTICE.md](NOTICE.md) | MIT license, LGPL `MPVKit`/`libmpv`/FFmpeg terms, Wikidata, and third-party SDK notices |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Multi-platform issue reports, service evidence, and review guidance |
+
+## Service operations and change review
+
+[Attribution service operations](../../Services/Attribution/README.md) · [Pull request checklist](Pull-request-checklist.md)
