@@ -7,6 +7,8 @@
   A native app for Apple TV, iPhone and iPad that turns your Plex or Jellyfin library into live TV channels with a classic program guide.
 </p>
 
+[Engineering guides](docs/engineering/Contents.md) | [1.12.1 playback and navigation](docs/engineering/Release-history.md#playback-and-navigation-revisions) | [1.12.0 architecture diagrams](docs/engineering/Architecture.drawio)
+
 ---
 
 RetroGuide.TV builds dozens of always-on channels from the shows and movies you
