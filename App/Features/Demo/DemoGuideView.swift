@@ -58,6 +58,8 @@ struct DemoGuideView: View {
         layout
             .screenBackground()
             .followsLiveTime(model)
+            // Short films end between two updates: the details change with the picture.
+            .onChange(of: session.tuner.program?.id) { model.followLiveTime() }
             .animation(DesignTokens.Motion.quickEase, value: model.focusedRow)
             .animation(DesignTokens.Motion.quickEase, value: model.windowStart)
     }

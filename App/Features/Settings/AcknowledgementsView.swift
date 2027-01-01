@@ -45,7 +45,7 @@ struct AcknowledgementsView: View {
             SettingsSection(String(localized: "Demo Films")) {
                 ForEach(DemoFilm.allCases) { film in
                     Button {} label: {
-                        SettingsRowLabel(title: film.title, systemImage: "film", value: "© Blender Foundation · \(film.license) · \(film.source)", accessory: nil)
+                        SettingsRowLabel(title: film.title, systemImage: "film", value: "© \(film.copyright) · \(film.license) · \(film.source)", isStacked: true, accessory: nil)
                     }
                 }
             }

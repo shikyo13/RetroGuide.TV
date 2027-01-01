@@ -36,6 +36,6 @@ struct DemoLineupTests {
     @Test func everyFilmAirsAndIsCredited() {
         let aired = Set(DemoLineup.channels().flatMap(\.items).map(\.itemKey))
         #expect(aired == Set(DemoFilm.allCases.map(\.rawValue)))
-        #expect(DemoFilm.allCases.allSatisfy { $0.license.hasPrefix("CC BY ") && $0.source.hasSuffix("blender.org") })
+        #expect(DemoFilm.allCases.allSatisfy { $0.license.hasPrefix("CC BY") && $0.source.hasSuffix("blender.org") })
     }
 }

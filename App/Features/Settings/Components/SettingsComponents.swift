@@ -112,6 +112,8 @@ struct SettingsRowLabel: View {
     let value: String?
     /// Shown in place of `value` where that doesn't fit beside the title on one line.
     var shortValue: String?
+    /// The whole value below the title, as with accessibility text sizes.
+    var isStacked = false
     var accessory: String? = "chevron.right"
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -126,12 +128,16 @@ struct SettingsRowLabel: View {
         }
     }
 
+    private var stacksValue: Bool {
+        isStacked || textSize.isAccessibilitySize
+    }
+
     private func row(value: String?) -> some View {
         HStack(spacing: DesignTokens.Spacing.md) {
             Image(systemName: systemImage)
                 .font(Typography.body)
                 .frame(width: DesignTokens.Spacing.xl)
-            if textSize.isAccessibilitySize, let value {
+            if stacksValue, let value {
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.xs) {
                     Text(title)
                     Text(value).font(Typography.settingsCaption).secondaryText()
@@ -141,7 +147,7 @@ struct SettingsRowLabel: View {
                 Text(title)
             }
             Spacer(minLength: DesignTokens.Spacing.md)
-            if let value, !textSize.isAccessibilitySize {
+            if let value, !stacksValue {
                 Text(value)
                     .font(Typography.settingsCaption)
                     .secondaryText()

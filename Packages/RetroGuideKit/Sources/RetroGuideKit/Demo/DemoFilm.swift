@@ -26,11 +26,20 @@ public enum DemoFilm: String, Sendable, CaseIterable, Identifiable {
         }
     }
 
+    /// As named in each film's closing credits, which give no version for Elephants Dream.
     public var license: String {
         switch self {
-        case .elephantsDream: "CC BY 2.5"
-        case .bigBuckBunny, .sintel, .tearsOfSteel, .glassHalf: "CC BY 3.0"
-        case .spring, .coffeeRun: "CC BY 4.0"
+        case .elephantsDream: "CC BY"
+        case .bigBuckBunny, .sintel, .tearsOfSteel: "CC BY 3.0"
+        case .glassHalf, .spring, .coffeeRun: "CC BY 4.0"
+        }
+    }
+
+    public var copyright: String {
+        switch self {
+        case .elephantsDream: "Blender Foundation, Netherlands Media Art Institute"
+        case .bigBuckBunny: "Blender Foundation, Janus Bager Kristensen"
+        case .sintel, .tearsOfSteel, .glassHalf, .spring, .coffeeRun: "Blender Foundation"
         }
     }
 
