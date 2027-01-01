@@ -55,6 +55,16 @@ point. The app checks standard ports and, where broadcast is supported, the addr
 announced by Jellyfin. Each reply must match the sending host. A discovery
 reply never grants permission to send credentials over HTTP.
 
+### Demo
+
+`App/Features/Demo` plays open movies from `demo.retroguide.tv` before a server is
+connected. `DemoLineup` in RetroGuideKit builds its three channels with the same
+schedule as any other, and `DemoMediaClient` streams the files. A `DemoSession` has
+its own tuner and is discarded when the demo closes, so the saved lineup, watch
+history, widgets and viewing measurements never see it. Only setup steps are
+recorded: the demo was opened, a picture came on, and a server was chosen from it.
+The films are credited in the demo and under Settings → Acknowledgements.
+
 ### Adding a media server backend
 
 Implement `MediaServerClient` (libraries, items, streams, track selection,

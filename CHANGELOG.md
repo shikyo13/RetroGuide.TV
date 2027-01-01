@@ -49,6 +49,12 @@ All notable changes to this project are documented here. The format is based on
 ### Added
 
 - The setup screen shows a sample guide.
+- Try Demo, on the setup screens, opens three channels of open movies by the
+  Blender Foundation, with the guide, channel changes and program info. Connect
+  Plex and Connect Jellyfin stay within reach.
+- When a Plex account has no library, the screen lists what to do without a
+  server, with an invitation, or with a library on another account or server. It
+  links to the server setup guide.
 - The guide, Settings and the upgrade page mention RetroGuide Pro’s holiday
   price through December 31.
 - Filter each library in Settings → Servers → Libraries. Custom channels keep
