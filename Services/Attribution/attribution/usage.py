@@ -33,7 +33,7 @@ PLAYERS = ('retroguide', 'apple')
 TUNE_TIMES = ('0-1s', '1-3s', '3-10s', '10s+')
 WATCH_TIMES = {'15m', '1h', '3h', '6h'}
 PRO_ENTRIES = {'settings', 'theme', 'channels', 'favorites', 'guide', 'reminders', 'setup', 'servers',
-               'schedule', 'topShelf', 'widgets', 'other'}
+               'schedule', 'topShelf', 'widgets', 'notice', 'other'}
 PURCHASE_STEPS = {'started', 'completed', 'pending', 'cancelled', 'failed', 'unverified'}
 # UsageEvent.LoadKind, LoadOutcome and LoadTime: a full-screen channel load, `kind.outcome.time`.
 LOAD_KINDS = ('first', 'again')

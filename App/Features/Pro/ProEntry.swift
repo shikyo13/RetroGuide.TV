@@ -12,7 +12,7 @@ extension UsageEvent.ProEntry {
         case .channels: .customChannels
         case .theme: .themes
         case .schedule: .scheduling
-        case .settings, .other: nil
+        case .settings, .notice, .other: nil
         }
     }
 }

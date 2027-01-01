@@ -55,8 +55,9 @@ All notable changes to this project are documented here. The format is based on
 - When a Plex account has no library, the screen lists what to do without a
   server, with an invitation, or with a library on another account or server. It
   links to the server setup guide.
-- The guide, Settings and the upgrade page mention RetroGuide Pro’s holiday
-  price through December 31.
+- Without RetroGuide Pro, the guide shows a notice with its main features and
+  price the first time it opens, then weekly at most, and monthly after it was
+  closed four times.
 - Filter each library in Settings → Servers → Libraries. Custom channels keep
   access to the full library. Thanks to [Jeff Andersen](https://github.com/jeffandersen)
   for [contributing library filters](https://github.com/shikyo13/RetroGuide.TV/pull/4).

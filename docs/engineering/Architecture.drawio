@@ -77,7 +77,7 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
-        <object id="sh_e6" label="settings / Pro" tooltip="App/Composition/AppModel+SettingsSync.swift:17 | ProStore.swift:118">
+        <object id="sh_e6" label="settings / Pro" tooltip="App/Composition/AppModel+SettingsSync.swift:17 | ProStore.swift:112">
           <mxCell parent="Connections" edge="1" source="s5" target="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#38BDF8;html=1;fontFamily=Segoe UI,Arial,sans-serif;fontSize=11;fontStyle=1;fontColor=#38BDF8;labelBackgroundColor=#0B0E17;">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
@@ -288,7 +288,7 @@
             <mxGeometry x="466" y="362" width="250" height="172" as="geometry" />
           </mxCell>
         </object>
-        <object id="sv_mon" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;ProStore, Ads &amp;amp; Telemetry&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;StoreKit 2 ProStore, iOS-only UMP AdConsent (npa=1), AttributionDelivery &amp;amp; CrashReports/WatchTimeCounter.&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;ProStore.swift:118 · AdsController.swift:31&lt;/span&gt;" tooltip="App/Services/Purchases/ProStore.swift:118 | AttributionDelivery.swift:24 | App/Services/Ads/AdsController.swift:31 | App/Services/Usage/CrashReports.swift" link="data:page/id,rg-06">
+        <object id="sv_mon" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;ProStore, Ads &amp;amp; Telemetry&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;StoreKit 2 ProStore, iOS-only UMP AdConsent (npa=1), AttributionDelivery &amp;amp; CrashReports/WatchTimeCounter.&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;ProStore.swift:112 · AdsController.swift:31&lt;/span&gt;" tooltip="App/Services/Purchases/ProStore.swift:112 | AttributionDelivery.swift:24 | App/Services/Ads/AdsController.swift:31 | App/Services/Usage/CrashReports.swift" link="data:page/id,rg-06">
           <mxCell parent="Nodes" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;fillColor=#211638;strokeColor=#C084FC;strokeWidth=1.6;fontFamily=Segoe UI,Arial,sans-serif;fontSize=12;fontColor=#F3E8FF;absoluteArcSize=1;arcSize=16;">
             <mxGeometry x="736" y="362" width="250" height="172" as="geometry" />
           </mxCell>
@@ -1877,17 +1877,17 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
-        <object id="b_mon" label="&lt;b style='font-size:12px;color:#FDE68A'&gt;3. STOREKIT 2 PROSTORE &amp;amp; iOS-ONLY NON-PERSONALIZED ADS (ProStore.swift · AdsController.swift)&lt;/b&gt;" tooltip="ProStore.swift:118 | ProAccess.swift | AdConsent.swift:13 | AdRequestFactory.swift:7 | AdsController.swift:31">
+        <object id="b_mon" label="&lt;b style='font-size:12px;color:#FDE68A'&gt;3. STOREKIT 2 PROSTORE &amp;amp; iOS-ONLY NON-PERSONALIZED ADS (ProStore.swift · AdsController.swift)&lt;/b&gt;" tooltip="ProStore.swift:112 | ProAccess.swift | AdConsent.swift:13 | AdRequestFactory.swift:7 | AdsController.swift:31">
           <mxCell parent="Boundaries" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;container=1;collapsible=0;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=8;fillColor=#1E1810;strokeColor=#7C561E;strokeWidth=1.5;fontFamily=Segoe UI,Arial,sans-serif;fontSize=12;fontColor=#FDE68A;absoluteArcSize=1;arcSize=16;">
             <mxGeometry x="1026" y="504" width="858" height="704" as="geometry" />
           </mxCell>
         </object>
-        <object id="m_pro" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;ProStore (StoreKit 2)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;Single non-consumable com.adamhunt.retroguide.pro + holiday promo. Listens on Transaction.updates &amp;amp; currentEntitlements (revocationDate==nil); passes .appAccountToken(token).&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;ProStore.swift:118-182 · ProAccess.swift&lt;/span&gt;" tooltip="App/Services/Purchases/ProStore.swift:118-182 | Monetization/ProAccess.swift | Features/Pro/HolidayPriceNotice.swift">
+        <object id="m_pro" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;ProStore (StoreKit 2)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;Single non-consumable com.adamhunt.retroguide.pro. Listens on Transaction.updates &amp;amp; currentEntitlements (revocationDate==nil); passes .appAccountToken(token).&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;ProStore.swift:112-176 · ProAccess.swift&lt;/span&gt;" tooltip="App/Services/Purchases/ProStore.swift:112-176 | Monetization/ProAccess.swift | Features/Pro/ProNotice.swift">
           <mxCell parent="Nodes" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;fillColor=#0F2A1E;strokeColor=#34D399;strokeWidth=1.6;fontFamily=Segoe UI,Arial,sans-serif;fontSize=12;fontColor=#DCFCE7;absoluteArcSize=1;arcSize=16;">
             <mxGeometry x="1048" y="544" width="396" height="168" as="geometry" />
           </mxCell>
         </object>
-        <object id="m_d1" label="&lt;b style='font-size:11px;color:#F8F0FF'&gt;ProStore.hasLoaded&lt;br/&gt;&amp;amp; isPro?&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:10px;color:#C4B5FD'&gt;ProStore.swift:118&lt;/span&gt;" tooltip="hasLoaded gate prevents ad-flash before StoreKit resolves">
+        <object id="m_d1" label="&lt;b style='font-size:11px;color:#F8F0FF'&gt;ProStore.hasLoaded&lt;br/&gt;&amp;amp; isPro?&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:10px;color:#C4B5FD'&gt;ProStore.swift:112&lt;/span&gt;" tooltip="hasLoaded gate prevents ad-flash before StoreKit resolves">
           <mxCell parent="Decisions" vertex="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fillColor=#2B1C3D;strokeColor=#D8B4FE;strokeWidth=1.6;fontFamily=Segoe UI,Arial,sans-serif;fontSize=12;fontColor=#FAF5FF;">
             <mxGeometry x="1504" y="560" width="198" height="136" as="geometry" />
           </mxCell>
@@ -1912,7 +1912,7 @@
             <mxGeometry x="1048" y="1112" width="816" height="72" as="geometry" />
           </mxCell>
         </object>
-        <object id="em1" label="" tooltip="ProStore.swift:118 | resolves entitlements first">
+        <object id="em1" label="" tooltip="ProStore.swift:112 | resolves entitlements first">
           <mxCell parent="Connections" edge="1" source="m_pro" target="m_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=1;endSize=8;strokeWidth=1.8;strokeColor=#F59E0B;html=1;fontFamily=Segoe UI,Arial,sans-serif;fontSize=11;fontStyle=1;fontColor=#F59E0B;labelBackgroundColor=#0B0E17;">
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
@@ -2017,7 +2017,7 @@
             <mxGeometry x="474" y="348" width="294" height="188" as="geometry" />
           </mxCell>
         </object>
-        <object id="u_src" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;SearchView (Visible Channels Only)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;ProgramSearchIndex (:42) indexes only visible lineup channels (built after lineup publication). HolidayPriceNotice attaches to Guide, not Search.&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;SearchView.swift · ProgramSearchIndex.swift:42&lt;/span&gt;" tooltip="App/Features/Search/SearchView.swift | SearchResultRow.swift | App/Features/Pro/ProEntry.swift | HolidayPriceNotice.swift">
+        <object id="u_src" label="&lt;b style='font-size:13px;color:#F0F6FC'&gt;SearchView (Visible Channels Only)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11.5px;color:#C9D6E3'&gt;ProgramSearchIndex (:42) indexes only visible lineup channels (built after lineup publication). ProNotice attaches to Guide, not Search.&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:10.5px;color:#7DD3FC;font-family:Consolas,monospace'&gt;SearchView.swift · ProgramSearchIndex.swift:42&lt;/span&gt;" tooltip="App/Features/Search/SearchView.swift | SearchResultRow.swift | App/Features/Pro/ProEntry.swift | ProNotice.swift">
           <mxCell parent="Nodes" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;fillColor=#2F200E;strokeColor=#F59E0B;strokeWidth=1.6;fontFamily=Segoe UI,Arial,sans-serif;fontSize=12;fontColor=#FEF3C7;absoluteArcSize=1;arcSize=16;">
             <mxGeometry x="842" y="146" width="294" height="152" as="geometry" />
           </mxCell>
@@ -2057,7 +2057,7 @@
             <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
-        <object id="eu4" label="" tooltip="WatchView.swift:46 -&gt; SearchView | Opens visible-channel search overlay (Pro/Holiday notice lives in Guide/Settings)">
+        <object id="eu4" label="" tooltip="WatchView.swift:46 -&gt; SearchView | Opens visible-channel search overlay (Pro notice lives in Guide/Settings)">
           <mxCell parent="Connections" edge="1" source="u_wat" target="u_src" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;exitX=1.0;exitY=0.2;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=1;endSize=8;strokeWidth=1.8;strokeColor=#FBBF24;html=1;fontFamily=Segoe UI,Arial,sans-serif;fontSize=11;fontStyle=1;fontColor=#FBBF24;labelBackgroundColor=#0B0E17;">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">

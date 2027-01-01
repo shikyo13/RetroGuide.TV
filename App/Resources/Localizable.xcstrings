@@ -1365,155 +1365,6 @@
         }
       }
     },
-    "%@ holiday price" : {
-      "comment" : "Settings row value: the price of RetroGuide Pro",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, precio navideño"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, preço de fim de ano"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, prix spécial fêtes"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, prezzo delle feste"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Festtagspreis %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feestdagenprijs %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Julpris %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Świąteczna cena %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sváteční cena %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Праздничная цена: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ホリデー価格 %@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연말 특가 %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "节日优惠价 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "節日優惠價 %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "त्योहारी कीमत %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ছুটির দাম %@"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सणासुदीची किंमत %@"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "பண்டிகைக் கால விலை %@"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "పండుగ ధర %@"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "તહેવારની કિંમત %@"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಹಬ್ಬದ ಬೆಲೆ %@"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഉത്സവകാല വില %@"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਤਿਉਹਾਰੀ ਕੀਮਤ %@"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଛୁଟିଦିନ ମୂଲ୍ୟ %@"
-          }
-        }
-      }
-    },
     "%@ is already added." : {
       "localizations" : {
         "es" : {
@@ -3497,151 +3348,151 @@
         }
       }
     },
-    "%@ through December 31. One purchase, no subscription." : {
-      "comment" : "The price of RetroGuide Pro, under “Holiday price on RetroGuide Pro”",
+    "%@. One purchase, no subscription." : {
+      "comment" : "The price of RetroGuide Pro, in a notice over the guide",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ hasta el 31 de diciembre. Un solo pago, sin suscripción."
+            "value" : "%@. Un solo pago, sin suscripción."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ até 31 de dezembro. Uma compra, sem assinatura."
+            "value" : "%@. Uma compra, sem assinatura."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jusqu'au 31 décembre. Un seul achat, sans abonnement."
+            "value" : "%@. Un seul achat, sans abonnement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ fino al 31 dicembre. Un solo acquisto, nessun abbonamento."
+            "value" : "%@. Un solo acquisto, nessun abbonamento."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ bis 31. Dezember. Ein Kauf, kein Abo."
+            "value" : "%@. Ein Kauf, kein Abo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tot en met 31 december. Eén aankoop, geen abonnement."
+            "value" : "%@. Eén aankoop, geen abonnement."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ till och med 31 december. Ett köp, inget abonnemang."
+            "value" : "%@. Ett köp, inget abonnemang."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ do 31 grudnia. Jeden zakup, bez subskrypcji."
+            "value" : "%@. Jeden zakup, bez subskrypcji."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ do 31. prosince. Jeden nákup, žádné předplatné."
+            "value" : "%@. Jeden nákup, žádné předplatné."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ до 31 декабря. Одна покупка, без подписки."
+            "value" : "%@. Одна покупка, без подписки."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "12月31日まで%@。1回購入するだけで、サブスクリプションは不要です。"
+            "value" : "%@。1回購入するだけで、サブスクリプションは不要です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "12월 31일까지 %@. 한 번 구입하면 구독이 필요 없습니다."
+            "value" : "%@. 한 번 구입하면 구독이 필요 없습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@，截至 12 月 31 日。一次购买，无需订阅。"
+            "value" : "%@，一次购买，无需订阅。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@，至 12 月 31 日止。一次購買，無須訂閱。"
+            "value" : "%@，一次購買，無須訂閱。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "31 दिसंबर तक %@। एक बार ख़रीदें, कोई सब्सक्रिप्शन नहीं।"
+            "value" : "%@। एक बार ख़रीदें, कोई सब्सक्रिप्शन नहीं।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "৩১ ডিসেম্বর পর্যন্ত %@। একবার কিনুন, কোনো সাবস্ক্রিপশন নেই।"
+            "value" : "%@। একবার কিনুন, কোনো সাবস্ক্রিপশন নেই।"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "31 डिसेंबरपर्यंत %@. एकदाच खरेदी, सबस्क्रिप्शन नाही."
+            "value" : "%@. एकदाच खरेदी, सबस्क्रिप्शन नाही."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "டிசம்பர் 31 வரை %@. ஒருமுறை வாங்குதல், சந்தா இல்லை."
+            "value" : "%@. ஒருமுறை வாங்குதல், சந்தா இல்லை."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "డిసెంబర్ 31 వరకు %@. ఒక్కసారి కొనుగోలు, సబ్‌స్క్రిప్షన్ లేదు."
+            "value" : "%@. ఒక్కసారి కొనుగోలు, సబ్‌స్క్రిప్షన్ లేదు."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "31 ડિસેમ્બર સુધી %@. એક જ ખરીદી, કોઈ સબ્સ્ક્રિપ્શન નહીં."
+            "value" : "%@. એક જ ખરીદી, કોઈ સબ્સ્ક્રિપ્શન નહીં."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಡಿಸೆಂಬರ್ 31ರವರೆಗೆ %@. ಒಂದು ಬಾರಿ ಖರೀದಿ, ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ."
+            "value" : "%@. ಒಂದು ಬಾರಿ ಖರೀದಿ, ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ഡിസംബർ 31 വരെ %@. ഒറ്റ വാങ്ങൽ, സബ്സ്ക്രിപ്ഷൻ ഇല്ല."
+            "value" : "%@. ഒറ്റ വാങ്ങൽ, സബ്സ്ക്രിപ്ഷൻ ഇല്ല."
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "31 ਦਸੰਬਰ ਤੱਕ %@। ਇੱਕ ਵਾਰ ਦੀ ਖ਼ਰੀਦ, ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।"
+            "value" : "%@। ਇੱਕ ਵਾਰ ਦੀ ਖ਼ਰੀਦ, ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।"
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "31 ଡିସେମ୍ବର ପର୍ଯ୍ୟନ୍ତ %@। ଥରେ କିଣନ୍ତୁ, କୌଣସି ସବସ୍କ୍ରିପସନ୍ ନାହିଁ।"
+            "value" : "%@। ଥରେ କିଣନ୍ତୁ, କୌଣସି ସବସ୍କ୍ରିପସନ୍ ନାହିଁ।"
           }
         }
       }
@@ -48928,304 +48779,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按住：選項"
-          }
-        }
-      }
-    },
-    "Holiday price on RetroGuide Pro" : {
-      "comment" : "Title of a notice shown once in the guide",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Precio navideño en RetroGuide Pro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preço de fim de ano no RetroGuide Pro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prix spécial fêtes sur RetroGuide Pro"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prezzo delle feste per RetroGuide Pro"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Festtagspreis für RetroGuide Pro"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feestdagenprijs voor RetroGuide Pro"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Julpris på RetroGuide Pro"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Świąteczna cena RetroGuide Pro"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sváteční cena RetroGuide Pro"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Праздничная цена на RetroGuide Pro"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Proのホリデー価格"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro 연말 특가"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro 节日优惠价"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro 節日優惠價"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro पर त्योहारी कीमत"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro-তে ছুটির দাম"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro साठी सणासुदीची किंमत"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro-க்கு பண்டிகைக் கால விலை"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Proపై పండుగ ధర"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro પર તહેવારની કિંમત"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Proಗೆ ಹಬ್ಬದ ಬೆಲೆ"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro-യ്ക്ക് ഉത്സവകാല വില"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro 'ਤੇ ਤਿਉਹਾਰੀ ਕੀਮਤ"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RetroGuide Pro ପାଇଁ ଛୁଟିଦିନ ମୂଲ୍ୟ"
-          }
-        }
-      }
-    },
-    "Holiday price through December 31" : {
-      "comment" : "Above the button that buys RetroGuide Pro",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Precio navideño hasta el 31 de diciembre"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preço de fim de ano até 31 de dezembro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prix spécial fêtes jusqu'au 31 décembre"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prezzo delle feste fino al 31 dicembre"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Festtagspreis bis 31. Dezember"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feestdagenprijs tot en met 31 december"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Julpris till och med 31 december"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Świąteczna cena do 31 grudnia"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sváteční cena do 31. prosince"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Праздничная цена до 31 декабря"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "12月31日までのホリデー価格"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "12월 31일까지 연말 특가"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "节日优惠价，截至 12 月 31 日"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "節日優惠價，至 12 月 31 日止"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "31 दिसंबर तक त्योहारी कीमत"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "৩১ ডিসেম্বর পর্যন্ত ছুটির দাম"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "31 डिसेंबरपर्यंत सणासुदीची किंमत"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "டிசம்பர் 31 வரை பண்டிகைக் கால விலை"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "డిసెంబర్ 31 వరకు పండుగ ధర"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "31 ડિસેમ્બર સુધી તહેવારની કિંમત"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಡಿಸೆಂಬರ್ 31ರವರೆಗೆ ಹಬ್ಬದ ಬೆಲೆ"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഡിസംബർ 31 വരെ ഉത്സവകാല വില"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "31 ਦਸੰਬਰ ਤੱਕ ਤਿਉਹਾਰੀ ਕੀਮਤ"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "31 ଡିସେମ୍ବର ପର୍ଯ୍ୟନ୍ତ ଛୁଟିଦିନ ମୂଲ୍ୟ"
           }
         }
       }

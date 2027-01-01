@@ -8,8 +8,6 @@ struct ProUpgradeView: View {
         static let controlsAlignment = PlatformMetric.value(tv: HorizontalAlignment.leading, touch: .center)
         static let statusAlignment = PlatformMetric.value(tv: TextAlignment.leading, touch: .center)
         static let controlsSpacing = PlatformMetric.value(tv: DesignTokens.Spacing.md, touch: DesignTokens.Spacing.xxs)
-        /// Between the holiday price and the button it belongs to, over the usual spacing.
-        static let noticeSpacing = PlatformMetric.value(tv: CGFloat.zero, touch: DesignTokens.Spacing.xs)
     }
 
     var featuredBenefit: ProBenefit?
@@ -20,7 +18,7 @@ struct ProUpgradeView: View {
     var body: some View {
         let pro = app.pro
         let featured = pro.isPro ? nil : (featuredBenefit ?? entry.featuredBenefit)
-        SettingsPage(title: featured?.title ?? "RetroGuide Pro", wrapsTitleOnTouch: featured != nil) {
+        SettingsPage(title: featured?.title ?? ProStore.productName, wrapsTitleOnTouch: featured != nil) {
             if let featured {
                 Text(featured.detail)
                     .font(Typography.bodyEmphasis)
@@ -61,13 +59,6 @@ struct ProUpgradeView: View {
     @ViewBuilder
     private func purchaseControls(_ pro: ProStore) -> some View {
         VStack(alignment: Layout.controlsAlignment, spacing: Layout.controlsSpacing) {
-            if pro.holidayPrice != nil {
-                Text("Holiday price through December 31")
-                    .font(Typography.bodyEmphasis)
-                    .foregroundStyle(theme.textPrimary)
-                    .multilineTextAlignment(Layout.statusAlignment)
-                    .padding(.bottom, Layout.noticeSpacing)
-            }
             Button {
                 Task { await pro.purchase() }
             } label: {

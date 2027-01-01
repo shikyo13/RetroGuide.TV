@@ -4,7 +4,7 @@ import SwiftUI
 /// Settings home, layered over live TV (which shrinks to picture-in-picture).
 struct SettingsView: View {
     /// The product name, shown untranslated.
-    private static let proName = "RetroGuide Pro"
+    private static let proName = ProStore.productName
     #if os(tvOS)
     private static let appSectionName = AppIdentity.productName
     #else
@@ -30,8 +30,7 @@ struct SettingsView: View {
                             SettingsRowLabel(
                                 title: app.pro.isPro ? Self.proName : String(localized: "Upgrade to Pro"),
                                 systemImage: "star.circle",
-                                value: proSummary,
-                                shortValue: app.pro.holidayPrice
+                                value: proSummary
                             )
                         }
                         #if os(tvOS)
@@ -133,7 +132,6 @@ struct SettingsView: View {
 
     private var proSummary: String {
         if app.pro.isPro { return String(localized: "Active", comment: "Settings row value: the RetroGuide Pro purchase is in effect") }
-        if let price = app.pro.holidayPrice { return String(localized: "\(price) holiday price") }
         return app.pro.displayPrice ?? ProLockedRow.badge
     }
 

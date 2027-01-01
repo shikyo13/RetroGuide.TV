@@ -43,7 +43,7 @@ struct GuideView: View {
     var body: some View {
         guide
             .modifier(GuideChannelControls())
-            .holidayPriceAnnouncement(isGuideEmpty: channels.isEmpty)
+            .proNotice(isGuideEmpty: channels.isEmpty)
     }
 
     @ViewBuilder

@@ -93,6 +93,7 @@ extension AppModel {
 
     private func recordWatchTime(_ crossed: [UsageEvent.WatchTime]) {
         for threshold in crossed { recordUsage(.watchTime, detail: threshold.rawValue) }
+        if !crossed.isEmpty { store.proNoticePacing.recordWatching() }
     }
 
     private var currentPlayer: UsageEvent.Player {

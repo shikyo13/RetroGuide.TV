@@ -160,6 +160,8 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         case schedule
         case topShelf
         case widgets
+        /// The notice over the guide.
+        case notice
         case other
     }
 

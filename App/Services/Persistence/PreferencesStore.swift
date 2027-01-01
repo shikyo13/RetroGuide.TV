@@ -49,8 +49,7 @@ struct PreferencesStore {
         static let sharedLibraries = "sharedLibrarySelections.v1"
         static let libraryChannelFilters = "libraryChannelFilters.v1"
         static let sharedReminders = "sharedProgramReminders.v1"
-        static let holidayPriceAnnounced = "holidayPriceAnnounced.2026"
-        static let knownHolidayPrice = "knownHolidayPrice.2026"
+        static let proNoticePacing = "proNoticePacing.v1"
     }
 
     let defaults: UserDefaults
@@ -87,16 +86,10 @@ struct PreferencesStore {
         nonmutating set { defaults.set(newValue, forKey: Key.lastChannelID) }
     }
 
-    /// The guide has mentioned the holiday price on this device. Signing out keeps it: once is once.
-    var holidayPriceAnnounced: Bool {
-        get { defaults.bool(forKey: Key.holidayPriceAnnounced) }
-        nonmutating set { defaults.set(newValue, forKey: Key.holidayPriceAnnounced) }
-    }
-
-    /// What Pro cost on this device before any App Store ended the holiday price.
-    var knownHolidayPrice: String? {
-        get { defaults.string(forKey: Key.knownHolidayPrice) }
-        nonmutating set { defaults.set(newValue, forKey: Key.knownHolidayPrice) }
+    /// The guide's notices about Pro on this device. Signing out keeps them.
+    var proNoticePacing: ProNoticePacing {
+        get { decode(ProNoticePacing.self, forKey: Key.proNoticePacing) ?? ProNoticePacing() }
+        nonmutating set { encode(newValue, forKey: Key.proNoticePacing) }
     }
 
     var viewing: ViewingPreferences {

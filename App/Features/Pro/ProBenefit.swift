@@ -78,4 +78,11 @@ struct ProBenefit: Identifiable {
     static let all: [ProBenefit] = [
         favorites, reminders, widgets, ads, servers, customChannels, themes, scheduling
     ]
+
+    /// The ones the notice over the guide names. Apple TV has no ads to remove.
+    #if os(tvOS)
+    static let highlights: [ProBenefit] = [customChannels, favorites, scheduling, themes]
+    #else
+    static let highlights: [ProBenefit] = [customChannels, favorites, reminders, ads]
+    #endif
 }

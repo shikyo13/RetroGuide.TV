@@ -13,6 +13,9 @@ final class ProStore {
         static let pro = "com.adamhunt.retroguide.pro"
     }
 
+    /// Not translated: a product name.
+    static let productName = "RetroGuide Pro"
+
     enum PurchaseState: Equatable {
         case idle
         case purchasing
@@ -33,21 +36,12 @@ final class ProStore {
     private(set) var isLoadingProduct = false
     private(set) var purchaseState = PurchaseState.idle
 
-    @ObservationIgnored private let preferences = PreferencesStore()
     @ObservationIgnored private var updatesTask: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: AppIdentity.bundleIdentifier, category: "Pro")
 
     /// The price as the App Store writes it for the viewer's country.
     var displayPrice: String? {
         DebugLaunchOptions.price ?? product?.displayPrice
-    }
-
-    /// The price of Pro while it's the holiday price and there's someone to
-    /// tell: without Pro, and once the App Store has said what it is.
-    var holidayPrice: String? {
-        guard hasLoaded, !isPro, let price = displayPrice,
-              HolidayPrice.isOn(at: .now, price: price, known: preferences.knownHolidayPrice) else { return nil }
-        return price
     }
 
     var access: ProAccess {
@@ -148,7 +142,6 @@ final class ProStore {
         do {
             if let loaded = try await Product.products(for: [ProductID.pro]).first {
                 product = loaded
-                if HolidayPrice.isEverywhere(at: .now) { preferences.knownHolidayPrice = loaded.displayPrice }
             }
         } catch {
             logger.error("Couldn't load products: \(error.localizedDescription, privacy: .public)")

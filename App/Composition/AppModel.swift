@@ -117,6 +117,8 @@ final class AppModel {
     let servers: ServerLibrary
     @ObservationIgnored private var nowPlaying: NowPlayingPublisher?
     let pro = ProStore()
+    /// The guide's notice about Pro is up (see `ProNotice`).
+    @ObservationIgnored var isShowingProNotice = false
     let identities: ServerIdentities
 
     @ObservationIgnored let store: PreferencesStore

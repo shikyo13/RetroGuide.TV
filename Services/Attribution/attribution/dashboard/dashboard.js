@@ -431,7 +431,7 @@ const WATCH_TIMES = { '15m': '15 minutes', '1h': '1 hour', '3h': '3 hours', '6h'
 const PRO_ENTRIES = {
   settings: 'Settings', theme: 'Themes', channels: 'Custom channels', favorites: 'Favorites', guide: 'Guide',
   reminders: 'Reminders', setup: 'Setup', servers: 'Another server', schedule: 'Schedule options',
-  topShelf: 'Top Shelf', widgets: 'Widgets', other: 'Other', unknown: 'Not recorded (before 1.11.4)',
+  topShelf: 'Top Shelf', widgets: 'Widgets', notice: 'Notice in the guide', other: 'Other', unknown: 'Not recorded (before 1.11.4)',
 };
 const PURCHASE_STEPS = {
   started: 'Tapped Buy', completed: 'Bought', pending: 'Waiting for approval', cancelled: 'Cancelled',
