@@ -104097,150 +104097,150 @@
         }
       }
     },
-    "Use your own library or one shared with you. No videos are included." : {
+    "Use your own library or one shared with you. The demo includes sample films." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa tu propia biblioteca o una que hayan compartido contigo. No se incluyen vídeos."
+            "value" : "Usa tu propia biblioteca o una que hayan compartido contigo. La demo incluye películas de muestra."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use sua própria biblioteca ou uma compartilhada com você. O app não inclui vídeos."
+            "value" : "Use sua própria biblioteca ou uma compartilhada com você. A demonstração inclui filmes de exemplo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez votre propre bibliothèque ou une bibliothèque partagée avec vous. Aucune vidéo n’est fournie."
+            "value" : "Utilisez votre propre bibliothèque ou une bibliothèque partagée avec vous. La démo comprend des films d’exemple."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa la tua libreria o una condivisa con te. Non sono inclusi video."
+            "value" : "Usa la tua libreria o una condivisa con te. La demo include film di esempio."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwende deine eigene Mediathek oder eine, die für dich freigegeben wurde. Es sind keine Videos enthalten."
+            "value" : "Verwende deine eigene Mediathek oder eine, die für dich freigegeben wurde. Die Demo enthält Beispielfilme."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik je eigen bibliotheek of een die met je is gedeeld. De app bevat geen video’s."
+            "value" : "Gebruik je eigen bibliotheek of een die met je is gedeeld. De demo bevat voorbeeldfilms."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Använd ditt eget bibliotek eller ett som delats med dig. Inga videor ingår."
+            "value" : "Använd ditt eget bibliotek eller ett som delats med dig. Demon innehåller exempelfilmer."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Użyj własnej biblioteki lub takiej, którą Ci udostępniono. Aplikacja nie zawiera filmów."
+            "value" : "Użyj własnej biblioteki lub takiej, którą Ci udostępniono. Demo zawiera przykładowe filmy."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Použijte vlastní knihovnu nebo knihovnu, kterou s vámi někdo sdílí. Aplikace neobsahuje žádná videa."
+            "value" : "Použijte vlastní knihovnu nebo knihovnu, kterou s vámi někdo sdílí. Demo obsahuje ukázkové filmy."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используйте свою медиатеку или ту, к которой вам открыли доступ. В приложении нет готовых видео."
+            "value" : "Используйте свою медиатеку или ту, к которой вам открыли доступ. В демо есть примеры фильмов."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自分のライブラリまたは共有されたライブラリを使えます。動画は付属していません。"
+            "value" : "自分のライブラリまたは共有されたライブラリを使えます。デモにはサンプル映画が含まれています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "내 라이브러리나 나에게 공유된 라이브러리를 사용하세요. 동영상은 제공되지 않습니다."
+            "value" : "내 라이브러리나 나에게 공유된 라이브러리를 사용하세요. 데모에는 샘플 영화가 포함되어 있습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用自己的媒体库或他人与你共享的媒体库。本应用不提供视频。"
+            "value" : "使用自己的媒体库或他人与你共享的媒体库。演示包含示例影片。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用自己的媒體庫或別人與你共享的媒體庫。本 App 不提供影片。"
+            "value" : "使用自己的媒體庫或別人與你共享的媒體庫。示範包含範例影片。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अपनी लाइब्रेरी या आपके साथ शेयर की गई लाइब्रेरी इस्तेमाल करें। ऐप में वीडियो शामिल नहीं हैं।"
+            "value" : "अपनी लाइब्रेरी या आपके साथ शेयर की गई लाइब्रेरी इस्तेमाल करें। डेमो में नमूना फ़िल्में शामिल हैं।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "নিজের লাইব্রেরি বা আপনার সঙ্গে শেয়ার করা লাইব্রেরি ব্যবহার করুন। অ্যাপে কোনো ভিডিও দেওয়া হয় না।"
+            "value" : "নিজের লাইব্রেরি বা আপনার সঙ্গে শেয়ার করা লাইব্রেরি ব্যবহার করুন। ডেমোতে নমুনা চলচ্চিত্র আছে।"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "तुमची स्वतःची किंवा तुमच्यासोबत शेअर केलेली लायब्ररी वापरा. अ‍ॅपमध्ये व्हिडिओ दिलेले नाहीत."
+            "value" : "तुमची स्वतःची किंवा तुमच्यासोबत शेअर केलेली लायब्ररी वापरा. डेमोमध्ये नमुना चित्रपट आहेत."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "உங்கள் சொந்த நூலகத்தையோ உங்களுடன் பகிரப்பட்ட நூலகத்தையோ பயன்படுத்தலாம். செயலியில் வீடியோக்கள் இல்லை."
+            "value" : "உங்கள் சொந்த நூலகத்தையோ உங்களுடன் பகிரப்பட்ட நூலகத்தையோ பயன்படுத்தலாம். டெமோவில் மாதிரித் திரைப்படங்கள் உள்ளன."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "మీ సొంత లైబ్రరీని లేదా మీతో పంచుకున్న లైబ్రరీని వాడండి. యాప్‌లో వీడియోలు ఉండవు."
+            "value" : "మీ సొంత లైబ్రరీని లేదా మీతో పంచుకున్న లైబ్రరీని వాడండి. డెమోలో నమూనా చిత్రాలు ఉన్నాయి."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "તમારી પોતાની લાઇબ્રેરી અથવા તમારી સાથે શેર કરેલી લાઇબ્રેરી વાપરો. ઍપમાં વીડિયો સામેલ નથી."
+            "value" : "તમારી પોતાની લાઇબ્રેરી અથવા તમારી સાથે શેર કરેલી લાઇબ્રેરી વાપરો. ડેમોમાં નમૂનાની ફિલ્મો છે."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ನಿಮ್ಮ ಸ್ವಂತ ಲೈಬ್ರರಿ ಅಥವಾ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡ ಲೈಬ್ರರಿ ಬಳಸಿ. ಆ್ಯಪ್‌ನಲ್ಲಿ ವೀಡಿಯೊಗಳಿಲ್ಲ."
+            "value" : "ನಿಮ್ಮ ಸ್ವಂತ ಲೈಬ್ರರಿ ಅಥವಾ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಂಡ ಲೈಬ್ರರಿ ಬಳಸಿ. ಡೆಮೊದಲ್ಲಿ ಮಾದರಿ ಚಲನಚಿತ್ರಗಳಿವೆ."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "സ്വന്തം ലൈബ്രറിയോ നിങ്ങളുമായി പങ്കിട്ട ലൈബ്രറിയോ ഉപയോഗിക്കാം. ആപ്പിൽ വീഡിയോകൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+            "value" : "സ്വന്തം ലൈബ്രറിയോ നിങ്ങളുമായി പങ്കിട്ട ലൈബ്രറിയോ ഉപയോഗിക്കാം. ഡെമോയിൽ സാമ്പിൾ സിനിമകളുണ്ട്."
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਲਾਇਬ੍ਰੇਰੀ ਵਰਤੋ। ਐਪ ਵਿੱਚ ਵੀਡੀਓ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।"
+            "value" : "ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਤੁਹਾਡੇ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਲਾਇਬ੍ਰੇਰੀ ਵਰਤੋ। ਡੈਮੋ ਵਿੱਚ ਨਮੂਨਾ ਫ਼ਿਲਮਾਂ ਹਨ।"
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ନିଜ ଲାଇବ୍ରେରୀ କିମ୍ବା ଆପଣଙ୍କ ସହ ଶେୟାର ହୋଇଥିବା ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରନ୍ତୁ। ଆପ୍‌ରେ ଭିଡିଓ ଦିଆଯାଏ ନାହିଁ।"
+            "value" : "ନିଜ ଲାଇବ୍ରେରୀ କିମ୍ବା ଆପଣଙ୍କ ସହ ଶେୟାର ହୋଇଥିବା ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରନ୍ତୁ। ଡେମୋରେ ନମୁନା ଚଳଚ୍ଚିତ୍ର ଅଛି।"
           }
         }
       }

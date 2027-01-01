@@ -4,7 +4,7 @@ import SwiftUI
 /// "Try Demo" and "Setup Help". Closing the help returns to the same setup
 /// step unless the viewer chose the demo or a sign-in option there.
 struct ServerHelpButtons: View {
-    static let accessExplanation = String(localized: "Use your own library or one shared with you. No videos are included.")
+    static let accessExplanation = String(localized: "Use your own library or one shared with you. The demo includes sample films.")
 
     private enum Choice {
         case demo
