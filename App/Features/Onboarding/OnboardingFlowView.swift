@@ -9,8 +9,28 @@ struct OnboardingFlowView: View {
     @State private var reviewingServers = false
     @State private var showsPro = false
     @State private var isStarting = false
+    @State private var demo: DemoSession?
 
     var body: some View {
+        // The setup step stays where it was while the demo is open.
+        Group {
+            if let demo {
+                DemoView(session: demo, onConnect: connectFromDemo) { self.demo = nil }
+            } else {
+                setup
+            }
+        }
+        .animation(DesignTokens.Motion.standardEase, value: demo == nil)
+        .onAppear {
+            if model == nil {
+                model = OnboardingModel(identities: app.identities, accountToken: app.servers.plexAccountToken,
+                    onPlexAccountTokenChanged: app.servers.savePlexAccountToken)
+            }
+        }
+        .onDisappear { model?.cancel() }
+    }
+
+    private var setup: some View {
         VStack(spacing: DesignTokens.Spacing.xl) {
             BrandMark()
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -32,13 +52,6 @@ struct OnboardingFlowView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .screenBackground()
         .crtEffect()
-        .onAppear {
-            if model == nil {
-                model = OnboardingModel(identities: app.identities, accountToken: app.servers.plexAccountToken,
-                    onPlexAccountTokenChanged: app.servers.savePlexAccountToken)
-            }
-        }
-        .onDisappear { model?.cancel() }
         .appSheet(isPresented: $showsPro) { ProUpgradeSheet(entry: .setup) }
     }
 
@@ -57,7 +70,7 @@ struct OnboardingFlowView: View {
                 onBuild: build
             )
         } else if let model {
-            ServerSetupStepsView(model: model, onCancel: cancelServerSetup, libraryConfirmTitle: String(localized: "Continue")) { pending, selected in
+            ServerSetupStepsView(model: model, onCancel: cancelServerSetup, onDemo: openDemo, libraryConfirmTitle: String(localized: "Continue")) { pending, selected in
                 var account = pending.account
                 account.selectedLibraryIDs = selected
                 selectedServers.append(OnboardingModel.PendingServer(
@@ -69,6 +82,18 @@ struct OnboardingFlowView: View {
                 Button("Back to Selected Servers", action: cancelServerSetup)
                     .buttonStyle(.retro)
             }
+        }
+    }
+
+    private func openDemo(from origin: DemoSession.Origin) {
+        demo = DemoSession(engineKind: app.store.preferences.playerEngine, origin: origin)
+    }
+
+    private func connectFromDemo(_ kind: ServerKind) {
+        demo = nil
+        switch kind {
+        case .plex: model?.beginPlex()
+        case .jellyfin: model?.beginJellyfin()
         }
     }
 

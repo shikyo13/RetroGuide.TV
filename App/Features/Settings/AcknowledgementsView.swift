@@ -1,6 +1,8 @@
+import RetroGuideKit
 import SwiftUI
 
-/// Open-source notices for software bundled in the app (required by the LGPL).
+/// Open-source notices for software bundled in the app (required by the LGPL)
+/// and credits for the demo's films (required by their licenses).
 struct AcknowledgementsView: View {
     private enum Resource {
         static let licenseName = "LGPL-3.0"
@@ -37,6 +39,13 @@ struct AcknowledgementsView: View {
                 ForEach(Self.components) { component in
                     Button {} label: {
                         SettingsRowLabel(title: component.name, systemImage: "shippingbox", value: "\(component.license) · \(component.source)", accessory: nil)
+                    }
+                }
+            }
+            SettingsSection(String(localized: "Demo Films")) {
+                ForEach(DemoFilm.allCases) { film in
+                    Button {} label: {
+                        SettingsRowLabel(title: film.title, systemImage: "film", value: "© Blender Foundation · \(film.license) · \(film.source)", accessory: nil)
                     }
                 }
             }

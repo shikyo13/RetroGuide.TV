@@ -55,12 +55,7 @@ struct GuideTouchView: View {
         .onChange(of: isNarrowLayout) { fitWindowToWidth() }
         .onChange(of: lineupRevision) { model.replaceChannels(channels) }
         .onChange(of: channels.map(\.id)) { model.replaceChannels(channels) }
-        .task {
-            while !Task.isCancelled {
-                try? await Task.sleep(for: GuideLayout.Time.followInterval)
-                model.followLiveTime()
-            }
-        }
+        .followsLiveTime(model)
         .animation(DesignTokens.Motion.quickEase, value: model.windowStart)
         .animation(DesignTokens.Motion.quickEase, value: model.focusAnchor)
     }

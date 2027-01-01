@@ -6,6 +6,8 @@ struct GuideGridView: View {
     let model: GuideModel
     let tunedChannelID: String?
     let showsFocus: Bool
+    /// Rows the grid keeps room for.
+    var rows = GuideLayout.visibleRows
 
     @Environment(\.guideChannelColumnWidth) private var channelColumnWidth
 
@@ -18,17 +20,17 @@ struct GuideGridView: View {
                 )
                 VStack(alignment: .leading, spacing: GuideLayout.rowSpacing) {
                     GuideTimeRuler(scale: scale)
-                    rows(scale: scale, now: context.date)
+                    channelRows(scale: scale, now: context.date)
                 }
                 .overlay(alignment: .topLeading) {
                     NowLine(scale: scale, now: context.date)
                 }
             }
         }
-        .frame(height: GuideLayout.rulerHeight + GuideLayout.rowSpacing + GuideLayout.gridHeight)
+        .frame(height: GuideLayout.gridHeight(rows: rows))
     }
 
-    private func rows(scale: GuideTimeScale, now: Date) -> some View {
+    private func channelRows(scale: GuideTimeScale, now: Date) -> some View {
         VStack(spacing: GuideLayout.rowSpacing) {
             ForEach(model.visibleRows, id: \.self) { row in
                 let channel = model.channels[row]
@@ -41,7 +43,7 @@ struct GuideGridView: View {
                 )
             }
         }
-        .frame(height: GuideLayout.gridHeight, alignment: .top)
+        .frame(height: GuideLayout.rowsHeight(rows), alignment: .top)
     }
 }
 

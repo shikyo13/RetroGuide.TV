@@ -27,13 +27,6 @@ final class AppModel {
         static let offlineRecheckInterval: Duration = .seconds(30)
     }
 
-    private enum Lifecycle {
-        /// How long the app can be in the background before the stream is
-        /// released. Pulling Notification Center all the way down counts as
-        /// the background on iPhone: a glance at it keeps the channel on.
-        static let backgroundGrace: Duration = .seconds(20)
-    }
-
     private(set) var isManagingStartup = false
 
     private(set) var phase: Phase = .launching
@@ -130,10 +123,7 @@ final class AppModel {
     @ObservationIgnored private let engine = LineupEngine()
     @ObservationIgnored private var healthTask: Task<Void, Never>?
     @ObservationIgnored private var offlineRecheck: Task<Void, Never>?
-    /// When the app went to the background, and the release of the stream
-    /// waiting out ``Lifecycle/backgroundGrace``.
-    @ObservationIgnored private var backgroundedAt: ContinuousClock.Instant?
-    @ObservationIgnored private var backgroundRelease: Task<Void, Never>?
+    @ObservationIgnored private let backgroundHold = BackgroundStreamHold()
     @ObservationIgnored private(set) var isInBackground = false
     @ObservationIgnored private var isRecheckingServers = false
     @ObservationIgnored private let networkMonitor = NetworkChangeMonitor()
@@ -417,17 +407,7 @@ final class AppModel {
         countWatchTime()
         updateWhatsOnWidget()
         whatsOnWidget.reloadForHomeScreen()
-        guard !tuner.isPictureInPictureActive else { return }
-        backgroundedAt = .now
-        backgroundRelease?.cancel()
-        // Out of sight and not in Picture in Picture: hold the stream rather
-        // than play sound to a picture that can't be drawn.
-        guard tuner.leavesSight() else { return }
-        backgroundRelease = Task { [weak self] in
-            try? await Task.sleep(for: Lifecycle.backgroundGrace)
-            guard !Task.isCancelled, let self, !tuner.isPictureInPictureActive else { return }
-            tuner.suspend()
-        }
+        backgroundHold.enteredBackground(tuner)
     }
 
     /// Back from the background: the stream carries on after a short time
@@ -441,14 +421,7 @@ final class AppModel {
         recordActive()
         if settingsSync.isEnabled { settingsSync.retry() }
         isInBackground = false
-        // Back in the app: the channel carries on full screen, not twice.
-        tuner.closePictureInPicture()
-        backgroundRelease?.cancel()
-        backgroundRelease = nil
-        if let backgroundedAt, ContinuousClock.now - backgroundedAt >= Lifecycle.backgroundGrace {
-            tuner.suspend()
-        }
-        backgroundedAt = nil
+        backgroundHold.becameActive(tuner)
         guard phase == .ready else { return }
         #if os(tvOS)
         // Home-screen artwork is discardable; restore files purged while the app was away.

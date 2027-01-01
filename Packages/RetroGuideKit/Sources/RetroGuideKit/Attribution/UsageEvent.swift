@@ -187,8 +187,19 @@ public struct UsageEvent: Codable, Hashable, Sendable {
         case plexOpenInvitations
         case plexSearchAgain
         case plexSwitchAccount
+        /// The sample guide (versions before the demo).
         case guidePreview
         case noServerHelp
+        /// The server setup page was opened from the empty Plex account.
+        case serverGuide
+        /// The demo was opened, from any setup screen.
+        case demoStarted
+        /// The demo was opened from a Plex account without servers.
+        case demoFromEmptyAccount
+        /// The demo's first picture came on.
+        case demoPlayed
+        case demoConnectPlex
+        case demoConnectJellyfin
         case jellyfinStart
         case jellyfinFind
         case jellyfinDiscoveredSignIn

@@ -89,12 +89,7 @@ struct GuideRemoteView: View {
         }
         .onChange(of: lineupRevision) { model.replaceChannels(channels) }
         .onChange(of: channels.map(\.id)) { model.replaceChannels(channels) }
-        .task {
-            while !Task.isCancelled {
-                try? await Task.sleep(for: GuideLayout.Time.followInterval)
-                model.followLiveTime()
-            }
-        }
+        .followsLiveTime(model)
         .onChange(of: focusRequest) { _, request in
             switch request?.target {
             case .topBar: focusHeader()

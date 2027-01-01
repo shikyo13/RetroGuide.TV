@@ -1,7 +1,7 @@
 import RetroGuideKit
 import SwiftUI
 
-/// Uses real schedule cells, separate from the player's guide and its watch history.
+/// A picture of the guide, made of real schedule cells.
 struct SampleGuideView: View {
     private enum Layout {
         static let compactSlots = 2
@@ -12,16 +12,13 @@ struct SampleGuideView: View {
     @Environment(\.theme) private var theme
     @Environment(\.guideChannelColumnWidth) private var column
     @Environment(\.isNarrowLayout) private var narrow
-    @State private var selection: ScheduledProgram?
-    @FocusState private var focus: ScheduledProgram?
 
     var body: some View {
         TimelineView(.everyMinute) { context in
             let now = context.date
             let interval = DateInterval(start: GuideLayout.slotStart(containing: now),
                                         duration: GuideLayout.Time.slot * Double(narrow ? Layout.compactSlots : GuideLayout.Time.visibleSlots))
-            let selected = selection.flatMap { $0.start < interval.end && $0.slotEnd > interval.start ? $0 : nil }
-                ?? Layout.channels.first?.timeline.program(at: now)
+            let selected = Layout.channels.first?.timeline.program(at: now)
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
                 if let selected { details(selected, now: now) }
                 GeometryReader { proxy in
@@ -37,7 +34,6 @@ struct SampleGuideView: View {
                 .frame(height: Layout.height)
             }
         }
-        .onChange(of: focus) { if let focus { selection = focus } }
     }
 
     private func details(_ program: ScheduledProgram, now: Date) -> some View {
@@ -57,7 +53,6 @@ struct SampleGuideView: View {
                 .font(Typography.caption)
                 .foregroundStyle(theme.accent)
         }
-        .accessibilityElement(children: .combine)
         .panel(padding: DesignTokens.Spacing.md)
     }
 
@@ -75,14 +70,7 @@ struct SampleGuideView: View {
             }
             .frame(width: column, height: GuideLayout.rowHeight, alignment: .leading)
             ForEach(channel.timeline.programs(overlapping: scale.window)) { program in
-                Button { selection = program } label: {
-                    GuideProgramCell(program: program, scale: scale, now: now, isFocused: selected?.id == program.id)
-                }
-                .buttonStyle(InvisibleButtonStyle())
-                .focused($focus, equals: program)
-                .accessibilityLabel([channel.name, program.item.headline, ScheduleFormatting.range(program)].joined(separator: ", "))
-                .accessibilityAddTraits(selected?.id == program.id ? .isSelected : [])
-                .accessibilityIdentifier("sample-\(channel.number)-\(program.contains(now) ? "current" : program.id)")
+                GuideProgramCell(program: program, scale: scale, now: now, isFocused: selected?.id == program.id)
             }
         }
     }

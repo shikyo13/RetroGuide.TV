@@ -5,6 +5,8 @@ import SwiftUI
 enum PlayerChromeFocus: Hashable {
     /// The full-screen remote input (channel changes, info, guide, Options).
     case remote
+    /// The demo's button for connecting a library.
+    case connect
 }
 
 /// Transient overlays while watching full screen: the channel number, the info
@@ -26,7 +28,9 @@ struct PlayerChromeView: View {
     var isActive = true
     let onOpenGuide: () -> Void
     var onGoBack: () -> Void = {}
-    let onOpenOptions: () -> Void
+    var onOpenOptions: () -> Void = {}
+    /// The demo, which has no Options: the banner offers to connect a library.
+    var onConnectLibrary: (() -> Void)?
 
     @State private var isOSDVisible = false
     @State private var isBannerVisible = false
@@ -65,7 +69,7 @@ struct PlayerChromeView: View {
         }
         .task(id: BannerTrigger(generation: tuner.tuneGeneration, request: bannerRequest)) {
             try? await Task.sleep(for: DebugLaunchOptions.bannerDuration ?? Timing.bannerDuration)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, focus != .connect else { return }
             isBannerVisible = false
         }
         .onAppear { focus = .remote }
@@ -88,7 +92,7 @@ struct PlayerChromeView: View {
         VStack(spacing: DesignTokens.Spacing.md) {
             #if os(iOS)
             if isBannerVisible {
-                PlayerTouchControls(areIconsFaded: usesCorner && isOSDVisible, onCommand: handle)
+                PlayerTouchControls(areIconsFaded: usesCorner && isOSDVisible, offersOptions: onConnectLibrary == nil, onCommand: handle)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
             #endif
@@ -110,9 +114,9 @@ struct PlayerChromeView: View {
             }
             #endif
             if isBannerVisible, let channel = tuner.channel {
-                ChannelBanner(channel: channel, program: bannerProgram, isShowingNext: showsNext, isIndependent: tuner.isWatchingFromBeginning, isCommercial: tuner.isPlayingCommercial && !showsNext)
+                ChannelBanner(channel: channel, program: bannerProgram, isShowingNext: showsNext, isIndependent: tuner.isWatchingFromBeginning, isCommercial: tuner.isPlayingCommercial && !showsNext, connectLibrary: connectLibraryButton)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .allowsHitTesting(false)
+                    .allowsHitTesting(onConnectLibrary != nil)
             }
         }
         .frame(maxWidth: .infinity)
@@ -152,6 +156,15 @@ struct PlayerChromeView: View {
     }
     #endif
 
+    private var connectLibraryButton: ConnectLibraryButton? {
+        onConnectLibrary.map { action in
+            ConnectLibraryButton(focus: $focus, onConnect: action, onLeave: {
+                focus = .remote
+                presentBanner(next: false)
+            })
+        }
+    }
+
     private var bannerProgram: ScheduledProgram? {
         guard let current = tuner.program else { return nil }
         guard showsNext, !tuner.isWatchingFromBeginning else { return current }
@@ -162,7 +175,12 @@ struct PlayerChromeView: View {
         switch command {
         case .channelUp: tuner.channelUp()
         case .channelDown: tuner.channelDown()
-        case .showInfo: presentBanner(next: isBannerVisible)
+        case .showInfo:
+            if isBannerVisible, onConnectLibrary != nil {
+                focus = .connect
+            } else {
+                presentBanner(next: isBannerVisible)
+            }
         case .showNow: presentBanner(next: false)
         case .showNext: presentBanner(next: true)
         case .hideInfo: isBannerVisible = false

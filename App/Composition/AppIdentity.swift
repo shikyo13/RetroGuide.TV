@@ -18,6 +18,8 @@ enum AppIdentity {
     static let supportURL = URL(string: "https://www.retroguide.tv/support")!
     static let privacyURL = URL(string: "https://www.retroguide.tv/privacy")!
     static let changelogURL = URL(string: "https://www.retroguide.tv/changelog")!
+    /// How to set up Plex or Jellyfin, for viewers without a server yet.
+    static let serverSetupURL = URL(string: "https://www.retroguide.tv/server-setup/")!
     static let keychainService = "com.adamhunt.retroguide.tokens"
     static let cacheFolderName = "RetroGuide"
 

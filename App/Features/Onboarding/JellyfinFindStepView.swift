@@ -25,6 +25,8 @@ struct JellyfinFindStepView: View {
 
     let scan: JellyfinScan
     let existingServer: String?
+    /// `nil` where the demo and a shared library aren't offered (adding another server).
+    let onDemo: (() -> Void)?
     let onSharedLibrary: ((ServerKind) -> Void)?
     let isSearching: Bool
     let onChoose: (JellyfinServerInfo) -> Void
@@ -73,8 +75,8 @@ struct JellyfinFindStepView: View {
                 HStack(spacing: DesignTokens.Spacing.md) { actions }
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) { actions }
             }
-            if noResults, let onSharedLibrary {
-                ServerHelpButtons(onSharedLibrary: onSharedLibrary)
+            if noResults, let onDemo, let onSharedLibrary {
+                ServerHelpButtons(onDemo: onDemo, onSharedLibrary: onSharedLibrary)
             }
         }
         .columnWidth(Layout.listWidth)

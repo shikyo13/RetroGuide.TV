@@ -25,6 +25,7 @@ STEPS = {'plexAuthorized', 'plexUsableServers', 'plexSwitchFoundServers', 'plexO
          'jellyfinStart', 'jellyfinDiscoveredSignIn', 'jellyfinAddressSignIn',
          'welcome', 'plexLink', 'plexSignInOpened', 'plexServers', 'jellyfinFind', 'jellyfinFound',
          'plexSearchAgain', 'plexSwitchAccount', 'guidePreview', 'noServerHelp',
+         'serverGuide', 'demoStarted', 'demoFromEmptyAccount', 'demoPlayed', 'demoConnectPlex', 'demoConnectJellyfin',
          'jellyfinSearchAgain', 'jellyfinAddressSubmitted', 'jellyfinAddress', 'jellyfinSignIn', 'libraries', 'failed'}
 LOCATIONS = {'home', 'away'}
 # UsageEvent.Player, TuneTime, WatchTime, ProEntry and PurchaseStep in the app.

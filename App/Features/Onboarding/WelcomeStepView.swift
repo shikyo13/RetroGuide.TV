@@ -14,6 +14,7 @@ struct WelcomeStepView: View {
 
     let onPlex: () -> Void
     let onJellyfin: () -> Void
+    let onDemo: () -> Void
     let onSharedLibrary: (ServerKind) -> Void
 
     @Environment(\.theme) private var theme
@@ -73,14 +74,13 @@ struct WelcomeStepView: View {
     }
 
     private var helpButtons: some View {
-        ServerHelpButtons(onSharedLibrary: onSharedLibrary)
+        ServerHelpButtons(onDemo: onDemo, onSharedLibrary: onSharedLibrary)
     }
 
-    /// A picture here: Preview Guide opens the one to move around in.
+    /// A picture: the demo has the guide to move around in.
     private var sampleGuide: some View {
         SampleGuideView()
             .multilineTextAlignment(.leading)
-            .disabled(true)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

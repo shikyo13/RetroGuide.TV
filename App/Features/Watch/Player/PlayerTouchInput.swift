@@ -71,6 +71,8 @@ struct PlayerTouchControls: View {
 
     /// True while the channel number shows in the icons' place.
     let areIconsFaded: Bool
+    /// Options and Last Channel, beside the channel buttons.
+    var offersOptions = true
     let onCommand: (PlayerCommand) -> Void
 
     var body: some View {
@@ -95,11 +97,13 @@ struct PlayerTouchControls: View {
 
     private var icons: some View {
         HStack(alignment: .top, spacing: DesignTokens.Spacing.sm) {
-            CaptionedIconButton(String(localized: "Options"), caption: String(localized: "Options"), systemImage: "slider.horizontal.3") {
-                onCommand(.openOptions)
-            }
-            CaptionedIconButton(String(localized: "Last channel"), caption: String(localized: "Last", comment: "Short caption under the last-channel button"), systemImage: "arrow.left.arrow.right") {
-                onCommand(.lastChannel)
+            if offersOptions {
+                CaptionedIconButton(String(localized: "Options"), caption: String(localized: "Options"), systemImage: "slider.horizontal.3") {
+                    onCommand(.openOptions)
+                }
+                CaptionedIconButton(String(localized: "Last channel"), caption: String(localized: "Last", comment: "Short caption under the last-channel button"), systemImage: "arrow.left.arrow.right") {
+                    onCommand(.lastChannel)
+                }
             }
             CaptionedIconButton(String(localized: "Channel down"), caption: String(localized: "Ch −", comment: "Short caption under the channel-down button"), systemImage: "chevron.down") {
                 onCommand(.channelDown)

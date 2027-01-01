@@ -9,6 +9,7 @@ struct GuideTouchGrid: View {
     let model: GuideModel
     let tunedChannelID: String?
     let onTune: (Channel) -> Void
+    var offersProgramMenu = true
 
     @Environment(\.isNarrowLayout) private var isNarrowLayout
     @Environment(\.guideChannelColumnWidth) private var channelColumnWidth
@@ -58,7 +59,8 @@ struct GuideTouchGrid: View {
                             focusedProgramID: row == model.focusedRow ? model.focusedProgram?.id : nil,
                             isTuned: channel.id == tunedChannelID,
                             onSelectChannel: { onTune(channel) },
-                            onSelectProgram: { program in select(program, row: row) }
+                            onSelectProgram: { program in select(program, row: row) },
+                            offersProgramMenu: offersProgramMenu
                         )
                         .id(row)
                     }

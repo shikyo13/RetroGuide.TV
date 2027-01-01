@@ -11,6 +11,8 @@ struct GuideRowView: View {
     /// Touch only: tapping the channel cell or a program.
     var onSelectChannel: (() -> Void)?
     var onSelectProgram: ((ScheduledProgram) -> Void)?
+    /// Touch only: whether holding a program opens its menu.
+    var offersProgramMenu = true
 
     @Environment(AppModel.self) private var app
     @Environment(\.theme) private var theme
@@ -31,9 +33,11 @@ struct GuideRowView: View {
                     )
                     #if os(iOS)
                     .contextMenu {
-                        Button("Watch from Beginning") { app.tuner.watchFromBeginning(program, on: channel) }
-                        Button("Watch Live") { onSelectChannel?() }
-                        GuideTitleMenu(channel: channel, item: program.item)
+                        if offersProgramMenu {
+                            Button("Watch from Beginning") { app.tuner.watchFromBeginning(program, on: channel) }
+                            Button("Watch Live") { onSelectChannel?() }
+                            GuideTitleMenu(channel: channel, item: program.item)
+                        }
                     }
                     #endif
                     .tapAction(onSelectProgram.map { select in { select(program) } })

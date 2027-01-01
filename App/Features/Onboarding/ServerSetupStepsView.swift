@@ -6,12 +6,19 @@ import SwiftUI
 struct ServerSetupStepsView: View {
     let model: OnboardingModel
     let onCancel: () -> Void
+    /// Opens the demo, where it's offered: first setup, without a server yet.
+    var onDemo: ((DemoSession.Origin) -> Void)?
     var libraryConfirmTitle = String(localized: "Build My Channels")
     let onComplete: (OnboardingModel.PendingServer, Set<String>) -> Void
 
     private var sharedLibraryAction: ((ServerKind) -> Void)? {
         guard model.excludedServerIDs.isEmpty else { return nil }
         return { kind in model.connectSharedLibrary(kind) }
+    }
+
+    private func demoAction(from origin: DemoSession.Origin) -> (() -> Void)? {
+        guard let onDemo, model.excludedServerIDs.isEmpty else { return nil }
+        return { onDemo(origin) }
     }
 
     var body: some View {
@@ -21,6 +28,7 @@ struct ServerSetupStepsView: View {
                 WelcomeStepView(
                     onPlex: model.beginPlex,
                     onJellyfin: model.beginJellyfin,
+                    onDemo: { onDemo?(.setup) },
                     onSharedLibrary: model.connectSharedLibrary
                 )
             case .choosingKind:
@@ -40,6 +48,7 @@ struct ServerSetupStepsView: View {
                 ServerPickerStepView(
                     servers: servers,
                     accountHasServers: accountHasServers,
+                    onDemo: demoAction(from: model.plexIssues.contains(.accountEmpty) ? .emptyAccount : .setup),
                     onSharedLibrary: sharedLibraryAction,
                     onChoose: model.choose,
                     onSearchAgain: {
@@ -57,6 +66,7 @@ struct ServerSetupStepsView: View {
                 JellyfinFindStepView(
                     scan: scan,
                     existingServer: model.existingJellyfinServer,
+                    onDemo: demoAction(from: .setup),
                     onSharedLibrary: sharedLibraryAction,
                     isSearching: isSearching,
                     onChoose: model.chooseJellyfin,

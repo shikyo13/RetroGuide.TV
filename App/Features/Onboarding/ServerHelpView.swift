@@ -1,15 +1,20 @@
 import RetroGuideKit
 import SwiftUI
 
-/// Dismissing the guide returns to the same setup step unless the viewer
-/// selected a sign-in option for a shared library.
+/// "Try Demo" and "Setup Help". Closing the help returns to the same setup
+/// step unless the viewer chose the demo or a sign-in option there.
 struct ServerHelpButtons: View {
     static let accessExplanation = String(localized: "Use your own library or one shared with you. No videos are included.")
 
+    private enum Choice {
+        case demo
+        case sharedLibrary(ServerKind)
+    }
+
+    let onDemo: () -> Void
     let onSharedLibrary: (ServerKind) -> Void
-    @State private var selectedService: ServerKind?
+    @State private var choice: Choice?
     @State private var showsHelp = false
-    @State private var showsGuide = false
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -17,30 +22,34 @@ struct ServerHelpButtons: View {
             VStack(alignment: .setupButtons, spacing: DesignTokens.Spacing.sm) { actions }
         }
         .buttonStyle(.retro)
-        .appSheet(isPresented: $showsHelp, onDismiss: connectIfSelected) {
-            ServerHelpView(showsGuide: $showsGuide) { kind in
-                selectedService = kind
-                showsHelp = false
-            }
+        .appSheet(isPresented: $showsHelp, onDismiss: openChoice) {
+            ServerHelpView(
+                tryDemo: { choose(.demo) },
+                connect: { choose(.sharedLibrary($0)) }
+            )
         }
     }
 
     @ViewBuilder private var actions: some View {
-        Button("Preview Guide", systemImage: "rectangle.grid.3x2") { open(guide: true) }
-            .accessibilityIdentifier("preview-guide")
-        Button("Setup Help", systemImage: "questionmark.circle") { open(guide: false) }
+        Button("Try Demo", systemImage: "play.fill", action: onDemo)
+            .accessibilityIdentifier("try-demo")
+        Button("Setup Help", systemImage: "questionmark.circle") { showsHelp = true }
             .accessibilityIdentifier("no-server-help")
     }
 
-    private func connectIfSelected() {
-        guard let selectedService else { return }
-        self.selectedService = nil
-        onSharedLibrary(selectedService)
+    private func choose(_ choice: Choice) {
+        self.choice = choice
+        showsHelp = false
     }
 
-    private func open(guide: Bool) {
-        showsGuide = guide
-        showsHelp = true
+    /// Once the sheet is gone, so the next screen isn't covered by it.
+    private func openChoice() {
+        guard let choice else { return }
+        self.choice = nil
+        switch choice {
+        case .demo: onDemo()
+        case let .sharedLibrary(kind): onSharedLibrary(kind)
+        }
     }
 }
 
@@ -49,7 +58,7 @@ private struct ServerHelpView: View {
         static let width = PlatformMetric.value(tv: CGFloat(1_400), touch: 760)
     }
 
-    @Binding var showsGuide: Bool
+    let tryDemo: () -> Void
     let connect: (ServerKind) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
@@ -58,7 +67,7 @@ private struct ServerHelpView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
                 HStack(spacing: DesignTokens.Spacing.md) {
-                    Text(showsGuide ? String(localized: "Sample guide") : String(localized: "Setup Help"))
+                    Text("Setup Help")
                         .font(Typography.title)
                         .foregroundStyle(theme.textPrimary)
                         .accessibilityAddTraits(.isHeader)
@@ -67,32 +76,23 @@ private struct ServerHelpView: View {
                         .buttonStyle(.retro)
                         .fixedSize()
                 }
-                if showsGuide {
-                    SampleGuideView()
-                    Text(ServerHelpButtons.accessExplanation)
-                        .secondaryText()
-                    Button("Setup Help", systemImage: "questionmark.circle") { showsGuide = false }
-                        .accessibilityIdentifier("sample-no-server-help")
-                        .buttonStyle(.retro)
-                } else {
-                    Label("For your own videos, install Plex Media Server or Jellyfin on your computer and add your folders.", systemImage: "desktopcomputer")
-                        .secondaryText()
-                    Text("Use a shared library")
-                        .font(Typography.headline)
-                        .foregroundStyle(theme.textPrimary)
-                    instructions
-                    Button("Preview Guide", systemImage: "rectangle.grid.3x2") { showsGuide = true }
-                        .accessibilityIdentifier("help-preview-guide")
-                        .buttonStyle(.retro)
-                }
+                Label("For your own videos, install Plex Media Server or Jellyfin on your computer and add your folders.", systemImage: "desktopcomputer")
+                    .secondaryText()
+                Text("Use a shared library")
+                    .font(Typography.headline)
+                    .foregroundStyle(theme.textPrimary)
+                instructions
+                Button("Try Demo", systemImage: "play.fill", action: tryDemo)
+                    .accessibilityIdentifier("help-try-demo")
+                    .buttonStyle(.retro)
             }
             .frame(maxWidth: Layout.width, alignment: .leading)
             .padding(DesignTokens.Spacing.lg)
             .frame(maxWidth: .infinity)
         }
         .screenBackground()
-        .onChange(of: showsGuide, initial: true) {
-            let step: UsageEvent.SetupStep = showsGuide ? .guidePreview : .noServerHelp
+        .onAppear {
+            let step = UsageEvent.SetupStep.noServerHelp
             PurchaseAttribution.shared.record(UsageEvent(.setup, detail: step.rawValue))
         }
     }

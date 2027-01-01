@@ -19,6 +19,10 @@ struct GuidePreviewPanel: View {
     let program: ScheduledProgram?
     /// Touch only: tunes to the focused channel.
     var onWatch: (() -> Void)?
+    /// The picture across the full width, with the details below it.
+    var isStacked = false
+    /// A height other than the guide's own.
+    var height: CGFloat?
 
     @Environment(\.theme) private var theme
     @Environment(\.isNarrowLayout) private var isNarrow
@@ -26,23 +30,32 @@ struct GuidePreviewPanel: View {
 
     /// iPhone in either orientation: a short row without the summary.
     private var isCompact: Bool {
-        isNarrow || isShort
+        !isStacked && (isNarrow || isShort)
     }
 
     var body: some View {
-        HStack(spacing: isCompact ? DesignTokens.Spacing.sm : DesignTokens.Spacing.lg) {
-            livePicture
-            details
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(maxHeight: .infinity)
-                .background(alignment: .trailing) { backdrop }
-                .crtEffect(isFullScreen: false)
+        if isStacked {
+            VStack(spacing: DesignTokens.Spacing.sm) {
+                livePicture
+                details
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            HStack(spacing: isCompact ? DesignTokens.Spacing.sm : DesignTokens.Spacing.lg) {
+                livePicture
+                details
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxHeight: .infinity)
+                    .background(alignment: .trailing) { backdrop }
+                    .crtEffect(isFullScreen: false)
+            }
+            .frame(height: panelHeight)
+            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.large, style: .continuous))
         }
-        .frame(height: panelHeight)
-        .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.large, style: .continuous))
     }
 
     private var panelHeight: CGFloat {
+        if let height { return height }
         if isShort { return GuideLayout.shortPreviewHeight }
         return isNarrow ? GuideLayout.compactPreviewHeight : GuideLayout.previewHeight
     }
@@ -90,7 +103,7 @@ struct GuidePreviewPanel: View {
                         .foregroundStyle(theme.textSecondary)
                         .lineLimit(Layout.summaryLines)
                 }
-                if let onWatch, !isCompact {
+                if let onWatch, !isCompact, !isStacked {
                     Button(action: onWatch) {
                         Label("Watch channel \(channel.number)", systemImage: "play.fill")
                     }

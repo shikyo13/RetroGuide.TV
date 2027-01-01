@@ -27,8 +27,14 @@ enum GuideLayout {
     /// Cells wider than this also show the episode line.
     static let minimumSubtitleWidth = PlatformMetric.value(tv: CGFloat(220), touch: 120)
 
-    static var gridHeight: CGFloat {
-        CGFloat(visibleRows) * rowHeight + CGFloat(visibleRows - 1) * rowSpacing
+    /// Height of `rows` channel rows, without the ruler.
+    static func rowsHeight(_ rows: Int) -> CGFloat {
+        CGFloat(rows) * rowHeight + CGFloat(max(rows - 1, .zero)) * rowSpacing
+    }
+
+    /// Height of the ruler and `rows` channel rows.
+    static func gridHeight(rows: Int) -> CGFloat {
+        rulerHeight + rowSpacing + rowsHeight(rows)
     }
 
     enum Time {

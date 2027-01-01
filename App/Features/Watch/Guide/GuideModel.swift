@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RetroGuideKit
+import SwiftUI
 
 /// Focus and scroll state of the program guide.
 ///
@@ -191,5 +192,17 @@ final class GuideModel {
         let half = GuideLayout.visibleRows / 2
         let maxFirst = max(count - GuideLayout.visibleRows, .zero)
         return min(max(row - half, .zero), maxFirst)
+    }
+}
+
+extension View {
+    /// Moves the guide along with the clock while this view is on screen.
+    func followsLiveTime(_ model: GuideModel) -> some View {
+        task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: GuideLayout.Time.followInterval)
+                model.followLiveTime()
+            }
+        }
     }
 }
