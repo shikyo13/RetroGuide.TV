@@ -34,7 +34,10 @@ struct DemoView: View {
                 .transition(.opacity)
             }
         }
-        .onPreferenceChange(LivePreviewFrameKey.self) { previewFrame = $0 }
+        .onPreferenceChange(LivePreviewFrameKey.self) { frame in
+            // None while full screen: the picture returns to where it was.
+            if let frame { previewFrame = frame }
+        }
         .animation(DesignTokens.Motion.pictureInPicture, value: session.isFullScreen)
         .environment(\.artworkResolver, session.artwork)
         #if os(iOS)

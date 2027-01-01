@@ -33,20 +33,25 @@ struct ChannelBanner: View {
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
-            .panel()
-            .background(theme.scrim, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.large))
+            .padding(DesignTokens.Spacing.lg)
+            .background {
+                // Only the demo's button takes touches: taps and swipes elsewhere reach the player.
+                Color.clear
+                    .panel(padding: .zero)
+                    .background(theme.scrim, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.large))
+                    .allowsHitTesting(false)
+            }
         }
     }
 
     private func wideLayout(now: Date) -> some View {
         HStack(alignment: .center, spacing: DesignTokens.Spacing.lg) {
-            ChannelBadge(number: channel.number, callSign: channel.callSign, size: .large)
-            Divider().overlay(theme.textSecondary.opacity(DesignTokens.Opacity.muted))
-            if let program {
-                details(program, now: now)
-            } else {
-                channelName
+            Group {
+                ChannelBadge(number: channel.number, callSign: channel.callSign, size: .large)
+                Divider().overlay(theme.textSecondary.opacity(DesignTokens.Opacity.muted))
+                programOrChannel(now: now)
             }
+            .allowsHitTesting(false)
             Spacer(minLength: DesignTokens.Spacing.md)
             if let connectLibrary {
                 connectLibrary
@@ -58,24 +63,28 @@ struct ChannelBanner: View {
 
     private func stackedLayout(now: Date) -> some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
-            HStack(alignment: .center, spacing: DesignTokens.Spacing.md) {
-                ChannelBadge(number: channel.number, callSign: channel.callSign)
-                Spacer(minLength: DesignTokens.Spacing.md)
-                if let program, !isCommercial, connectLibrary == nil {
-                    logo(for: program)
+            Group {
+                HStack(alignment: .center, spacing: DesignTokens.Spacing.md) {
+                    ChannelBadge(number: channel.number, callSign: channel.callSign)
+                    Spacer(minLength: DesignTokens.Spacing.md)
+                    if let program, !isCommercial, connectLibrary == nil {
+                        logo(for: program)
+                    }
                 }
+                programOrChannel(now: now)
             }
-            if let program {
-                details(program, now: now)
-            } else {
-                channelName
-            }
+            .allowsHitTesting(false)
             connectLibrary
         }
     }
 
-    private var channelName: some View {
-        Text(channel.name).font(Typography.headline).foregroundStyle(theme.textPrimary)
+    @ViewBuilder
+    private func programOrChannel(now: Date) -> some View {
+        if let program {
+            details(program, now: now)
+        } else {
+            Text(channel.name).font(Typography.headline).foregroundStyle(theme.textPrimary)
+        }
     }
 
     private func details(_ program: ScheduledProgram, now: Date) -> some View {

@@ -40,6 +40,10 @@ struct GuideProgramCell: View {
             radius: DesignTokens.Shadow.radius
         )
         .zIndex(isFocused ? 1 : .zero)
+        // Cells too narrow for a title still say what is on, and when.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: [program.item.headline, program.item.subheadline].compactMap(\.self).joined(separator: ", ")))
+        .accessibilityValue(Text(verbatim: ScheduleFormatting.range(program)))
     }
 
     /// Titles never shrink or break inside a word: a second line only where

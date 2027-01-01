@@ -18,8 +18,10 @@ struct DemoGuideView: View {
         static let previewHeight: CGFloat = 480
         static let visibleSlots = 2
         #else
-        /// Shorter screens (iPhone SE) keep the picture beside the details.
-        static let stackedMinimumHeight: CGFloat = 640
+        /// What the details, channels and header need below a picture across the
+        /// full width. Landscape and short screens (iPhone SE) have less, and
+        /// keep the picture beside the details.
+        static let heightBesidesPicture: CGFloat = 430
         #endif
     }
 
@@ -193,7 +195,7 @@ struct DemoGuideView: View {
                     channel: model.focusedChannel,
                     program: model.focusedProgram,
                     onWatch: watchFocusedChannel,
-                    isStacked: isNarrowLayout && screen.size.height >= Layout.stackedMinimumHeight
+                    isStacked: fitsStackedPicture(in: screen.size)
                 )
                 GuideTouchGrid(
                     model: model,
@@ -252,6 +254,10 @@ struct DemoGuideView: View {
         Text("Watch your own library")
             .font(Typography.bodyEmphasis)
             .foregroundStyle(theme.textPrimary)
+    }
+
+    private func fitsStackedPicture(in size: CGSize) -> Bool {
+        size.height - size.width / GuideLayout.previewAspectRatio >= Layout.heightBesidesPicture
     }
 
     private func fitWindowToWidth() {

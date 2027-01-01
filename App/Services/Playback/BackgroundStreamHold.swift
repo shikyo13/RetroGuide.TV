@@ -16,7 +16,9 @@ final class BackgroundStreamHold {
     private var release: Task<Void, Never>?
 
     func enteredBackground(_ tuner: Tuner) {
-        guard !tuner.isPictureInPictureActive else { return }
+        // A tuner without a channel has nothing to hold, and releasing it would
+        // let the screen sleep during the demo, which has its own.
+        guard tuner.channel != nil, !tuner.isPictureInPictureActive else { return }
         backgroundedAt = .now
         release?.cancel()
         // Out of sight and not in Picture in Picture: hold the stream rather
